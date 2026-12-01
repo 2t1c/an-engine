@@ -12,7 +12,9 @@
     "check": "node scripts/check.mjs",
     "check:config": "node scripts/check-config.mjs",
     "check:leftovers": "node scripts/leftover-ids.mjs",
-    "secrets:status": "node scripts/secrets-status.mjs"
+    "secrets:status": "node --env-file-if-exists=.env scripts/secrets-status.mjs",
+    "onboard": "node --env-file-if-exists=.env scripts/onboard.mjs",
+    "engine:update": "node scripts/engine-sync.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

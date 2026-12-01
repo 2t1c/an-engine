@@ -191,8 +191,9 @@ export function plugLint(tweets, ctx = {}) {
 
   // --- products: shelf, Prime, payout order, D3+K2 --------------------------------------------
   for (const f of productIssues(asins, products)) add(f.rule, 'hard', -1, f.msg);
-  if (P[0] && isD3K2(P[0])) add('d3k2-light-only', 'hard', -1, 'SR D3+K2 is plugged light only, never heavy (owner 2026-11-19: "just plug it less")');
-  if (P[1] && isD3K2(P[1]) && !/vitamin d|\bbones?\b|winter|sunlight/i.test(hook)) add('d3k2-light-only', 'hard', -1, 'SR D3+K2 light plug only on a vitamin D, bone or winter thread');
+  // A pot sells what its seed sells (clover's D3 heavy is the seed's glue), so the D3+K2 shelf rule is a cover rule.
+  if (cover && P[0] && isD3K2(P[0])) add('d3k2-light-only', 'hard', -1, 'SR D3+K2 is plugged light only, never heavy (owner 2026-11-19: "just plug it less")');
+  if (cover && P[1] && isD3K2(P[1]) && !/vitamin d|\bbones?\b|winter|sunlight/i.test(hook)) add('d3k2-light-only', 'hard', -1, 'SR D3+K2 light plug only on a vitamin D, bone or winter thread');
   if (P[0] && P[1] && payout(P[1]) > payout(P[0]) * 1.15) add('payout-first', 'warn', -1, `light ${asins[1]} pays ~$${payout(P[1]).toFixed(2)} a sale vs heavy ${asins[0]} ~$${payout(P[0]).toFixed(2)}; heavy goes to the higher payout that fits the hook (owner 2026-11-19 "go hard")`);
 
   // --- topic rules (plug-plan.mjs RULES): creatine on stress/signs, magnesium on kidneys ----------
@@ -213,6 +214,7 @@ export function plugLint(tweets, ctx = {}) {
   for (const [i, t0] of T.entries()) for (const re of RETIRED_LINES) {
     const t = lines(t0).filter((l) => !isClose(l)).join('\n'); // an approved close may say "This is the one ..."
     if (kind === 'sep' && plugs.includes(i)) continue; // the September close is that test's wording
+    if (kind === 'pot') continue; // a pot keeps its seed's wording word for word (seed origin lock)
     if (re.test(t)) { add('retired-i-line', 'hard', i, `retired personal line "${(t.match(re) || [''])[0]}" (owner 2026-11-19: "Remove this sort of sentence"); the personal touch is the "I take X" title`); break; }
   }
   // Omega-3: the close is locked, no promo (above).

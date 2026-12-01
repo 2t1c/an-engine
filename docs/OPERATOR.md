@@ -96,8 +96,11 @@ job now.
 
 - **RT ladder**: the boosts stay on the operator's n8n. Add his pages to the ladder there with their own
   lane, and his Telegram group as the place its pings go.
-- **RT bot**: his Telegram group becomes a client group on the operator's RT bot (`/credits` in his group).
-  Set `RT_BOT_URL` and `RT_BOT_WEBHOOK_SECRET` in his Railway variables so a scheduled post's T0 fires.
+- **RT bot**: each buyer gets **his own instance** of the operator's RT bot (the `genius-rt-bot`
+  repository), hosted by the operator as a second Railway service: a new bot from @BotFather,
+  `TELEGRAM_ORIGIN_GROUP_ID` = his Telegram group, `TELEGRAM_ADMIN_IDS` = the operator, its own
+  `WEBHOOK_SECRET`, and the vendor groups his budget pays for. Then set `RT_BOT_URL` (that service's URL)
+  and `RT_BOT_WEBHOOK_SECRET` (its `WEBHOOK_SECRET`) in his Railway variables so a scheduled post's T0 fires.
 - RT spend is a cost under the agreement: log it in `books/expenses.jsonl` (category `rt`, `paidBy` who
   paid) so the weekly report and the settlement take it off before the split.
 

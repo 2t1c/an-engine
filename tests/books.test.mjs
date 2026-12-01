@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseExpenses, settle, commissionsFrom, pageOfSubid, weekRange, formatWeekly, formatStatement, inRange } from '../lib/books.mjs';
+import { parseExpenses, settle, commissionsFrom, pageOfSubid, weekRange, formatWeekly, formatStatement, inRange, viewsFrom } from '../lib/books.mjs';
 import { validateEngine } from '../lib/config.mjs';
 
 const row = (o) => JSON.stringify({ date: '2026-12-03', category: 'rt', amount: 10, paidBy: 'owner', approved: true, ...o });
@@ -77,7 +77,19 @@ test('weekly report: commissions, budget use, estimate, pending approvals', () =
   assert.match(text, /Buffer, month to date: \$50\.00 of \$500\.00/);
   assert.match(text, /Estimated net this week: \$350\.00/);
   assert.match(text, /Waiting for approval: 1 expense/);
-  assert.doesNotMatch(text, /views/i);
+  assert.doesNotMatch(text, /views/i, 'no views line when views were not read');
+});
+
+test('views: per page, unread threads are unknown, never 0', () => {
+  const v = viewsFrom([{ page: 'Page A', id: '1' }, { page: 'Page A', id: '2' }, { page: 'Page B', id: '3' }], new Map([['1', { views: 120000 }], ['3', { views: 2500000 }]]));
+  assert.deepEqual(v.byPage['Page A'], { views: 120000, threads: 2, unread: 1 });
+  assert.equal(v.total, 2620000);
+  assert.equal(v.unread, 1);
+  const week = { commission: 500, orders: 20, clicks: 900, byPage: { 'Page A': { commission: 500, orders: 20, clicks: 900 } }, top: [] };
+  const text = formatWeekly({ range: { from: '2026-11-30', to: '2026-12-06' }, week, month: week, weekExpenses: [], monthExpenses: [], views: v });
+  assert.match(text, /Views: 2\.6M<\/b> on 3 thread\(s\) posted this week \(1 not readable yet\)/);
+  assert.match(text, /Page A: 120k views \(2 threads, 1 unread\) · 900 clicks · 20 orders · \$500\.00/);
+  assert.match(text, /Page B: 2\.5M views \(1 thread\) · 0 clicks · 0 orders · \$0\.00/);
 });
 
 test('statement reads the settlement numbers', () => {

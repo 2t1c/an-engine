@@ -2,16 +2,19 @@
 // npm run weekly-report                       last Monday-Sunday week, printed
 // npm run weekly-report -- --send             ...and posted to the Telegram group (topic telegram.topics.weekly)
 // npm run weekly-report -- --week 2026-12-07  a given week (its Monday)
+// npm run weekly-report -- --no-views         skip the X views read
 //
+// Views are each page's threads posted that week, read on X when the report runs (first tweet).
 // Commissions come from the owner's Levanta account (by sale date), expenses from
 // books/expenses.jsonl (approved rows only count). The net and the split are an estimate until
 // Levanta pays; scripts/settle.mjs settles a period for real. Read-only apart from the Telegram post.
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadEnv, levanta } from '../lib.mjs';
+import { loadEnv, levanta, typefully } from '../lib.mjs';
+import { publishedDrafts, statusIdOf, xViews } from '../x-views.mjs';
 import { readConfigFile } from '../lib/config-file.mjs';
-import { parseExpenses, inRange, commissionsFrom, weekRange, formatWeekly } from '../lib/books.mjs';
+import { parseExpenses, inRange, commissionsFrom, weekRange, formatWeekly, viewsFrom } from '../lib/books.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -30,7 +33,31 @@ const file = join(ROOT, 'books', 'expenses.jsonl');
 const { rows, problems } = parseExpenses(existsSync(file) ? readFileSync(file, 'utf8') : '');
 for (const p of problems) console.error(`books/expenses.jsonl ${p}`);
 
+// Views: every thread each page posted this week (Typefully's published list), read on X now.
+// FxTwitter by default (free); RAPIDAPI_KEY, if set, is tried first. Skipped with no Typefully key.
+let views = null;
+if (env.TYPEFULLY_API_KEY && !args.includes('--no-views')) {
+  try {
+    const tf = typefully(env);
+    const sinceMs = Date.parse(`${range.from}T00:00:00Z`), untilMs = Date.parse(`${range.to}T00:00:00Z`) + 864e5;
+    const posts = [];
+    for (const p of pages.filter((x) => x.active !== false && Number(x.typefullySocialSetId) > 0)) {
+      const drafts = await publishedDrafts(tf, p.typefullySocialSetId, { sinceMs, untilMs });
+      for (const d of drafts) { const id = statusIdOf(d.x_published_url); if (id) posts.push({ page: p.name || p.id, id, handle: p.handle }); }
+    }
+    const reader = xViews(env);
+    const read = new Map();
+    for (const handle of [...new Set(posts.map((x) => x.handle))]) {
+      const ids = posts.filter((x) => x.handle === handle).map((x) => x.id);
+      const r = await reader.lookup(ids, { handle, sinceMs });
+      for (const [k, v] of r.views) read.set(k, v);
+    }
+    views = viewsFrom(posts, read);
+  } catch (err) { console.error(`views not read: ${err.message}`); }
+}
+
 const text = formatWeekly({
+  views,
   range, week, month,
   weekExpenses: inRange(rows, range.from, range.to),
   monthExpenses: inRange(rows, range.monthStart, range.to),

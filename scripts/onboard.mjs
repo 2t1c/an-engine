@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // npm run onboard                    where the setup stands: config, secrets, update bridge, next step
+// npm run onboard -- airtable-create --workspace wspXXXX   build the engine's 5 bases in your Airtable workspace
 // npm run onboard -- airtable [--write]   map the Airtable bases' table ids into config/airtable.json
 // npm run onboard -- typefully [--write]  fill each page's typefullySocialSetId in config/pages.json
 // npm run onboard -- telegram             list the groups the bot has seen, with their chat ids
@@ -13,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { secretsStatus } from '../lib/secrets.mjs';
 import { validateEngine, validatePages, validateProducts } from '../lib/config.mjs';
 import { mapAirtable, matchSocialSets, chatsFromUpdates, STEPS } from '../lib/onboard.mjs';
+import { withTimeZone, baseRequest, linkSteps, computedOrder, computedRequest } from '../lib/airtable-schema.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [cmd = 'status', ...rest] = process.argv.slice(2);
@@ -55,6 +57,80 @@ async function airtable() {
   if (write) { saveJson(cfgPath('airtable'), config); console.log('wrote config/airtable.json'); }
   else console.log('dry run: add --write to save config/airtable.json');
   process.exit(missing.length ? 1 : 0);
+}
+
+async function atCall(method, path, pat, body) {
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(`https://api.airtable.com/v0${path}`, { method, headers: { Authorization: `Bearer ${pat}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const j = await r.json().catch(() => ({}));
+    if ((r.status === 429 || r.status >= 500) && attempt < 5) { await new Promise((res) => setTimeout(res, 1000 * (attempt + 1) * 2)); continue; }
+    if (!r.ok) throw new Error(`${j?.error?.type || r.status}${j?.error?.message ? `: ${j.error.message}` : ''}`);
+    await new Promise((res) => setTimeout(res, 220)); // stay under 5 requests a second
+    return j;
+  }
+}
+
+// Builds every base in schema/airtable.json in the owner's workspace: tables and plain fields, then
+// links, then computed fields once what they read exists. A base whose *_BASE_ID is already set is
+// skipped (pass --force to build it again). Writes config/airtable.json and prints the base ids.
+async function airtableCreate() {
+  const pat = need('AIRTABLE_PAT');
+  const flagAt = (n) => { const i = rest.indexOf(n); return i >= 0 ? rest[i + 1] : undefined; };
+  const workspaceId = flagAt('--workspace');
+  if (!/^wsp[A-Za-z0-9]{14}$/.test(workspaceId || '')) { console.error('Pass --workspace wspXXXXXXXXXXXXXX (the id in your Airtable workspace URL).'); process.exit(1); }
+  const schema = readJson(join(ROOT, 'schema', 'airtable.json'));
+  if (!schema?.bases?.length) { console.error('schema/airtable.json is missing.'); process.exit(1); }
+  const tz = readJson(cfgPath('engine'))?.buyer?.timezone || 'UTC';
+  const only = flagAt('--base');
+  const built = [], problems = [];
+  for (const raw of schema.bases) {
+    if (only && raw.key !== only) continue;
+    if (process.env[raw.env]?.trim() && !rest.includes('--force')) { console.log(`${raw.name}: ${raw.env} is already set, skipped (--force builds it again)`); continue; }
+    const base = withTimeZone(raw, tz);
+    const made = await atCall('POST', '/meta/bases', pat, baseRequest(base, workspaceId));
+    const tables = new Map(made.tables.map((t) => [t.name, { id: t.id, fields: new Map(t.fields.map((f) => [f.name, f.id])) }]));
+    console.log(`${base.name}: created ${made.id} with ${made.tables.length} tables`);
+    for (const l of linkSteps(base)) {
+      const from = tables.get(l.table), to = tables.get(l.linkedTable);
+      try {
+        const f = await atCall('POST', `/meta/bases/${made.id}/tables/${from.id}/fields`, pat, { name: l.name, type: 'multipleRecordLinks', options: { linkedTableId: to.id, ...(l.single ? { prefersSingleRecordLink: true } : {}) } });
+        from.fields.set(l.name, f.id);
+        const inv = f.options?.inverseLinkFieldId;
+        if (inv && l.inverse && l.table !== l.linkedTable) {
+          await atCall('PATCH', `/meta/bases/${made.id}/tables/${to.id}/fields/${inv}`, pat, { name: l.inverse });
+          to.fields.set(l.inverse, inv);
+        }
+      } catch (err) { problems.push(`${base.name} · ${l.table}.${l.name}: ${err.message}`); }
+    }
+    const { order, blocked } = computedOrder(base, (t) => [...(tables.get(t)?.fields.keys() || [])]);
+    const linkTo = (table, link) => base.tables.find((t) => t.name === table)?.fields.find((f) => f.name === link)?.options?.linkedTable;
+    const idOf = (table, name, via) => (via ? tables.get(linkTo(via.table, via.link))?.fields.get(name) : tables.get(table)?.fields.get(name));
+    for (const step of order) {
+      try {
+        const f = await atCall('POST', `/meta/bases/${made.id}/tables/${tables.get(step.table).id}/fields`, pat, computedRequest(step, idOf));
+        tables.get(step.table).fields.set(step.field.name, f.id);
+      } catch (err) { problems.push(`${base.name} · ${step.table}.${step.field.name}: ${err.message}`); }
+    }
+    for (const b of blocked) problems.push(`${base.name} · ${b}: reads a field that was not created`);
+    built.push({ env: raw.env, id: made.id, tables: [...tables].map(([name, t]) => ({ id: t.id, name })) });
+  }
+  if (!built.length) { console.log('Nothing built.'); return; }
+  const previous = readJson(cfgPath('airtable')) || {};
+  const all = [...built.map((b) => ({ id: b.id, tables: b.tables }))];
+  const { config, missing } = mapAirtable(all, previous);
+  const merged = { bases: { ...(previous.bases || {}), ...Object.fromEntries(Object.entries(config.bases).filter(([, v]) => v)) }, tables: { ...(previous.tables || {}), ...config.tables }, records: { ...(previous.records || {}) } };
+  const xdb = built.find((b) => b.env === 'XDB_BASE_ID');
+  if (xdb && merged.tables.config) {
+    const row = await atCall('POST', `/${xdb.id}/${merged.tables.config}`, pat, { records: [{ fields: { Name: 'Config' } }] });
+    merged.records.config = row.records?.[0]?.id || merged.records.config;
+  }
+  saveJson(cfgPath('airtable'), merged);
+  console.log('\nwrote config/airtable.json');
+  console.log('\nPut these in .env and in Railway variables:');
+  for (const b of built) console.log(`  ${b.env}=${b.id}`);
+  if (missing.length && built.length === schema.bases.length) for (const m of missing) console.log(`  MISSING ${m}`);
+  if (problems.length) { console.log(`\n${problems.length} field(s) need a look:`); for (const p of problems) console.log(`  ${p}`); process.exit(1); }
+  console.log('\nAll fields built.');
 }
 
 async function typefully() {
@@ -109,8 +185,8 @@ function status() {
   process.exit(todo ? 1 : 0);
 }
 
-const run = { status, airtable, typefully, telegram }[cmd];
-if (!run) { console.error(`unknown command ${cmd}: status, airtable, typefully or telegram`); process.exit(1); }
+const run = { status, airtable, 'airtable-create': airtableCreate, typefully, telegram }[cmd];
+if (!run) { console.error(`unknown command ${cmd}: status, airtable-create, airtable, typefully or telegram`); process.exit(1); }
 Promise.resolve(run()).catch((err) => {
   console.error(`onboard ${cmd}: ${err.message}`);
   if (cmd === 'telegram' && /409/.test(err.message)) console.error('This bot already has a webhook (it is in use by a running service). Use a new bot from @BotFather for setup, or ask the operator.');

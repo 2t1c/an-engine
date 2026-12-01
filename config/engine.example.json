@@ -22,6 +22,10 @@
     ],
     "statementDay": "Mon"
   },
+  "budget": {
+    "rtMonthly": 0,
+    "bufferMonthlyCap": 500
+  },
   "features": {
     "rtLadder": true,
     "hookClips": true
@@ -34,7 +38,8 @@
     "topics": {
       "alerts": 0,
       "posted": 0,
-      "fuel": 0
+      "fuel": 0,
+      "weekly": 0
     }
   },
   "burner": null

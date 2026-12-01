@@ -14,7 +14,9 @@
     "check:leftovers": "node scripts/leftover-ids.mjs",
     "secrets:status": "node --env-file-if-exists=.env scripts/secrets-status.mjs",
     "onboard": "node --env-file-if-exists=.env scripts/onboard.mjs",
-    "engine:update": "node scripts/engine-sync.mjs"
+    "engine:update": "node scripts/engine-sync.mjs",
+    "weekly-report": "node scripts/weekly-report.mjs",
+    "settle": "node scripts/settle.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

@@ -30,7 +30,7 @@ The buyer may change anything: his voice, style rules, experiments, or any engin
 
 | Path | What an update does |
 | --- | --- |
-| `config/`, `voice/`, `experiments/`, `.engine-keep`, `.engine-version.json`, `.env`, and every path listed in `.engine-keep` | Never touched |
+| `config/`, `voice/`, `experiments/`, `books/`, `.engine-keep`, `.engine-version.json`, `.env`, and every path listed in `.engine-keep` | Never touched |
 | A file only the engine changed | Takes the engine's version |
 | A file both sides changed | Git merges the parts that don't collide; **the buyer's side wins every collision** |
 | A file one side deleted and the other changed | Keeps the buyer's state of the file |

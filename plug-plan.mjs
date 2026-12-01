@@ -34,7 +34,7 @@
 // against its approved plan (hand-run check). Both are pure.
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { styleOf, firstLine, has, aliasGroup } from './point-frame.mjs';
 import { TOPIC_RULES, priorDurations, productIssues, loadProducts, nonNativeFrame } from './plug-lint.mjs';
 import { laneIssues, loadLanes } from './brand-lanes.mjs';
@@ -200,7 +200,7 @@ export function planMarkdown(plans, issues = {}) {
 
 export { priorDurations };
 
-export const DEFAULT_LOG = '/mnt/project-files/plug-score/cta-split-2026-11.json';
+export const DEFAULT_LOG = process.env.CTA_LOG || path.join(path.dirname(fileURLToPath(import.meta.url)), 'runs', 'cta-log.json');
 export function loadPlans(work) {
   const file = path.join(work, 'plug-plan.json');
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;

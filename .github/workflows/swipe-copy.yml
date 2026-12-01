@@ -1,0 +1,45 @@
+# Copy the operator's health swipe into this clone's swipe base.
+# Scheduled on Railway (scripts/railway-cron.json via scripts/railway-cron.mjs), never by GitHub: the
+# Railway service's variables stand in for these secrets. Run it by hand from the Actions tab if needed.
+name: swipe-copy
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run (report only, no writes, no alerts)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: swipe-copy
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Copy the operator's health swipe into this clone's swipe base
+        env:
+          AIRTABLE_PAT: ${{ secrets.AIRTABLE_PAT }}
+          XDB_BASE_ID: ${{ secrets.XDB_BASE_ID }}
+          REGISTRY_BASE_ID: ${{ secrets.REGISTRY_BASE_ID }}
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          LEVANTA_API_KEY: ${{ secrets.LEVANTA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          SWIPE_SOURCE_PAT: ${{ secrets.SWIPE_SOURCE_PAT }}
+          SWIPE_SOURCE_BASE_ID: ${{ secrets.SWIPE_SOURCE_BASE_ID }}
+        run: |
+          if [ -z "$AIRTABLE_PAT" ] || [ -z "$TYPEFULLY_API_KEY" ]; then echo "keys missing: skipping"; exit 0; fi
+          node scripts/swipe-copy.mjs ${{ inputs.dry == true && '--dry' || '' }}

@@ -38,7 +38,8 @@ import { parse as parseYaml } from 'yaml';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, '..');
-const REPO = '2t1c/project-infinity';
+// This clone's own repository (owner/name), from the Railway variable CLONE_REPO.
+const REPO = process.env.CLONE_REPO || process.env.GITHUB_REPOSITORY || '';
 
 // ---------------------------------------------------------------- cron matching (hour granularity)
 function fieldMatches(field, value, min, max) {
@@ -251,6 +252,7 @@ function sh(cmd, args, opts = {}) {
 
 function prepareCheckout() {
   const token = process.env.GH_PUSH_TOKEN;
+  if (!REPO) throw new Error('CLONE_REPO is not set: name this clone\'s repository (owner/name) in the Railway variables');
   if (!token) throw new Error('GH_PUSH_TOKEN is not set: the workflows persist their state with git push, so the runner needs a token with contents:write on ' + REPO);
   const dir = mkdtempSync(join(tmpdir(), 'pi-'));
   sh('git', ['clone', '--quiet', '--depth', '50', '--branch', 'main', `https://x-access-token:${token}@github.com/${REPO}.git`, dir]);

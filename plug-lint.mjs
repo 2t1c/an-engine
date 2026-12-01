@@ -349,7 +349,7 @@ export function kindOf(row = {}) {
 export function loadProducts(file = path.join(HERE, 'products.json')) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
-export function loadPrior(file = '/mnt/project-files/plug-score/cta-split-2026-11.json') {
+export function loadPrior(file = process.env.CTA_LOG || path.join(HERE, 'runs', 'cta-log.json')) {
   try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return priorDurations(Array.isArray(j) ? j : j.rows || []); } catch { return {}; }
 }
 

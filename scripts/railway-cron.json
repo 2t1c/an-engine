@@ -1,0 +1,26 @@
+{
+ "_doc": "Cron lines for scripts/railway-cron.mjs, in UTC; the minute is ignored (the hourly tick runs everything due that hour). One Railway cron service runs `node scripts/railway-cron.mjs` at `5 * * * *`. Drop a line to pause a job; add one to schedule a workflow in .github/workflows.",
+ "workflows": {
+  "publish-retry.yml": [
+   "5 * * * *"
+  ],
+  "link-sentinel.yml": [
+   "10 3,11,19 * * *"
+  ],
+  "registry-sync.yml": [
+   "30 16 * * *"
+  ],
+  "harvest-gate.yml": [
+   "20 17 * * *"
+  ],
+  "sweep.yml": [
+   "0 1 * * *"
+  ],
+  "swipe-copy.yml": [
+   "0 22 * * *"
+  ],
+  "weekly-report.yml": [
+   "0 2 * * 1"
+  ]
+ }
+}

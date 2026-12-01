@@ -28,3 +28,14 @@ test('swipe copy: listed fields only, user re-pointed, media by url', () => {
   const out = copyFields(f, { has: (k) => k !== 'Niche', userIdOf: () => 'recDst', handleOf: () => 'docx' });
   assert.deepEqual(out, { Text: 'hi', TweetID: '1', Media: [{ url: 'https://m/1.jpg', filename: '1.jpg' }], User: ['recDst'] });
 });
+
+test('swipe copy --full: every head up to the snapshot day, any creator, any age', () => {
+  const rows = [
+    row('a', { User: ['recOther'], 'Published Date': '2025-01-01T00:00:00Z' }),
+    row('b', { 'Published Date': '2026-12-01T20:00:00Z' }),
+    row('c', { 'Published Date': '2026-12-02T01:00:00Z' }),
+    row('d', { 'Tweet Number': 2 }),
+  ];
+  const got = pickHeads(rows, { full: true, untilMs: Date.parse('2026-12-01T23:59:59Z') });
+  assert.deepEqual(got.map((r) => r.id), ['a', 'b']);
+});

@@ -43,6 +43,8 @@ One JSON line per cost in `books/expenses.jsonl`:
 ```
 
 `category` is one of rt, buffer, xPremium, typefully, airtable, ai, hosting, pages, other; `paidBy` is
-owner or operator (whoever paid is reimbursed before the split). Only `approved: true` rows count, and
+owner or operator (whoever paid is reimbursed before the split). An `rt` row also carries `rts`, the
+number of RTs it bought, so the report shows the week's RT count and the cost per RT against the agreed
+price list. Only `approved: true` rows count, and
 a cost the agreement does not list needs both parties' yes before it is approved. A malformed row is
 reported, never guessed at.

@@ -18,6 +18,31 @@ Every slot on the approved brief is either:
 
 Anything not read back from a provider is **unverified**, never "fine".
 
+## Three batches a week
+
+Runs are prepared in **batches**, not one day at a time (`config/engine.json` `batches`; default below,
+times in `batches.timezone`). `node scripts/brief.mjs next` prints the next one.
+
+| Brief goes out | Reply by | Posting days |
+|---|---|---|
+| Sun 20:00 | Mon 08:00 | Mon, Tue |
+| Tue 20:00 | Wed 08:00 | Wed, Thu |
+| Thu 20:00 | Fri 08:00 | Fri, Sat, Sun |
+
+The agreement: a brief the owner has **not answered by its reply time is approved**, and the owner may
+still pull any scheduled thread before it posts. So a batch is one brief for all its posting days, and
+"The day" below runs once per posting day inside it (one `runs/R<date>/` each), with the brief in the
+first day's folder.
+
+- **Send**: write the brief to `runs/R<first day>/brief.md`, then
+  `node scripts/brief.mjs send --batch runs/R<first day>` (Telegram topic `telegram.topics.brief`; the
+  reply time is added to the message; `--dry` prints it).
+- **Read the answer**: `node scripts/brief.mjs status --batch runs/R<first day>`.
+  Exit 0 = approved (by the owner's "ok", or by the reply time passing), 3 = changes (printed in full:
+  apply them, then go on; edits to the brief are its approval), 2 = still waiting. Set
+  `telegram.ownerUserId` so only the owner's replies count.
+- Draft overnight right after the brief goes out; schedule nothing until status says approved.
+
 ## Where things live
 
 | What | Where |
@@ -50,10 +75,11 @@ Anything not read back from a provider is **unverified**, never "fine".
    - a slot inside the posting window, most of them in the heavy cluster, about 30 min apart.
    Then write the plug plan per page into `WORK/plug-plan.json` (shape in the header of `plug-plan.mjs`)
    and run `node plug-plan.mjs check WORK` until it is clean.
-4. **Brief = the one stop.** One packet readable in a minute: per page the donor (link, views, age) or
-   seed, the hook angle, heavy and light products, the slot in the operator's time zone, then the plug
-   plan block (`node plug-plan.mjs brief WORK`). Put anything you are unsure of on the brief as a
-   question. **Wait for the operator's words**; edits to the brief are its approval.
+4. **Brief = the one stop.** One packet readable in a minute: per posting day and page the donor (link,
+   views, age) or seed, the hook angle, heavy and light products, the slot in the owner's time zone, then
+   the plug plan block (`node plug-plan.mjs brief WORK`). Put anything you are unsure of on the brief as a
+   question. Send it with `brief.mjs send` and **wait for `brief.mjs status` to say approved** (the
+   owner's "ok", or no reply by the reply time).
 5. **Write** to the approved plug plan, word for word on titles, hand-off and duration. A fresh body for
    every cover on the donor's structure and style: hook at 80%+ of the donor, body overlap with the donor
    at most 10%, the day's threads kept apart from each other. Two CTAs per thread, heavy then light, from
@@ -75,7 +101,7 @@ Anything not read back from a provider is **unverified**, never "fine".
 
 ## Stop only for
 
-1. the brief, until the operator answers;
+1. the brief, until `brief.mjs status` says approved or the owner's changes are applied;
 2. a choice the brief did not cover: a swap outside it, a new product, an extra page, a rule change;
 3. a gate that will not pass after two honest rewrites (hold that row, ship the rest).
 
@@ -89,6 +115,7 @@ Anything not read back from a provider is **unverified**, never "fine".
 ## Never
 
 - Schedule anything the brief did not approve, or outside the posting window.
+- Schedule a thread the owner pulled, or post outside the batch's posting days.
 - Reuse an earlier body or another page's copy as a shortcut.
 - Put a product the page has never been approved for on a plug, or a non-Prime product.
 - Print or paste an API key.

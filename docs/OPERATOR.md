@@ -89,6 +89,11 @@ The schedule is `scripts/railway-cron.json` (UTC), each job a workflow in `.gith
 | swipe-copy | 22:00 daily | the operator's health swipe into his swipe base (`npm run swipe-copy`) |
 | weekly-report | Monday 02:00 | last week's views, clicks, orders, commission and split, to Telegram |
 
+**Delivery snapshot (once, at handover):** the agreement gives the buyer the full swipe as it stood on a
+set day, all niches. Run it once with the source pair set:
+`npm run swipe-copy -- --full --until 2026-12-01` (`--dry` first prints the counts). The daily job then
+keeps the health part current.
+
 Check: `node scripts/railway-cron.mjs --list` prints what runs this hour; `--run swipe-copy` runs one
 job now.
 
@@ -102,7 +107,9 @@ job now.
   `WEBHOOK_SECRET`, and the vendor groups his budget pays for. Then set `RT_BOT_URL` (that service's URL)
   and `RT_BOT_WEBHOOK_SECRET` (its `WEBHOOK_SECRET`) in his Railway variables so a scheduled post's T0 fires.
 - RT spend is a cost under the agreement: log it in `books/expenses.jsonl` (category `rt`, `paidBy` who
-  paid) so the weekly report and the settlement take it off before the split.
+  paid, `rts` the number of RTs bought) so the weekly report shows every RT and its cost, and the
+  settlement takes it off before the split. Bill RTs at the agreed price list (Schedule B), not the
+  vendors' public rates.
 
 ## 8. Hook clips (optional)
 
@@ -115,7 +122,9 @@ In a Claude Code session on his repository:
 
 1. `npm run check`, `npm run secrets:status`, `npm run onboard`: all pass.
 2. `/run --dry` for tomorrow: the brief comes out, nothing is written.
-3. `/run`: the brief goes to the buyer; once it is approved, the day is written, gated, scheduled and
+3. `/run`: the batch's brief goes to the buyer's Telegram (`node scripts/brief.mjs send`; set
+   `telegram.ownerUserId` and `telegram.topics.brief` in his `config/engine.json` first); once it is
+   approved (his "ok", or no reply by the reply time), the day is written, gated, scheduled and
    read back. Commit `runs/`.
 4. The next Monday the weekly report arrives in his Telegram group. Settle a period with
    `npm run settle` once Levanta has paid it out (`/weekly`).

@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // npm run onboard                    where the setup stands: config, secrets, update bridge, next step
 // npm run onboard -- airtable-create --workspace wspXXXX   build the engine's 5 bases in your Airtable workspace
+// npm run onboard -- seeds              load the starter seeds (seeds/*) into your Seeds table
 // npm run onboard -- airtable [--write]   map the Airtable bases' table ids into config/airtable.json
 // npm run onboard -- typefully [--write]  fill each page's typefullySocialSetId in config/pages.json
 // npm run onboard -- telegram             list the groups the bot has seen, with their chat ids
 //
 // Keys come from the environment (.env locally, read by `npm run onboard`). Nothing here prints a
 // key's value. The guided version of these steps is the /onboard skill (.claude/skills/onboard).
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -133,6 +134,27 @@ async function airtableCreate() {
   console.log('\nAll fields built.');
 }
 
+// Loads seeds/<name>/{seed.json, skeleton.md, mechanics.md} into the Seeds table, skipping names
+// the table already has.
+async function seeds() {
+  const pat = need('AIRTABLE_PAT'), base = need('REGISTRY_BASE_ID');
+  const table = readJson(cfgPath('airtable'))?.tables?.seeds;
+  if (!table) { console.error('config/airtable.json has no seeds table yet: run npm run onboard -- airtable-create first.'); process.exit(1); }
+  const dir = join(ROOT, 'seeds');
+  const names = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  const have = new Set((await atCall('GET', `/${base}/${table}?fields%5B%5D=Name&pageSize=100`, pat)).records.map((r) => String(r.fields.Name || '').toLowerCase()));
+  const rows = [];
+  for (const n of names) {
+    if (have.has(n)) { console.log(`  ${n}: already in your Seeds table`); continue; }
+    const meta = readJson(join(dir, n, 'seed.json')) || {};
+    rows.push({ fields: { Name: n, Emoji: meta.emoji || '', Status: 'Active', Version: meta.version || 1,
+      Skeleton: readFileSync(join(dir, n, 'skeleton.md'), 'utf8'), Mechanics: readFileSync(join(dir, n, 'mechanics.md'), 'utf8'),
+      ...(meta.homeCell ? { 'Home Cell': JSON.stringify(meta.homeCell, null, 1) } : {}) } });
+  }
+  for (let i = 0; i < rows.length; i += 10) await atCall('POST', `/${base}/${table}`, pat, { records: rows.slice(i, i + 10), typecast: true });
+  console.log(`loaded ${rows.length} seed(s)${rows.length ? `: ${rows.map((r) => r.fields.Name).join(', ')}` : ''}`);
+}
+
 async function typefully() {
   const key = need('TYPEFULLY_API_KEY');
   const body = await getJson('https://api.typefully.com/v2/social-sets?limit=50', { Authorization: `Bearer ${key}` });
@@ -185,8 +207,8 @@ function status() {
   process.exit(todo ? 1 : 0);
 }
 
-const run = { status, airtable, 'airtable-create': airtableCreate, typefully, telegram }[cmd];
-if (!run) { console.error(`unknown command ${cmd}: status, airtable-create, airtable, typefully or telegram`); process.exit(1); }
+const run = { status, airtable, 'airtable-create': airtableCreate, seeds, typefully, telegram }[cmd];
+if (!run) { console.error(`unknown command ${cmd}: status, airtable-create, airtable, seeds, typefully or telegram`); process.exit(1); }
 Promise.resolve(run()).catch((err) => {
   console.error(`onboard ${cmd}: ${err.message}`);
   if (cmd === 'telegram' && /409/.test(err.message)) console.error('This bot already has a webhook (it is in use by a running service). Use a new bot from @BotFather for setup, or ask the operator.');

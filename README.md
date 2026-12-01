@@ -1,11 +1,13 @@
 # an-engine
 
 The engine behind a licensed health-thread affiliate operation on X. A buyer owns the pages and the
-accounts; the operator runs the engine for them on operator hosting, for a share of the profit.
+accounts (every tool is in the buyer's name); the operator runs the engine for them, for a share of the profit.
 
 **One clone per buyer.** This repository is the template. Each buyer gets a private clone
-(`pi-<buyer>`) that adds only its own `config/*.json`; engine updates reach every clone as one merge
-per release (see [docs/UPSTREAM.md](docs/UPSTREAM.md)).
+that adds its own `config/*.json` and may change anything else. While the partnership runs, engine
+updates reach every clone weekly through the update bridge, and the buyer's own changes win every
+collision (see [docs/UPSTREAM.md](docs/UPSTREAM.md)). New owners start with `/onboard` in Claude Code
+([docs/ONBOARDING.md](docs/ONBOARDING.md)).
 
 ## What is in it
 
@@ -19,6 +21,7 @@ per release (see [docs/UPSTREAM.md](docs/UPSTREAM.md)).
 | Reach | Publish retry, RT tier ladder (n8n), hook clips | Planned (PR 6) |
 | Ops | Telegram, daily brief routine, sweep, Railway cron, page onboarding | Planned (PR 7) |
 | Config + secrets | Buyer config layer, secrets contract, leftover-ID check | **Done (PR 1)** |
+| Onboarding + updates | `/onboard` guided setup, onboard helpers, weekly update bridge (buyer wins collisions) | **Done (PR 3)** |
 
 ## Commands
 
@@ -28,6 +31,8 @@ npm run check             # every gate: tests, example config, leftover ids (+ b
 npm run check:config      # validate config/*.json in a buyer's clone
 npm run secrets:status    # which secrets are set (never their values)
 npm run check:leftovers   # no operator or other-buyer ids in tracked files
+npm run onboard           # where setup stands; subcommands airtable | typefully | telegram (--write)
+npm run engine:update     # take the latest engine release now (add -- --dry to preview)
 ```
 
 Node 22 or newer. `npm ci` installs the runtime dependencies.

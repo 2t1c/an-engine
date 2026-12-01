@@ -1,0 +1,64 @@
+# The update bridge (docs/UPSTREAM.md). Runs in a buyer's clone only: every Monday it takes the
+# latest engine release on a branch, keeps the buyer's side of every collision, runs the check,
+# opens a pull request and merges it when the check passes. A failed check leaves the PR open
+# for the operator. No ENGINE_READ_TOKEN secret = the bridge is closed and this does nothing.
+name: engine update
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bridge open?
+        id: gate
+        env:
+          TOKEN: ${{ secrets.ENGINE_READ_TOKEN }}
+          ENGINE_REPO: ${{ vars.ENGINE_REPO }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ENGINE_REPO" ] || [ "$ENGINE_REPO" = "$GITHUB_REPOSITORY" ]; then
+            echo "open=false" >> "$GITHUB_OUTPUT"; echo "Bridge closed (no token or engine repo set, or this is the engine)."
+          else
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.open == 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.open == 'true'
+        with:
+          node-version: 22
+      - name: Take the engine release
+        id: sync
+        if: steps.gate.outputs.open == 'true'
+        env:
+          TOKEN: ${{ secrets.ENGINE_READ_TOKEN }}
+          ENGINE_REPO: ${{ vars.ENGINE_REPO }}
+        run: |
+          npm ci --no-audit --no-fund
+          git config user.name "engine-update"
+          git config user.email "engine-update@users.noreply.github.com"
+          git remote add upstream "https://x-access-token:${TOKEN}@github.com/${ENGINE_REPO}.git"
+          set +e
+          node scripts/engine-sync.mjs --push
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "1" ]; then exit 1; fi
+      - name: Open the pull request
+        if: steps.gate.outputs.open == 'true' && (steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.sync.outputs.code }}
+        run: |
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          gh pr create --base main --head "$branch" --title "Engine update ${branch#engine-update-}" --body-file tmp/engine-update.md
+          if [ "$CODE" = "0" ]; then gh pr merge "$branch" --merge --delete-branch; fi

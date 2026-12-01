@@ -1,0 +1,7 @@
+# Paths engine updates never change in this copy (docs/UPSTREAM.md).
+# Always kept, without listing them: config/, voice/, experiments/, .engine-keep, .engine-version.json, .env
+# Add your own below, one per line. A line ending in / is a folder; * matches within a folder.
+#
+# Example:
+# style/
+# prompts/my-hooks.md

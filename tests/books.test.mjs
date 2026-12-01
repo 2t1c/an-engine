@@ -103,3 +103,16 @@ test('engine.budget is optional and validated', () => {
   assert.deepEqual(validateEngine({ ...base, budget: { rtMonthly: 1000, bufferMonthlyCap: 500 } }), []);
   assert.equal(validateEngine({ ...base, budget: { rtMonthly: -1 } }).length, 1);
 });
+
+test('weekly: RT count and cost per RT from rt rows that carry rts', () => {
+  const { rows, problems } = parseExpenses([
+    JSON.stringify({ date: '2026-12-02', category: 'rt', amount: 30, paidBy: 'owner', approved: true, rts: 20 }),
+    JSON.stringify({ date: '2026-12-03', category: 'rt', amount: 15, paidBy: 'owner', approved: true, rts: 10 }),
+    JSON.stringify({ date: '2026-12-03', category: 'rt', amount: 5, paidBy: 'owner', approved: true, rts: 0 }),
+  ].join('\n'));
+  assert.equal(rows.length, 2);
+  assert.match(problems[0], /rts a whole number/);
+  const week = { commission: 100, orders: 2, clicks: 50, byPage: {}, top: [] };
+  const text = formatWeekly({ range: { from: '2026-12-01', to: '2026-12-07' }, week, month: week, weekExpenses: rows, monthExpenses: rows });
+  assert.match(text, /RTs this week: 30, \$45\.00 \(\$1\.50 per RT/);
+});

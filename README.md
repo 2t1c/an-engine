@@ -36,6 +36,8 @@ npm run onboard           # where setup stands; subcommands airtable-create | ai
 npm run engine:update     # take the latest engine release now (add -- --dry to preview)
 npm run weekly-report     # last week's commissions, expenses and estimated split (-- --send posts it)
 npm run swipe-copy        # the operator's health swipe into this clone's swipe base (daily on Railway)
+npm run swipe-copy -- --full --until 2026-12-01   # once: the whole swipe as it stood that day
+npm run brief -- next     # the next batch: brief time, reply-by, posting days
 npm run settle -- --from YYYY-MM-DD --to YYYY-MM-DD [--record]   # settle a period once Levanta pays
 ```
 

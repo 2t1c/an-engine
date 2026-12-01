@@ -11,6 +11,36 @@
     "heavyClusterEnd": "19:00",
     "threadsPerPagePerDay": 1
   },
+  "batches": {
+    "timezone": "Asia/Saigon",
+    "list": [
+      {
+        "brief": "Sun 20:00",
+        "replyBy": "Mon 08:00",
+        "days": [
+          "Mon",
+          "Tue"
+        ]
+      },
+      {
+        "brief": "Tue 20:00",
+        "replyBy": "Wed 08:00",
+        "days": [
+          "Wed",
+          "Thu"
+        ]
+      },
+      {
+        "brief": "Thu 20:00",
+        "replyBy": "Fri 08:00",
+        "days": [
+          "Fri",
+          "Sat",
+          "Sun"
+        ]
+      }
+    ]
+  },
   "profitShare": {
     "operatorPct": 50,
     "costs": [
@@ -35,11 +65,13 @@
     "copyWindowDays": 30
   },
   "telegram": {
+    "ownerUserId": 0,
     "topics": {
       "alerts": 0,
       "posted": 0,
       "fuel": 0,
-      "weekly": 0
+      "weekly": 0,
+      "brief": 0
     }
   },
   "burner": null

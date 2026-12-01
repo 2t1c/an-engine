@@ -103,7 +103,9 @@ cp config/products.example.json config/products.json
 npm run check
 npm run onboard
 ```
-Both must pass. Then tell the operator you're done.
+Both must pass. Then tell the operator you're done: the operator loads the starter seeds, checks the
+shelf on your Levanta account, sets up the job schedule and runs the first day with you
+(`docs/OPERATOR.md`).
 
 ## Updates
 

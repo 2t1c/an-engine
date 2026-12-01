@@ -1,0 +1,118 @@
+# Operator handoff: from an empty repo to the first scheduled day
+
+This is the operator's checklist for one buyer. The buyer's side is `docs/ONBOARDING.md` (or `/onboard`
+in Claude Code); this file is everything the operator does around it, in order. Each step ends on a check.
+
+| # | Step | Who | Check |
+|---|---|---|---|
+| 1 | Make the clone | operator | `git log -1` on the buyer's `main` = the engine release |
+| 2 | Open the update bridge | operator | `engine update` workflow runs green by hand |
+| 3 | Buyer onboarding (accounts, keys, bases, config) | buyer | `npm run check` and `npm run onboard` pass |
+| 4 | Starter data: seeds | operator | `npm run onboard -- seeds` loads 3 |
+| 5 | Shelf check on the buyer's Levanta | operator | one test link per heavy product lands on its ASIN |
+| 6 | Railway cron service | operator | `node scripts/railway-cron.mjs --list` shows 7 jobs |
+| 7 | Reach: RT ladder and the RT bot | operator | one test post gets its T0 |
+| 8 | Hook clips (optional) | operator | `CLIPPER_URL` answers |
+| 9 | Dry run, then the first day | operator | `/run --dry`, then `/run` |
+
+## 1. Make the clone
+
+The buyer makes an empty private repository and adds the operator with write access. Then follow
+`docs/UPSTREAM.md`, *Making a buyer's clone*. Clone `main` only.
+
+## 2. Open the update bridge
+
+In the buyer's repository settings:
+
+- secret `ENGINE_READ_TOKEN`: a fine-grained token made by the operator, **Contents: read** on the engine
+  repository only;
+- variable `ENGINE_REPO`: the engine repository as `owner/name`.
+
+Run the `engine update` workflow once by hand from the Actions tab. When the partnership ends, revoke the
+token; the clone keeps working as it stands.
+
+## 3. Buyer onboarding
+
+The buyer runs `/onboard` (or `docs/ONBOARDING.md`) in his own name: GitHub, X pages with Premium,
+Telegram group and bot, Typefully with every page connected, Airtable (`airtable-create` builds the five
+bases in his workspace), Levanta API key, config, Railway project. He invites the operator into each.
+
+Never ask the buyer for a key's value. Keys go in his `.env` and his Railway variables, nowhere else.
+
+## 4. Starter data
+
+```sh
+npm run onboard -- seeds       # olive, peach, clover into his Seeds table, Status Active
+```
+
+- `products.json` is the starting shelf (EPC 0 everywhere, so the first weeks pick by fit, and the
+  board learns his own EPC from his clicks).
+- `config/about-me/about-me.json` (optional): one about-me tweet per page, `{ "accounts": { "<page id>":
+  { "x": "<text>", "images": ["a.png"] } } }`, images in `config/about-me/images/`. Without the file the
+  run ships without the about-me tweet.
+- Writing rules the run follows: `docs/thread-laws.md`, `docs/thread-craft.md`, `docs/glue.md`,
+  `docs/cta-templates.md`, `docs/substance-cards.md`.
+
+## 5. Shelf check on the buyer's Levanta
+
+His Levanta account must be approved for the brands on the shelf before a link to them earns. For each
+product the first run will plug heavy, mint one test link and follow it:
+
+```sh
+node mint-link.mjs --asin <ASIN> --subid <page prefix>-shelfcheck
+node check-links.mjs --link <the minted url>
+```
+
+A product his account cannot mint comes off the plan until he is approved for the brand.
+
+## 6. Railway cron service
+
+In the buyer's Railway project, add one service from his repository:
+
+- **Start command** `node scripts/railway-cron.mjs`, **cron schedule** `5 * * * *` (hourly).
+- **Variables**: every key from his `.env`, plus the operator's:
+  - `GH_PUSH_TOKEN`: fine-grained token, **Contents: read and write** on his repository only (the jobs
+    push their logs back);
+  - `CLONE_REPO`: his repository as `owner/name`;
+  - `SWIPE_SOURCE_PAT`: an Airtable token from the operator's account, `data.records:read` and
+    `schema.bases:read` on the operator's swipe base only; `SWIPE_SOURCE_BASE_ID`: that base.
+
+The schedule is `scripts/railway-cron.json` (UTC), each job a workflow in `.github/workflows`:
+
+| Job | When (UTC) | What |
+|---|---|---|
+| publish-retry | hourly | a post that failed on X is retried twice, then Telegram |
+| link-sentinel | 03, 11, 19 | every tracked link on live and scheduled posts; a dead one is re-minted |
+| registry-sync | 16:30 daily | posts, views, links and revenue into Published Content |
+| harvest-gate | 17:20 daily | pots and covers judged against the farm gate |
+| sweep | 01:00 daily | every check; Telegram only on a critical finding |
+| swipe-copy | 22:00 daily | the operator's health swipe into his swipe base (`npm run swipe-copy`) |
+| weekly-report | Monday 02:00 | last week's views, clicks, orders, commission and split, to Telegram |
+
+Check: `node scripts/railway-cron.mjs --list` prints what runs this hour; `--run swipe-copy` runs one
+job now.
+
+## 7. Reach
+
+- **RT ladder**: the boosts stay on the operator's n8n. Add his pages to the ladder there with their own
+  lane, and his Telegram group as the place its pings go.
+- **RT bot**: his Telegram group becomes a client group on the operator's RT bot (`/credits` in his group).
+  Set `RT_BOT_URL` and `RT_BOT_WEBHOOK_SECRET` in his Railway variables so a scheduled post's T0 fires.
+- RT spend is a cost under the agreement: log it in `books/expenses.jsonl` (category `rt`, `paidBy` who
+  paid) so the weekly report and the settlement take it off before the split.
+
+## 8. Hook clips (optional)
+
+The clipper is operator-hosted. Set `CLIPPER_URL` and `CLIPPER_SERVICE_KEY` in his Railway variables.
+Without them the run puts the donor's own media on the hook instead of a fresh clip.
+
+## 9. Dry run, then the first day
+
+In a Claude Code session on his repository:
+
+1. `npm run check`, `npm run secrets:status`, `npm run onboard`: all pass.
+2. `/run --dry` for tomorrow: the brief comes out, nothing is written.
+3. `/run`: the brief goes to the buyer; once it is approved, the day is written, gated, scheduled and
+   read back. Commit `runs/`.
+4. The next Monday the weekly report arrives in his Telegram group. Settle a period with
+   `npm run settle` once Levanta has paid it out (`/weekly`).

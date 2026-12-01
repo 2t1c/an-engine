@@ -141,10 +141,15 @@ export function gatePot(spec, { origin = null } = {}) {
   return { ok, plugsAt: g.plugsAt || [], tweets: tweets.length, ...findings };
 }
 
-function loadOrigin(seedRecId) {
-  const p = join(HERE_DIR, 'queues', 'origins', `${seedRecId}.json`);
-  if (!seedRecId || !existsSync(p)) return null;
-  try { return JSON.parse(readFileSync(p, 'utf8')).tweets || null; } catch { return null; }
+// The seed's origin thread: queues/origins/<Seeds rec id>.json, else seeds/<name>/origin.json (the starter
+// seeds a clone loads with `npm run onboard -- seeds`, whose Seeds rows get new ids in the owner's base).
+function loadOrigin(seedRecId, potOf = null) {
+  const files = [seedRecId && join(HERE_DIR, 'queues', 'origins', `${seedRecId}.json`), potOf && join(HERE_DIR, 'seeds', String(potOf).toLowerCase(), 'origin.json')].filter(Boolean);
+  for (const p of files) {
+    if (!existsSync(p)) continue;
+    try { return JSON.parse(readFileSync(p, 'utf8')).tweets || null; } catch { return null; }
+  }
+  return null;
 }
 
 function main() {
@@ -164,7 +169,7 @@ function main() {
   for (const f of files) {
     let spec;
     try { spec = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { console.log(`✗ ${f}: ${e.message}`); bad++; continue; }
-    const origin = spec.lane === 'cover' ? (Array.isArray(spec.donorTweets) && spec.donorTweets.length ? spec.donorTweets : loadOrigin(spec.recId)) : loadOrigin(spec.seedRecId);
+    const origin = spec.lane === 'cover' ? (Array.isArray(spec.donorTweets) && spec.donorTweets.length ? spec.donorTweets : loadOrigin(spec.recId)) : loadOrigin(spec.seedRecId, spec.potOf);
     const r = gatePot(spec, { origin });
     const name = f.split('/').pop().replace('.greenhouse.json', '');
     const ticket = Array.isArray(spec.dials) ? (spec.dials.length ? spec.dials.map((d) => `${d.dial}: ${d.from} → ${d.to}`).join(' · ') : 'control') : 'NO TICKET';

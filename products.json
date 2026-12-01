@@ -1,12 +1,3425 @@
 {
   "meta": {
-    "partnered_total": 5344,
-    "kept": 293,
-    "refreshed": "2026-10-19",
-    "live_accessible": 9300,
-    "unavailable": 32,
-    "shelf_v2": "2026-11-04: +52 rows from the shelf v2 scout (best SKU per substance viral threads name, heart gaps, newly opened LifeSeasons/Naturealm/Resilia/Sunergetic brands)."
+    "note": "Starter shelf for the health niche: Prime / ships-from-Amazon supplements. EPC starts at 0 and fills from your own Levanta numbers. A brand you are not partnered with on Levanta cannot be minted until you request the partnership.",
+    "refreshed": "2026-12-01"
   },
-  "products": [],
+  "products": [
+    {
+      "asin": "B089P2SN8D",
+      "title": "Magnesium Citrate & Oxide 500mg Complex Supplement - High Absorption Maximum Strength - Helps Support Bone Density and Strength, Muscles, Energy and Sleep - 120 Vegan Capsules",
+      "brand": "Nurturly Nutrition",
+      "category": "Magnesium Mineral Supplements",
+      "price": "24.97",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BB1NCSJM",
+      "title": "Vitamin B Complex with Vitamin C - Contains All Essential B Vitamins - B1, B2, B3, B5, B6, B7, B9, B12 and Biotin - Super B Complex Vitamins for Energy, Immunity and Mood Support - 90 Capsules",
+      "brand": "Nurturly Nutrition",
+      "category": "Vitamin B-Complex Supplements",
+      "price": "19.97",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DB2T6VSJ",
+      "title": "Mind Bodhi Single-Loop Toe Separators 4-Pack: Correcting Bunions and Restoring Toes to Their Original Shape - For Men and Women - Toe Spacers Bunion Corrector - Clear",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBR9F853",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Large Size – Black",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C7WRMTWS",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Regular Size – Black",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B086G7NT2Y",
+      "title": "Mind Bodhi Single-Loop Toe Separators 4-Pack: Correcting Bunions and Restoring Toes to Their Original Shape - For Men and Women - Toe Spacers Bunion Corrector - Pink",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B076R2HX2V",
+      "title": "Nutricost D-Mannose 1000mg Per Serving, 120 Capsules - 500mg Per Capsule, Urinary Tract Health, Non-GMO and Gluten Free",
+      "brand": "Nutricost",
+      "category": "Urinary Tract Infection Treatments",
+      "price": "14.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B089MWRQG3",
+      "title": "NURTURLY Vitamin B Complex - Contains All Essential B Vitamins - B1, B2, B3, B5, B6, B7, B9, B12 and Biotin - Super B Complex Vitamins for Energy, Immunity and Mood Support - 90 Tablets",
+      "brand": "Nurturly Nutrition",
+      "category": "Vitamin B-Complex Supplements",
+      "price": "24.97",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B089P4LGW3",
+      "title": "Turmeric Curcumin with BioPerine Black Pepper and 95% Curcuminoids - High Absorption Turmeric Supplements 1300mg for Hearth Health - Non-GMO, Gluten Free - 120 Capsules",
+      "brand": "Nurturly Nutrition",
+      "category": "Turmeric Herbal Supplements",
+      "price": "18.97",
+      "commission": 0.5,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B089P2MKX9",
+      "title": "Turmeric Curcumin with BioPerine & Ginger, Black Pepper and 95% Curcuminoids - High Absorption Turmeric Supplements for Hearth Health - Non-GMO, Gluten Free - 120 Capsules",
+      "brand": "Nurturly Nutrition",
+      "category": "Turmeric Herbal Supplements",
+      "price": "18.97",
+      "commission": 0.5,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B07M86FJ1W",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Regular Size – Pink",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07M5C72VQ",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Regular Size – Blue",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07M5BZ66K",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Regular Size – White",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B089N5X2LG",
+      "title": "Omega 3 Fish Oil 2000mg, 800mg EPA and 600mg DHA - Enteric Coated and Burpless - Supports Brain, and Heart - Burpless, Non-GMO, 3rd Party Lab Tested and NSF Certified - 120 Softgels",
+      "brand": "Nurturly Nutrition",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "29.97",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KITQG0A",
+      "title": "Nutricost Whey Protein Powder, Unflavored, 5 pounds - from Whey Protein Concentrate",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBR9MJ18",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Large Size – Blue",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09QFSDLL5",
+      "title": "Nutricost Magnesium L-Threonate As Magtein 2000mg, 120 Capsules - Non-GMO, Gluten Free, Vegetarian Friendly",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "44.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B086FXL5GT",
+      "title": "Mind Bodhi Single-Loop Toe Separators 4-Pack: Correcting Bunions and Restoring Toes to Their Original Shape - For Men and Women - Toe Spacers Bunion Corrector - Blue",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBRC5CK9",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Large Size - Clear",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B086G2HRLV",
+      "title": "Mind Bodhi Single-Loop Toe Separators 4-Pack: Correcting Bunions and Restoring Toes to Their Original Shape - For Men and Women - Toe Spacers Bunion Corrector - White",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09SFFJP1P",
+      "title": "Nutricost Beet Root 2400mg, 180 Capsules - CCOF Certified Made with Organic Beet Root, Superfood, 60 Servings",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "14.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D9ZXBJ14",
+      "title": "Mind Bodhi Toe Separators/Toe Spacers - For Men and Women - Regular Size – Clear",
+      "brand": "MIND BODHI",
+      "category": "Toe Separators",
+      "price": "9.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IQB2UYS",
+      "title": "Nutricost Vitamin B12 (Methylcobalamin) 2000mcg, 240 Capsules - Vegetarian Caps, Non-GMO, Gluten Free B12 Supplement",
+      "brand": "Nutricost",
+      "category": "Vitamin B12 Supplements",
+      "price": "15.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07S1SKXBY",
+      "title": "Plantvital D Mannose Capsules with Cranberry - D-mannose 1000mg per serving - High Potency for Bladder, Kidney and Urinary Tract Support - Cranberry Powder with Hibiscus and Dandelion- 2 Months Supply",
+      "brand": "PlantVital",
+      "category": "Urinary Tract Infection Treatments",
+      "price": "17.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07VX8N89N",
+      "title": "Plantvital Berberine 1200mg (2 caps) Non-GMO Supplement for Immunity Support and Normal Cardiovascular Health - 240 Count, Vegan, and Made in the USA",
+      "brand": "PlantVital",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "39.99",
+      "commission": 0.48,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B08DTNQD4R",
+      "title": "Plantvital Vegan Protein Powder Plant Based, Organic Protein Powder Chocolate 24g/0g Sugar, 12 Superfoods, Veggies, Probiotics, Raw Cocoa, Kale, Beets, Spirulina, Pea, Gluten-Free, Keto Friendly,32oz",
+      "brand": "PlantVital",
+      "category": "Sports Nutrition Protein Powder Blends",
+      "price": "51.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08FCP97SP",
+      "title": "Plantvital D Mannose Capsules with Cranberry - D-mannose 1000mg per serving - High Potency for Bladder, Kidney and Urinary Tract Support - Cranberry Powder with Hibiscus and Dandelion- 6 Months Supply",
+      "brand": "PlantVital",
+      "category": "Urinary Tract Infection Treatments",
+      "price": "44.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07S258SWR",
+      "title": "Plantvital Berberine Organic - Berberine 1200mg (per 2 Capsules) Non-GMO Berberine Supplement for Immunity Support and Normal Cardiovascular Health - 120 Count, Vegan, and Made in the USA",
+      "brand": "PlantVital",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "32.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07YL8PM7J",
+      "title": "Plantvital Unflavored Organic Vegan Protein Powder - 15 Superfoods, Veggies and Probiotics - Organic Plant-Based Protein Powder - All BCAA’s, Gluten Free - 16oz (Pack of 2)",
+      "brand": "PlantVital",
+      "category": "Sports Nutrition Protein Powder Blends",
+      "price": "44.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07JNQPJFL",
+      "title": "Plantvital Unflavored Organic Vegan Protein Powder - 15 Superfoods, Veggies and Probiotics - Organic Plant-Based Protein Powder - All BCAA’s, Gluten Free - 16oz -1 Pouch",
+      "brand": "PlantVital",
+      "category": "Sports Nutrition Protein Powder Blends",
+      "price": "29.99",
+      "commission": 0.48,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B07XV8LTYG",
+      "title": "PlantVital Vegan Protein Powder Plant Based, Organic Protein Powder Chocolate, 24g/0g sugar, 12 Superfoods, Veggies, Probiotics, Raw Cocoa, Kale, Beets, Spirulina, Pea, Gluten-Free, Keto-Friendly,16oz",
+      "brand": "PlantVital",
+      "category": "Sports Nutrition Protein Powder Blends",
+      "price": "36.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07XSKJ7SJ",
+      "title": "Plantvital D Mannose Capsules with Cranberry - D-mannose 1000mg per serving - High Potency for Bladder, Kidney and Urinary Tract Support - Cranberry Powder with Hibiscus and Dandelion- 4 Months Supply",
+      "brand": "PlantVital",
+      "category": "Urinary Tract Infection Treatments",
+      "price": "32.99",
+      "commission": 0.48,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00N03NZTW",
+      "title": "TruSkin Retinol Serum for Face – Gentle, Skin Friendly Anti-Aging Retinoid with Hyaluronic Acid, Cica & Vitamin E – Retinol Facial Serum for Smoother-Looking Skin & Improved Texture, 1 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "29.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BKTTBP4M",
+      "title": "TruSkin Vitamin C Super Serum for Face - Five Skin Benefits in One Serum with Vitamin C, Retinol, Niacinamide, Hyaluronic Acid & Squalane - Brighten, Firm & Smooth the Look of Skin, 2 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "39.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09KDK9929",
+      "title": "Auraglow Whitening Toothpaste, Hydrogen Peroxide Toothpaste with Fluoride, Whitens Teeth, Prevents Cavities, Strengthens Enamel for Adults, Kids Oral Care, Wintergreen Flavor, 4 oz (1 Pack)",
+      "brand": "Auraglow",
+      "category": "Toothpaste",
+      "price": "6.99",
+      "commission": 0.4,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0FM9VMFSG",
+      "title": "Auraglow Daily Toothpaste, Anticavity Fluoride Toothpaste, Helps Prevent Cavities, Helps Strengthen Enamel, Freshens Breath, for Adults, Kids Oral Care, Wintergreen Flavor, 4 oz (1 Pack)",
+      "brand": "Auraglow",
+      "category": "Toothpaste",
+      "price": "3.6",
+      "commission": 0.4,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B09KF4T4WK",
+      "title": "Auraglow Teeth Whitening Strips, Sensitive Whitening Strips, 14 Whitening Treatments, 8% Hydrogen Peroxide with Nano Hydroxyapatite (nHAp) to Reduce Sensitivity and Protect Enamel, 28 Strips, Mint",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening Strips",
+      "price": "29.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FHL1R3Y4",
+      "title": "Auraglow Extra Strength Teeth Whitening Strips, Strong Whitening Strips, 14 Whitening Treatments, 11% Hydrogen Peroxide with Nano Hydroxyapatite to Reduce Sensitivity & Protect Enamel, 28 Strips, Mint",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening Strips",
+      "price": "26",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DLLDZHW7",
+      "title": "AURAGLOW Sonic Electric Toothbrush for Adults – Rechargeable, 40,000 VPM, 5 Modes, Removes 10x More Plaque, IPX7 Waterproof, Wireless Charging, 30-Day Battery, 2 Brush Heads & Travel Case",
+      "brand": "Auraglow",
+      "category": "Sonic Toothbrushes",
+      "price": "36.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KMSTCWG",
+      "title": "TruSkin Vitamin C Super Serum for Face - Five Skin Benefits in One Serum with Vitamin C, Retinol, Niacinamide, Hyaluronic Acid & Squalane - Brighten, Firm & Smooth the Look of Skin - 1 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "24.79",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00K32VXTW",
+      "title": "TruSkin Hyaluronic Acid Serum for Face – 7 Ultra-Hydrating Ingredients – Moisturizing & Plumping Facial Serum for Smooth, Healthy-Looking Skin, 1 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "15.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00N03NZUG",
+      "title": "TruSkin Retinol Serum for Face – Gentle, Skin Friendly Anti-Aging Retinoid with Hyaluronic Acid, Cica & Vitamin E – Retinol Facial Serum for Smoother-Looking Skin & Improved Texture, 2 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "35.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BRTJ7BJ1",
+      "title": "Physician's CHOICE Prebiotic-Probiotic - Multi-Strain Probiotics & Synergistic Prebiotics -Designed for Digestive Health, Supporting Gut Microbiome - Powerful PrePro for Gut Health - for Women & Men",
+      "brand": "Physician's Choice",
+      "category": "Prebiotic Nutritional Supplements",
+      "price": "23.97",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00W4VPE0O",
+      "title": "TruSkin Hyaluronic Acid Serum for Face - 7 Ultra-Hydrating Ingredients - Moisturizing & Plumping Facial Serum for Smooth, Healthy-Looking Skin, 2 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "28.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DX4M3GDJ",
+      "title": "TruSkin Sunscreen Serum for Face - SPF 30 Universal Tinted Mineral Sunscreen Face Serum with Zinc Oxide - Sheer, Lightweight Finish with Vitamin C, Hyaluronic Acid, Ceramides & Niacinamide, 1 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Sunscreens",
+      "price": "24.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07PN7FB1R",
+      "title": "Physician's CHOICE Probiotics for Weight Management & Bloating - 6 Probiotic Strains - Prebiotics - Key ingredient Cayenne - Supports Gut Health - Weight Management for Women & Men - Green Tea - 30 CT",
+      "brand": "Physician's Choice",
+      "category": "Fat Burner Supplements",
+      "price": "29.99",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D7QT3MC1",
+      "title": "Physician's Choice Kids Probiotic + Prebiotic Fiber Packets (Ages 1+) - Supports Regularity, Occasional Constipation & A Healthy Digestive System - No Allergens or Preservatives - Unflavored - 24 Pack",
+      "brand": "Physician's Choice",
+      "category": "Dietary Fiber Nutritional Supplements",
+      "price": "23.97",
+      "commission": 0.37,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B18YBN2X",
+      "title": "Physician's CHOICE Probiotics for Weight Management & Bloating - 6 Probiotic Strains - Prebiotics - Key ingredient Cayenne - Supports Gut Health - Weight Management for Women & Men - Green Tea - 60 CT",
+      "brand": "Physician's Choice",
+      "category": "Fat Burner Supplements",
+      "price": "49.97",
+      "commission": 0.37,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079GH6V2Z",
+      "title": "Nutricost Berberine HCl 1200mg , 60 Vegetarian Capsules - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Herbal Supplements",
+      "price": "18.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBXVC5FV",
+      "title": "Nutricost Electrolytes Complex, Variety Pack Flavored, 40 Stickpacks - Advanced Hydration Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0CSZB6KPJ",
+      "title": "Ketologic Keto BHB (Strawberry Kiwi Flavor) 30 Servings - Exogenous Ketone Supplement with goBHB, Beta-Hydroxybutyrate Salts",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Products",
+      "price": "34.5",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DJQ2CCX5",
+      "title": "Nutricost N-Acetyl L-Cysteine (NAC) 600mg, 30 Vegan Capsules - GMO Free, Gluten Free, Vegetarian Caps",
+      "brand": "Nutricost",
+      "category": "Acetyl-L-Carnitine Nutritional Supplements",
+      "price": "8.5",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KITQDK8",
+      "title": "Nutricost Whey Protein Concentrate (Vanilla) 2LBS",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "41.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CCT1381Z",
+      "title": "Nutricost Citrus Bergamot Capsules 1,200mg, 120 Capsules - 25:1 Bergamot Extract - 60 Servings, Gluten Free, Vegan & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Natural Extracts",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09CXT8S6S",
+      "title": "Nutricost GABA (Gamma Aminobutyric Acid) 750mg, 240 Capsules, 240 Servings - Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Herbal & Nutritional Sleep Supplements",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BQ1DMSPP",
+      "title": "Why Not Natural Vitamin B12 Liquid Plus Folate - Organic Sublingual Extra Strength Vegan Drops - Methyl Supplement with Folinic",
+      "brand": "Why Not Natural",
+      "category": "Vitamin B12 Supplements",
+      "price": "21.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DH96Y2SL",
+      "title": "Nutricost Pets Skin & Coat Support Soft Chews for Dogs (Beef Flavored) 60 Soft Chews - Helps Support A Glossy Coat & Healthy Skin, NASC Certified",
+      "brand": "Nutricost",
+      "category": "Dog Treat Cookies, Biscuits & Snacks",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CV2RSRFX",
+      "title": "Nutricost Magnesium Glycinate Capsules (180 Capsules, 210 mg Per Serving) - Magnesium Glycinate Supplement for Gentle Absorption",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07B8BSGPL",
+      "title": "Physician's CHOICE Probiotics for Women - PH Balance, Digestive, UT, & Feminine Health - 50 Billion CFU - 6 Unique Strains for Her - Organic Prebiotics, Cranberry Extract+ - Women Probiotic - 30 CT",
+      "brand": "Physician's Choice",
+      "category": "Prebiotic Nutritional Supplements",
+      "price": "24.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DLDZSQ5T",
+      "title": "Nutricost KSM-66 Ashwagandha Root Extract 600mg, 30 Veggie Caps - 5% Withanolides - with BioPerine - Full-Spectrum Root Extract",
+      "brand": "Nutricost",
+      "category": "Ashwagandha",
+      "price": "9.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CSZBS7BY",
+      "title": "Ketologic Keto BHB (Mixed Berry Flavor) 30 Servings - Exogenous Ketone Supplement with goBHB, Beta-Hydroxybutyrate Salts",
+      "brand": "Nutricost",
+      "category": "7-Keto Nutritional Supplements",
+      "price": "34.5",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IFF5114",
+      "title": "Nutricost CLA (Conjugated Linoleic Acid) 800mg, 240 Softgels",
+      "brand": "Nutricost",
+      "category": "CLA Weight Loss Supplements",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DJN44Q1W",
+      "title": "Nutricost Collagen Peptides Powder (Chocolate Peanut Butter Flavored) 1 LB - Grass-Fed Collagen Hydrolysate, Gluten-Free",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBXQX9FY",
+      "title": "Nutricost Electrolytes Complex, Green Apple Flavored, 40 Stickpacks - Advanced Hydration Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D96XNV1B",
+      "title": "Nutricost Energy Complex Stickpack (20 Servings) Strawberry Kiwi Flavored - Gluten-Free + Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Powders",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B079H53D2B",
+      "title": "Physician's CHOICE Probiotics 60 Billion CFU - 10 Strains + Organic Prebiotics - Immune, Digestive & Gut Health - Supports Occasional Constipation, Diarrhea, Gas & Bloating - for Women & Men - 30ct",
+      "brand": "Physician's Choice",
+      "category": "Acidophilus Nutritional Supplements",
+      "price": "24.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C87VT8CW",
+      "title": "Nutricost Ubiquinol Softgels (120 Softgels | 100 mg Per Serving) - Superior Absorption Antioxidant | Active Form of CoQ10 - Gluten Free, Non-GMO",
+      "brand": "Nutricost",
+      "category": "CoQ10 Nutritional Supplements",
+      "price": "41",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07WFRD1ST",
+      "title": "Nutricost Tudca 500mg, 30 Capsules (Tauroursodeoxycholic Acid) - Premium Quality, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "25.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B074GTBN7V",
+      "title": "Why Not Natural Vitamin D3 K2 (MK-7) with Organic Spirulina, 10000 IU Extra Strength Supplement in Veggie Capsules, Supports Bone Health, Immune System and Mood",
+      "brand": "Why Not Natural",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "19.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DYLB3XNN",
+      "title": "Nutricost Ashwagandha Root Extract Herbal Supplement 600mg, 30 Capsules - Vegetarian, GMO-Free, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Ashwagandha",
+      "price": "9.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B074759LBV",
+      "title": "Nutricost Glucosamine Sulfate 1500mg, 240 Capsules - 750mg Per Capsule, Gluten Free, Non-GMO",
+      "brand": "Nutricost",
+      "category": "Glucosamine Nutritional Supplement",
+      "price": "18.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079Y1JFP3",
+      "title": "Ketologic Keto BHB (Patriot Pop Flavor) 30 Servings - Exogenous Ketone Supplement with goBHB, Beta-Hydroxybutyrate Salts",
+      "brand": "Nutricost",
+      "category": "",
+      "price": "34.5",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DHG1QDL7",
+      "title": "Physician's CHOICE Bloat & Gas Probiotic 5-in-1 Proactive Support + Daily Relief - Digestion & Gut Health- Herbals, Digestive Enzymes, Post & Prebiotics - Gas Relief for Adults - Women & Men - 30ct",
+      "brand": "Physician's Choice",
+      "category": "Lactase Nutritional Supplements",
+      "price": "39.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01N56OWWM",
+      "title": "Nutricost Colostrum 500mg, 120 Caps (2 Bottles)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "26.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07ZQT6WKS",
+      "title": "Nutricost Collagen Peptides Powder 1LB (454 G) (Vanilla) - Grass Fed Bovine Collagen Hydrolysate",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "22.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07X7J7GVK",
+      "title": "Nutricost Hyaluronic Acid Capsules 100mg,120 Vegetarian Capsules - Gluten Free, Non-GMO",
+      "brand": "Nutricost",
+      "category": "Hyaluronic Acid Nutritional Supplements",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09M9827JJ",
+      "title": "Why Not Natural Vitamin B Complex Liquid Drops - Supplement for Women - Vegan and Sublingual Forms of B1 B2 B3 B5 B6 Biotin Folate and Choline - Plus Blend for Energy Support",
+      "brand": "Why Not Natural",
+      "category": "Vitamin B-Complex Supplements",
+      "price": "22.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C4QD8YLQ",
+      "title": "Nutricost Boswellia Extract 180 Capsules for 90 Servings Per Bottle - Gluten Free and GMO Free, Vegan",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "15.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09MZTZ26R",
+      "title": "Nutricost Red Yeast Rice 1200mg, 120 Capsules - 60 Serv, Veggie Caps, Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Red Yeast Rice Herbal Supplements",
+      "price": "11.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CBHQP6WR",
+      "title": "Why Not Natural Vitamin B12 5000 mcg Supplement with Methylcobalamin, Adenosylcobalamin and Hydroxy B12 Complex with Methylfolate 1000 mcg, L-5-MTHF, Made with Organic Spirulina",
+      "brand": "Why Not Natural",
+      "category": "Vitamin Supplements",
+      "price": "21.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08KFHSWZ7",
+      "title": "Nutricost Magnesium Citrate 420mg, 120 Veggie Capsules - 60 Servings, Gluten Free, Non-GMO Supplement",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "11.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BVGF7594",
+      "title": "4-in-1 Magnesium Complex Supplement - Glycinate, Taurate, Malate, Orotate Blend - 300 mg per Serving, 120 Capsules",
+      "brand": "Why Not Natural",
+      "category": "Magnesium Mineral Supplements",
+      "price": "23.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079K32QB6",
+      "title": "Nutricost KSM-66 Ashwagandha Root Extract 600mg, 60 Veggie Caps - 5% Withanolides - with BioPerine - Full-Spectrum Root Extract",
+      "brand": "Nutricost",
+      "category": "Ashwagandha",
+      "price": "14.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07JNHQBBK",
+      "title": "Nutricost Valerian Root Extract 120 Capsules for 60 Servings Per Bottle - Vegetarian, GMO Free and Gluten Free",
+      "brand": "Nutricost",
+      "category": "Valerian Herbal Supplements",
+      "price": "11.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01F5QSHUS",
+      "title": "Nutricost TMG (Trimethylglycine) 750mg, 120 Capsules",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "9.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09M99XBHM",
+      "title": "Why Not Natural Vitamin A Drops 10000 IU - Liquid retinyl Palmitate with Coconut MCT Oil, Vegan VIT A Supplement for Skin - 1 oz sublingual Tincture",
+      "brand": "Why Not Natural",
+      "category": "Vitamin A Supplements",
+      "price": "18.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09WJPFVVP",
+      "title": "Nutricost Colostrum Powder 8 oz, Lactoferrin and Minimum 30% Immunoglobulins (IgG), from Bovine Colostrum, 3g Per Serving, 76 Servings",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "39.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FY2QSP75",
+      "title": "Motivational Daily Flip Calendar with 366 Affirmations, Quotes, Prompts & Reflections – Inspirational Gifts for Women, Perpetual Desk Calendar, Desk Decor for Women, Motivational Office Decor",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D2KZXNT2",
+      "title": "Motivational Calendar for Men – Daily Flip Calendar with 366 Inspirational Quotes – Inspirational Gifts for Him, Office Decor, Desk Accessories, Daily Affirmations, Perpetual Desk Calendar, Office Gifts",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KITQCW2",
+      "title": "Nutricost Whey Protein Concentrate (Chocolate) 5LBS",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09M98RKC5",
+      "title": "Why Not Natural 5-in-1 UTI Pills with D Mannose, Cranberry PAC Extract, Probiotics and Vitamin D - Urinary Health Formula for Women and Men",
+      "brand": "Why Not Natural",
+      "category": "Milk Thistle Herbal Supplements",
+      "price": "22.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01B3RWQNM",
+      "title": "Nutricost L-Theanine 200mg, 120 Capsules, Double Strength - Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "11.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CZMDPWG5",
+      "title": "Nutricost Berberine HCl with Ceylon Cinnamon Capsules (120 Capsules, 60 Servings) - Non-GMO, Animal-Free Product",
+      "brand": "Nutricost",
+      "category": "Cinnamon Herbal Supplement",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06XK15VXJ",
+      "title": "Nutricost Pure Collagen Hydrolysate (Bovine) Powder (3 Pack) - Grass Fed Bovine Collagen, 1LB Each",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "64.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08K633B9F",
+      "title": "Inspirational Calendar for Women – Daily Flip with 366 Positive Affirmation Quotes – Pink Office Decor, Perpetual Desk Calendar, Motivational Gifts for Women, Pink Desk Accessories, Daily Affirmations",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09NS38Q41",
+      "title": "Nutricost Electrolyte Complex Advanced Hydration (120 Capsules) - 8 Hydrating Electrolytes & Vitamins, Gluten Free, Non-GMO, Vegetarian",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CS4XF2FX",
+      "title": "Ketologic MCT Oil Powder (1 LB)",
+      "brand": "Nutricost",
+      "category": "MCT Oil Nutritional Supplements",
+      "price": "29.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08T6SS2SN",
+      "title": "Nutricost Inositol Capsules 500mg, 240 Capsules - Veggie Capsules, Non-GMO, Gluten Free (Myo-Inositol)",
+      "brand": "Nutricost",
+      "category": "Vitamin B8 (Inositol) Supplements",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D236JJGM",
+      "title": "Ketologic Keto Electrolyte Powder (Tropical Punch) 30 Servings - Sugar-Free Hydration Drink Mix with goBHB Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "20.99",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0DH92K7C3",
+      "title": "Nutricost Pets Calming Support Soft Chews for Dogs (Beef Flavored) 60 Soft Chews - Helps Manage Occasional Stress & Tension, NASC Certified",
+      "brand": "Nutricost",
+      "category": "Dog Relaxants",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0FMHFY5RK",
+      "title": "Punny Day-to-Day Calendar for 2026 | Funny Daily Desktop Calendar Christmas Stocking Stuffer Gift for Home or Office, Funny Desk Calendar 2026, Daily Tear Off Pages with Puns, White Elephant Gifts",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "7.99",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B08FV45PC9",
+      "title": "Nutricost Lion's Mane Mushroom Capsules 2100mg, 30 Servings - CCOF Certified Made with Organic, Vegetarian, Gluten Free, 700mg Per Capsule, 90 Capsules",
+      "brand": "Nutricost",
+      "category": "Mushrooms Herbal Supplements",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D96YGBMZ",
+      "title": "Nutricost Energy Complex Stickpack (20 Servings) Passionfruit Guava Flavored - Gluten-Free + Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Powders",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B01N79JO6Q",
+      "title": "Nutricost Colostrum 1000mg, 120 Capsules - Gluten Free & GMO Free, 60 Servings",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "15.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CFWRW9GB",
+      "title": "Nutricost Folic Acid (Vitamin B9) Vegetarian Gummies (120 Gummies, 1 mg Folic Acid Per Serving) - Supplement for Men & Women",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B5YPGQWW",
+      "title": "Nutricost Whey Protein Concentrate (Chocolate) 2LBS - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "41.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01JN8WWQ4",
+      "title": "Nutricost Potassium Citrate 99mg, 500 Capsules",
+      "brand": "Nutricost",
+      "category": "Potassium Mineral Supplements",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D4XJT1Y3",
+      "title": "Nutricost Organic Super Greens Powder (30 Servings) Orange Sunrise Flavor - Superfood Supplement Drink Mix",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B092HQK9MZ",
+      "title": "Nutricost Iron (As Ferrous Sulfate) 65mg, 240 Tablets - Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Iron Mineral Supplements",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B016398GQG",
+      "title": "Nutricost Maca Root Capsules (Lepidium meyenii) 750mg, 180 Capsules, 180 Servings",
+      "brand": "Nutricost",
+      "category": "Ayurveda Products",
+      "price": "15.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IO43YOC",
+      "title": "Nutricost Folic Acid (Vitamin B9) 1000 mcg, 240 Capsules (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "32.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D6JFYVHW",
+      "title": "Nutricost Electrolyte Complex Powder (60 Servings, Blue Raspberry) - Hydration Supplement Drink Mix with Vitamins and Minerals",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08QTDK41F",
+      "title": "Ketologic Keto Meal Replacement Shake Powder for Optimal Results + MCT Oil + Grass-Fed Whey - Perfectly Formulated Macros for Ketosis - 20 Servings - Vanilla",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "36.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CWLQZRBQ",
+      "title": "Daily Affirmations for Women – Perpetual Flip Calendar with 366 Positive Affirmations and Colorful Art – Affirmation Gifts, Self Care Desk Decor, Inspirational Office Accessories, Motivational",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07ZQSP3FH",
+      "title": "Nutricost Collagen Peptides Powder 1LB (454 G) (Chocolate) - Grass Fed Bovine Collagen Hydrolysate",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "22.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CW7VW21T",
+      "title": "Ketologic Grass Fed Collagen Hydrolysate Powder (Vanilla) (1 LB) - 37 Servings, 11 G Collagen Per Serving, 10 G Protein Per Serving - Grass-fed Collagen Peptides",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "28.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08NX93YVT",
+      "title": "KetoLogic Keto Meal Replacement Shake Powder for Optimal Results + MCT Oil + Grass-Fed Whey - Perfectly Formulated Macros for Ketosis - 20 Servings - Chocolate",
+      "brand": "Nutricost",
+      "category": "MCT Oil Nutritional Supplements",
+      "price": "36.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09Z3TPGRZ",
+      "title": "Physician's Choice Probiotics - PH Balance, Digestive, UT, & Feminine Health - 50 Billion CFU - 6 Unique Strains for Women - Organic Prebiotics, Cranberry Extract+ - Probiotic - 60 CT",
+      "brand": "Physician's Choice",
+      "category": "Prebiotic Nutritional Supplements",
+      "price": "38.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DLDH3TFF",
+      "title": "Nutricost Magtein Magnesium L-Threonate 2,000mg, 90 Capsules - Gluten Free, Vegetarian, 30 Servings",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "32.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06XKM7P97",
+      "title": "Nutricost Collagen Peptides Powder 1LB (454 G) - Grass Fed Bovine Collagen Hydrolysate (Unflavored)",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "22.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DPLNBD9V",
+      "title": "Nutricost Ceylon Cinnamon Capsules (240 Capsules) 1200mg per Serving - Gluten-Free",
+      "brand": "Nutricost",
+      "category": "Cinnamon Herbal Supplement",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FRF7GXBY",
+      "title": "Dad Joke Desk Calendar 2026 | Page A Day Tear Off Calendar Gift For The Dad Joke Lover, Great Christmas Gift, Funny Daily Dad Jokes Desk Calendar, Stocking Stuffer Gift For Men",
+      "brand": "RYVE",
+      "category": "",
+      "price": "7.99",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B09V4P2DVF",
+      "title": "Nutricost Whey Protein Concentrate (Strawberry Milkshake) 5LBS - Gluten Free & GMO Free",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KITQEPM",
+      "title": "Nutricost Whey Protein Powder, Vanilla, 5 pounds - Whey Protein Concentrate",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07FPBQ31W",
+      "title": "Nutricost Evening Primrose Oil 1,300mg, 120 Softgels - Cold Pressed, Non-GMO, Gluten Free, 120 Servings",
+      "brand": "Nutricost",
+      "category": "Evening Primrose Herbal Supplements",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01LWPP1GC",
+      "title": "Why Not Natural Organic Vitamin B12 Liquid - Sublingual Extra Strength 60 x 5000 mcg Methylcobalamin Drops, Vegan, Maximize Absorption and Energy",
+      "brand": "Why Not Natural",
+      "category": "Vitamin Supplements",
+      "price": "21.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B085MJGYH4",
+      "title": "Motivational Daily Flip Calendar with 366 Inspirational Quotes – Inspirational Gifts for Women, Perpetual Desk Calendar, Office Decor for Women, Daily Affirmations, Motivational Desk Decor",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CW3KHD4Z",
+      "title": "Nutricost L-Methylfolate 15mg, 120 Capsules (5-MTHF) - Vegan, Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B018GPDCV4",
+      "title": "Nutricost Turmeric Curcumin with BioPerine and 95% Curcuminoids, 2300mg, 120 Capsules, Veggie Capsules, 767mg Per Cap, 40 Servings, Gluten Free, Non-GMO",
+      "brand": "Nutricost",
+      "category": "Turmeric Herbal Supplements",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBXQWGYZ",
+      "title": "Nutricost Electrolytes Complex, Grape Flavored, 40 Stickpacks - Advanced Hydration Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DH9B2G78",
+      "title": "Nutricost Pets Multi-Functional Active & Healthy Lifestyle Support Soft Chews for Dogs (Beef Flavor) 60 Soft Chews",
+      "brand": "Nutricost",
+      "category": "Dog Supplements & Vitamins",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B09KVLBB78",
+      "title": "Why Not Natural Organic Vitamin D3 K2 (MK-7) Liquid Drops, 5000 IU of sublingual D3 with Coconut MCT Oil, for Strong Bones and Teeth, Heart and Immune Support",
+      "brand": "Why Not Natural",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "22.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B074GCB1ND",
+      "title": "Nutricost Vitamin C with Rose Hips 1025mg, 240 Capsules - Vitamin C 1,000mg, Rose Hips 25mg, Premium, Non-GMO, Gluten Free Supplement",
+      "brand": "Nutricost",
+      "category": "Vitamin C Supplements",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BLH9NQ2K",
+      "title": "RYVE Awaken Tarot Cards with Guide Book - Modern Tarot Deck Inspired by the Rider Waite, Tarot Cards for Beginners and Professionals",
+      "brand": "RYVE",
+      "category": "Fortune Telling Toys",
+      "price": "16.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DN83F6QS",
+      "title": "Nutricost Whey Protein Powder Pineapple (5 LBS) - Gluten-Free, GMO-Free, from Whey Protein Concentrate",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DP1BVZ15",
+      "title": "Nutricost Liposomal Glutathione Supplement 60 Capsules, 720 mg Per Serving - Vegan, GMO-Free, 30 Servings",
+      "brand": "Nutricost",
+      "category": "L-Glutamine Nutritional Supplements",
+      "price": "28.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D4XLBMLK",
+      "title": "Nutricost Organic Super Greens Powder (30 Servings) Mixed Berry Flavor - Superfood Supplement Drink Mix",
+      "brand": "Nutricost",
+      "category": "Herbal Supplements",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B077JC1GCN",
+      "title": "Nutricost Vitamin B Complex 462mg, 240 Capsules - with Vitamin C - Energy Complex",
+      "brand": "Nutricost",
+      "category": "Vitamin B-Complex Supplements",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07T8C9N97",
+      "title": "Nutricost Methylfolate 1000mcg, 120 Vegetarian Capsules - Gluten Free, Non-GMO (Methylated Folate)",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "12.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07FZ85R1Y",
+      "title": "Physician's Choice Eye Health - Lutein, Zeaxanthin & Bilberry Extract - Supports Eye Strain, Dry Eyes, and Vision Health - 2 Award-Winning Clinically Proven Eye Vitamin Ingredients - Carotenoid Blend",
+      "brand": "Physician's Choice",
+      "category": "Carotenoids Nutritional Supplements",
+      "price": "23.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CKTZD18G",
+      "title": "Why Not Natural Organic Liquid Vitamin C Drops Supplement",
+      "brand": "Why Not Natural",
+      "category": "Vitamin C Supplements",
+      "price": "18.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0F76PXST3",
+      "title": "Physician's CHOICE Mood Support Probiotic - Supports a Balanced Mood, Healthy Stress Response & Digestive Health with Prebiotics, Ashwagandha, Vitamin B12, Folate - for Men & Women - 30ct",
+      "brand": "Physician's Choice",
+      "category": "Probiotic Nutritional Supplements",
+      "price": "29.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D5NCFLBV",
+      "title": "Nutricost Electrolyte Complex Powder (120 Servings, Fruit Punch) - Hydration Supplement Drink Mix with Vitamins and Minerals",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "27.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBY1N3SS",
+      "title": "Nutricost Electrolytes Complex, Fruit Punch Flavored, 40 Stickpacks - Advanced Hydration Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0F3GL9174",
+      "title": "Nutricost NADH 10mg Per Serving 120 Capsules - B-Nicotinamide Adenine Dinucleotide, Vegan, Gluten-Free",
+      "brand": "Nutricost",
+      "category": "Vitamin B3 (Niacin) Supplements",
+      "price": "16.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B019EJ3RRU",
+      "title": "Nutricost Pure GABA (Gamma Aminobutyric Acid) Powder (500 Grams/1.1 pounds) (2 Pack)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "36.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01A1CWDC4",
+      "title": "Nutricost Fenugreek Seed 1350mg, 240 Capsules - Gluten Free, Non-GMO, 675mg Per Capsule",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09CXHF79Y",
+      "title": "Nutricost GABA (Gamma Aminobutyric Acid) + Vitamin B6, 500mg per Serving, 240 Capsules",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "17",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D5N56HNF",
+      "title": "Nutricost Electrolyte Complex Powder (120 Servings, Grape) - Hydration Supplement Drink Mix with Vitamins and Minerals",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "27.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D6JJFWFS",
+      "title": "Nutricost Electrolyte Complex Powder (60 Servings, Grape) - Hydration Supplement Drink Mix with Vitamins and Minerals",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B019EJ3RS4",
+      "title": "Nutricost Pure GABA 500G Powder (Gamma Aminobutyric Acid) (500 Grams/1.1 pounds)",
+      "brand": "Nutricost",
+      "category": "Sleep & Snoring Aids",
+      "price": "21.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07W4MLXL7",
+      "title": "Nutricost Cinnamon (Ceylon Cinnamon) 1,200mg Serving, 150 Capsules - Made with Organic Cinnamon, Gluten Free, Non-GMO",
+      "brand": "Nutricost",
+      "category": "Cinnamon Herbal Supplement",
+      "price": "15.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01MTRWNJA",
+      "title": "Nutricost Colostrum 1000mg, 120 Caps, 60 Servings (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "37.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BMWBC936",
+      "title": "5-in-1 Organic Ceylon Cinnamon Capsules with Berberine, Garlic, Turmeric, Black Pepper Extract Pills",
+      "brand": "Why Not Natural",
+      "category": "Cinnamon Herbal Supplement",
+      "price": "22.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09D5P7F7K",
+      "title": "Nutricost Glucosamine 1800mg with Chondroitin & MSM, 240 Tablets, 120 Servings - Non-GMO, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Chondroitin & Glucosamine Combination Nutritional Supplements",
+      "price": "21.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0764MS2Q2",
+      "title": "Nutricost Vitamin D3 5,000 IU (125mcg), 240 Softgels - Non-GMO and Gluten Free Vitamin D",
+      "brand": "Nutricost",
+      "category": "Vitamin D Supplements",
+      "price": "12.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D4FJHLRT",
+      "title": "Nutricost Multi Collagen Protein Complex (Unflavored, 30 Servings) - Supplement with Biotin, Hyaluronic Acid, and Collagen Peptides",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "27.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D9PBHM4R",
+      "title": "Ketologic KetoEnergy BHB (Watermelon) 30 Servings - BHB + Caffeine Exogenous Ketone Supplement",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Supplements",
+      "price": "34.5",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DBXNBV1B",
+      "title": "Nutricost Electrolytes Complex, Blue Raspberry Flavored, 40 Stickpacks - Advanced Hydration Complex",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "24.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0DHFZKD7F",
+      "title": "Nutricost Pets Wild Alaskan Salmon Oil for Dogs and Cats, 32 fl oz, Supports Healthy Skin & Coat, Omega-3 Fatty Acids Including EPA & DHA",
+      "brand": "Nutricost",
+      "category": "Dog Fish Oil Supplements",
+      "price": "29.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06XKKPXWZ",
+      "title": "Nutricost Pure Collagen Hydrolysate (Bovine) Powder (2 Pack) - Grass Fed Bovine Collagen, 1LB Per Bottle",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "43.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CV2SXX5M",
+      "title": "Nutricost Magnesium Glycinate Capsules (360 Capsules, 210 mg Per Serving) - Magnesium Glycinate Supplement for Gentle Absorption",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "21.95",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CK4WTYP1",
+      "title": "Why Not Natural Magnesium Glycinate 500 mg Capsules Supplement - Vegan, No Filler - Supports Sleep and Relaxation",
+      "brand": "Why Not Natural",
+      "category": "Magnesium Mineral Supplements",
+      "price": "21.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01INRFW0E",
+      "title": "Nutricost High Potency Vitamin B Complex 462mg, 120 Capsules - with Vitamin C - Energy Complex",
+      "brand": "Nutricost",
+      "category": "Vitamin B-Complex Supplements",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CLYQ9KX2",
+      "title": "Organic Liquid Zinc Drops Supplement with Chelated Picolinate and Bisglycinate, Vegan",
+      "brand": "Why Not Natural",
+      "category": "Zinc Mineral Supplements",
+      "price": "21.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B089ZVRR82",
+      "title": "Nutricost Whey Protein Concentrate (Chocolate Peanut Butter) 5LBS - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "97.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMHWQGWK",
+      "title": "Mindfulness Desk Calendar 2026 – Daily Inspirational Page-A-Day Tear-Off Calendar with Quotes, Affirmations, Reflections & Mindful Prompts, Elegant Self-Care Gift for Women, Stress Relief Desk Decor",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "4.99",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D96X4DBC",
+      "title": "Nutricost Energy Complex Stickpack (20 Servings) Grape Flavored - Gluten-Free + Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Powders",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D467DV5S",
+      "title": "Why Not Natural Liquid Iron Supplement for Women, Men and Kids, Vegan Formulation for Anemia, Sugar Free, Vegan, Non-GMO, Organic BlackBerry Flavor 16 Fl Oz",
+      "brand": "Why Not Natural",
+      "category": "Iron Mineral Supplements",
+      "price": "22.97",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B019EJ3RQQ",
+      "title": "Nutricost Pure GABA (Gamma Aminobutyric Acid) Powder (500 Grams/1.1 pounds) (3 Pack)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "49.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08KFK7H8G",
+      "title": "Nutricost Magnesium Citrate 420mg, 240 Veggie Capsules - 60 Servings, Gluten Free, Non-GMO, Vegetarian Friendly",
+      "brand": "Nutricost",
+      "category": "Magnesium Mineral Supplements",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IO43YMO",
+      "title": "Nutricost Folic Acid (Vitamin B9) 1000 mcg, 240 Capsules (2 Bottles)",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0D6JF3GPS",
+      "title": "Nutricost Electrolyte Complex Powder (60 Servings, Fruit Punch) - Hydration Supplement Drink Mix with Vitamins and Minerals",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D79PC9SR",
+      "title": "Ketologic Grass Fed Collagen (Chocolate Flavor 1LB)",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "24.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B6DG339Q",
+      "title": "Nutricost Vitamin B12 (Methylcobalamin) 1000mcg, 240 Capsules - Vegetarian, Non-GMO & Gluten Free B12 Supplement",
+      "brand": "Nutricost",
+      "category": "",
+      "price": "13.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B073DN2YG9",
+      "title": "Nutricost Ashwagandha Herbal Supplement 600mg, 120 Capsules - Vegetarian, Non-GMO, Gluten Free, Ashwagandha Root",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Herbal Products",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B088NDXC8N",
+      "title": "Nutricost Glutathione Capsules 500mg, 240 Capsules - Gluten Free, GMO Free",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "39.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01BCULYEC",
+      "title": "Nutricost Ginkgo Biloba 120mg, 240 Capsules - Extra Strength Ginkgo Biloba Extract - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Ginkgo Biloba Herbal Supplements",
+      "price": "14.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01KITQF0Q",
+      "title": "Nutricost Whey Protein Concentrate (Unflavored) 2LBS - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "41.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CK1V1288",
+      "title": "RYVE Awaken Tarot Cards Borderless with Guide Book, Modern Tarot Deck Inspired by The Rider Waite",
+      "brand": "RYVE",
+      "category": "Fortune Telling Toys",
+      "price": "16.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09GLGC9DG",
+      "title": "Physician's CHOICE Probiotics 60 Billion CFU - 10 Strains + Organic Prebiotics - Immune, Digestive & Gut Health - Supports Occasional Constipation, Diarrhea, Gas & Bloating - for Women & Men - 60ct",
+      "brand": "Physician's Choice",
+      "category": "Acidophilus Nutritional Supplements",
+      "price": "38.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09126BY8S",
+      "title": "Nutricost Vitamin K2 MK-7 100 mcg, 240 Softgels - Gluten Free and Non-GMO MK7",
+      "brand": "Nutricost",
+      "category": "",
+      "price": "17.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D47YGTNG",
+      "title": "Nutricost Multi Collagen + Beauty & Protein Powder (Milk Chocolate Flavor) 30 Servings - with Biotin and Collagen Peptides, Non-GMO, Gluten-Free",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "28.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IO43YO2",
+      "title": "Nutricost Folic Acid (Vitamin B9) 1000 mcg, 240 Capsules",
+      "brand": "Nutricost",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "12.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08HZCJSSX",
+      "title": "Motivational Daily Flip Calendar with 366 Inspirational Quotes – Inspirational Gifts for Women, Perpetual Desk Calendar, Office Decor for Women, Daily Affirmations, Motivational Desk Decor",
+      "brand": "RYVE",
+      "category": "Desk Calendars (Office Products)",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01J4OUZBG",
+      "title": "Nutricost Vitamin B1 (Thiamine) 500mg, 120 Capsules",
+      "brand": "Nutricost",
+      "category": "Vitamin B1 (Thiamine) Supplements",
+      "price": "14.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07S76M4D5",
+      "title": "Physician's CHOICE KSM-66 Ashwagandha Root Powder Extract 1,000mg - Organic - with Black Pepper for Maximum Absorption - 5% Withanolides - Stress, Mood & Athletic Support - 60 Vegan Capsules",
+      "brand": "Physician's Choice",
+      "category": "Ashwagandha",
+      "price": "29.98",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00YI5VJW6",
+      "title": "Auraglow Teeth Whitening Kit, LED Accelerator Light, 35% Carbamide Peroxide Teeth Whitening Gel, 20+ Whitening Treatments, Whitens up to 10 Shades in 7 Days",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening LED Accelerator Lights",
+      "price": "48",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07QGXHMJG",
+      "title": "Nutricost Collagen Peptides Powder 4 oz (Unflavored) Type I, Type III Collagen - Grass-Fed, Gluten Free and Non-GMO",
+      "brand": "Nutricost",
+      "category": "Collagen Supplements",
+      "price": "12.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01G9A4LAE",
+      "title": "Auraglow 44% Teeth Whitening Gel for Trays, Retainers & Aligners – Dentist Strength Carbamide Peroxide Whitener, 30 Treatments, 3 Syringes (5mL)",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening Gels",
+      "price": "32",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FV5YDGLM",
+      "title": "Sports Research® Omega-3 Fish Oil AlaskOmega Mini Gels 625mg from Wild Alaskan Pollock - Burpless Fish Oil Supplement with Omega-3 EPA & DHA - Sustainably Sourced, Non-GMO, Gluten Free - 240 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Omega 3 Nutritional Supplements",
+      "price": "45.05",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FK5XBQW4",
+      "title": "Timeline Mitopure™ Travel Size Dewy Cream Lightweight Moisturizer With Peptides to Hydrate, Plump & Protect Dry Skin - .51 Fl Oz",
+      "brand": "Timeline",
+      "category": "Face Moisturizers",
+      "price": "55",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GQXDQHQH",
+      "title": "Sports Research® Methyl Folate + B12-1000 mcg L-Methylfolate & 2000 mcg Methylcobalamin for Cellular Energy Support - Vegan B12 w/Coconut MCT Oil - Non-GMO, Gluten Free - 90 Veggie Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin B9 (Folic Acid) Supplements",
+      "price": "22.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08YD4JRXV",
+      "title": "Sports Research® Vitamin D3 + K2 w/Coconut Oil - Vegan Vitamin D 5000iu (125mcg) & Mk7 Vitamin K 100mcg for Bone & Immune Support - Vegan Certified · Non-GMO · Soy Free - 30 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "16.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DXR7MPNV",
+      "title": "Sports Research Creatine Monohydrate - Gain Lean Muscle, Improve Performance and Strength and Support Workout Recovery - 5 g Micronized Creatine - 35.27 oz",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "42.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CMVR7SNC",
+      "title": "TruSkin Vitamin C Face Scrub & Face Exfoliator - Brightening Facial Scrub with Bora Bora White Sand & Yuzu Lemon - Smooths Texture and Reveals Softer-Looking Skin, 4 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Scrubs",
+      "price": "14.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08QSLCJT6",
+      "title": "TruSkin Face Serum Trio - Vitamin C, Retinol & Hyaluronic Acid Anti-Aging Serums for Face - AM, PM & All-Day Skincare Routine - Brightening, Smoothing & Hydrating Facial Serums, 1 fl oz Each",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "44.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07NXW4GW7",
+      "title": "Sports Research Vitamin D3 with K2 Softgels - Plant Based K2 & Vegan D3 5000iu with Coconut MCT Oil - Vegan Certified, Soy & Gluten Free - 120 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "43.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GHQLCNQR",
+      "title": "REVO Wave Board with Red Light Therapy | Vibration Plate for Lymphatic Drainage with Bluetooth Speakers, Resistance Bands, Remote | Exercise Machine for Full Body Workout Platform | 330 Lbs Capacity",
+      "brand": "Revomadic",
+      "category": "Vibration Platform Machines",
+      "price": "149",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00XQ2XGAA",
+      "title": "Sports Research Collagen Peptides - Hydrolyzed Type 1 & 3 Collagen Powder Protein Supplement for Healthy Skin, Nails, & Joints - Easy Mixing Vital Nutrients & Proteins, Collagen for Women & Men",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "32.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMWZWL7T",
+      "title": "Timeline Mitopure™ - Dewy Cream Lightweight Moisturizer With Peptides to Hydrate, Plump & Protect Dry Skin - 1.7 Fl Oz",
+      "brand": "Timeline",
+      "category": "Face Moisturizers",
+      "price": "160",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CRGSK74Y",
+      "title": "Auraglow Plug-in LED Teeth Whitening Kit – Wired Light Device – 35% Carbamide Peroxide Gel – 12 Treatments – at-Home Tooth Whitening System – Enamel-Safe at-Home Whitening for Coffee & Tea Stains",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening LED Accelerator Lights",
+      "price": "38",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B089N8LNWR",
+      "title": "Sports Research Multi Collagen Protein Powder (Type I, II, III, V, X) with Hyaluronic Acid + Vitamin C | 5 Types of Food Based Collagen, 30 Servings (Unflavored)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "33.95",
+      "commission": 0.2,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0FK5XVMJ8",
+      "title": "Timeline Mitopure™ Travel Size Firming Serum Anti-Aging Treatment With Antioxidants - Lifting, Brightening, Hydrating & Wrinkle Reducing For All Skin Types - .51 Fl Oz",
+      "brand": "Timeline",
+      "category": "Facial Serums",
+      "price": "85",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CJGHQ7ZK",
+      "title": "Ultimate 100% Essential Amino Acids Powder [Berry Flavor, 60 (5g) servings] All 9 EAAs & BCAAs (L-Leucine, L-Isoleucine & L-Valine) Amino Acids Supplement for Women & Men for Energy, Muscle & Recovery",
+      "brand": "Ultimate Health Solutions",
+      "category": "Branched Chain Amino Acids Nutritional Supplements",
+      "price": "69.99",
+      "commission": 0.3,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0C83J94GQ",
+      "title": "TruSkin BHA Liquid Exfoliant & Toner for Face - Triple Acid AHA BHA PHA Exfoliator with Salicylic, Glycolic Acid & Vitamin C - Improves Look of Tone & Texture, Unclogs Pores, 4.2 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Toners & Astringents",
+      "price": "19.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09RTR9VFQ",
+      "title": "TruSkin Peptide Serum for Face - Pro Collagen Multi-Peptide Anti-Aging Serum with Tripeptide-29 & Ceramides - Supports Skin’s Natural Collagen & Barrier for Firmer-Looking Skin, 1 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "15.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CK439Z95",
+      "title": "Sports Research® Vitamin D3 + K2 w/Coconut Oil - Vegan Vitamin D 2500iu (62.5mcg) & Mk7 Vitamin K 100mcg for Bone & Immune Support - Vegan Certified · Non-GMO · Soy Free - 60 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "19.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FKHFZ71N",
+      "title": "Timeline Mitopure™ Travel Size Resurfacing Face Exfoliator with Acids to Purify, Tone, Hydrate, Refine Texture & Unclog Pores - .30mL",
+      "brand": "Timeline",
+      "category": "Facial Peels",
+      "price": "29",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GWP327RZ",
+      "title": "Sports Research® Molecular Hydrogen Water Tablets - Fast Dissolve H2 Tablets with Magnesium - Hydrogen Water - Antioxidant Water Enhancer with Magnesium* - Raspberry Flavor, 60 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "39.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FY497SJJ",
+      "title": "Sports Research® Pure Saffron Supplement, 30 mg - Mood & Stress Support - Made w/Affron® Saffron Extract - Vegan Certified · Non-GMO · Gluten Free – 60 Veggie Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Herbal Supplements",
+      "price": "29.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FJPR6SFZ",
+      "title": "Timeline Mito-Biotic™ Travel Size Barrier Cream Nourishing Moisturizer With Peptides to Restore Dry Skin & Strengthen Barrier - .51 Fl Oz",
+      "brand": "Timeline",
+      "category": "Face Moisturizers",
+      "price": "55",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C7DMTQ4B",
+      "title": "Auraglow Teeth Whitening Gel for Toothpaste, 9% Hydrogen Peroxide, Add to Toothpaste to Whiten, 350+ Whitening Treatments, Removes Coffee Wine Tea Stains, No Trays or Strips, Made in USA, 2.6oz",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening Gels",
+      "price": "29.99",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07BB1VV9K",
+      "title": "Physician's CHOICE Collagen Peptides - Hydrolyzed Protein Powder for Hair, Skin, Joints - Grass Fed, Non-GMO",
+      "brand": "Physician's Choice",
+      "category": "Collagen Supplements",
+      "price": "19.99",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G6Q1TPR1",
+      "title": "Sports Research® Organic Lion's Mane Mushroom Supplement 1800mg - Brain Health, Focus & Cognitive Supports - USDA Certified Organic · Non-GMO · Vegan - 90 Count Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Mushrooms Herbal Supplements",
+      "price": "22.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CKTR6RR6",
+      "title": "Ultimate Male Optimization 100% Grass Fed Beef Organ Supplement, Supports Test, Energy & Overall Men's Health & Wellness, Non-GMO Grass Fed Beef Organ Supplement with Liver, No Fillers 180 Capsules",
+      "brand": "Ultimate Health Solutions",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "25",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07Y41M5H8",
+      "title": "Sports Research® Multi Collagen Pills for Women & Men - Collagen Peptides (Type I, II, III, V, X) Enhanced with Hyaluronic Acid & Vitamin C - Gluten Free ­· Non-GMO - 90 Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "24.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DDDVKJ2Z",
+      "title": "Physician's Choice Probiotics for Men - 70 Billion CFU - 8 Strains - w/Selenium & Organic Prebiotics - Supports Digestive Health, Microbiome, Colon, & Immune Health - Advanced Men's Probiotic - 30ct",
+      "brand": "Physician's Choice",
+      "category": "Probiotic Nutritional Supplements",
+      "price": "29.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0166W9GMI",
+      "title": "TruSkin Vitamin C Face Cream - Brightening & Hydrating Daily Moisturizer with Vitamin E, B5, Jojoba Oil & Green Tea - Smooth, Radiant-Looking Skin, 2 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Face Moisturizers",
+      "price": "16.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FZP2Y8TD",
+      "title": "Sports Research® DHA Omega-3 Fish Oil 700 mg – Single Source Wild-Caught Fish – Supports Brain Health* – Burpless, Non-GMO, Gluten-Free, Sustainably Sourced – 90 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Essential Fatty Acid Combination Nutritional Supplements",
+      "price": "34.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01BTBZWBU",
+      "title": "Sports Research® Omega-3 Fish Oil 1250 - Triple Strength Fish Oil Supplement from Wild Alaska Pollock - MSC Certified Sustainable · Non-GMO · Soy Free - 180 Softgel Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "57.17",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DD5S7KF9",
+      "title": "Sports Research® Bovine Colostrum Powder – Easy to Mix, Single Ingredient Superfood – Immunity Support & Gut Health w/IgG Antibodies - U.S. Sourced · Non-GMO · Gluten Free - 75 Servings (Unflavored)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin C Supplements",
+      "price": "53.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CP1D265T",
+      "title": "Magnesium L-Threonate Complex with Apigenin and L-theanine, 90 Capsules, Patented Magtein Supplement",
+      "brand": "Why Not Natural",
+      "category": "Magnesium Mineral Supplements",
+      "price": "29.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CHN9X9S2",
+      "title": "Sports Research® Omega-3 ­­Fish Oil Mini-Softgels - Sourced from Wild Caught Alaska Pollock - Burpless, Bovine Free, Non-GMO, & MSC Certified Sustainable - 120 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "29.07",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CTNWBRXR",
+      "title": "Ultimate Berberine Phytosome for Optimal Metabolic Health After 40, 9.6X Absorption Dual Action Formula for Appetite & Gut Health, Immunity & Cholesterol Support, Clinical Dose & Third Party Tested",
+      "brand": "Ultimate Health Solutions",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "38.94",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GN3RGLSG",
+      "title": "Sports Research® 100% Whey Protein Isolate Fruity Cereal - U.S. Sourced Protein Powder w/BCAAs - No Artificial Flavors or Gums- Informed Sport Tested · Gluten Free - 2lb Bulk Bag, 25 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "53.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CKTQH4XQ",
+      "title": "Ultimate Essential Amino Acids Supplement for Cutting, Fasting & Workouts, All 9 EAAs, 3000mg, 40% Leucine, 4:1:1 BCAA Ratio, Binder-Free with Organic Coating, Vegan, Keto, Non-GMO, 150 Tablets",
+      "brand": "Ultimate Health Solutions",
+      "category": "Branched Chain Amino Acids Nutritional Supplements",
+      "price": "19.95",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMWRGV9X",
+      "title": "Timeline Mitopure™ Barrier Cream Nourishing Moisturizer With Peptides to Restore Dry Skin & Strengthen Barrier - 1.7 Fl Oz",
+      "brand": "Timeline",
+      "category": "Face Moisturizers",
+      "price": "160",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FW2RKMB1",
+      "title": "Sports Research® Vegan DHA 700mg - Cognitive Support, Brain Support, Supplement with Omega-3 DHA from Algae Oil - Vegan Certified · Non-GMO · Gluten Free - 90 Count Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "DHA Nutritional Supplements",
+      "price": "34.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DD5ZC8PW",
+      "title": "Sports Research® Vitamin D3 + K2 with 10,000iu of Plant-Based D3 & 100mcg of Vitamin K2 as MK-7 | Non-GMO Verified & Vegan Certified 60ct",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "28.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GWS54QCZ",
+      "title": "Sports Research® Tribiotic, 3-in-1 Tribiotic - Fermented Gut Health Tribiotic with 10 Billion CFU - Supports Digestion, Microbiome Support - Non-GMO, Vegan & Gluten Free - 30 Liquid Veggie Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Probiotic Nutritional Supplements",
+      "price": "34.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08RPC7KG5",
+      "title": "Sports Research­® Vitamin C Gummies | 500 mg Vitamin C | Sugar Free, Gelatin Free, Vegan Certified & Non-GMO Tested | Immune & Antioxidant Support 60 Gummies",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin C Supplements",
+      "price": "24.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CCJZ248Z",
+      "title": "Sports Research Creatine Monohydrate - Gain Lean Muscle, Improve Performance and Strength and Support Workout Recovery - 5 g Micronized Creatine - 10.58 oz",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "17.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G6JBS2S6",
+      "title": "Sports Research® Multivitamin – Advanced Formula - 23 Essential Vitamins & Minerals with CoQ10 & Iodine - Daily Nutrient Support*- Non-GMO Tested & Gluten-Free -60 Veggie Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Multivitamins",
+      "price": "22.95",
+      "commission": 0.3,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B08DCD5MRW",
+      "title": "TruSkin Face Serum Duo - Vitamin C Serum & Retinol Serum for Face - AM & PM Anti Aging Skincare Routine - Brightening & Smoothing Facial Serums, 1 fl oz Each",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "34.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GN47PRB6",
+      "title": "Sports Research® 100% Whey Protein Isolate Unflavored - U.S. Sourced Protein Powder w/BCAAs - No Artificial Flavors or Gums- Informed Sport Tested · Gluten Free - 2lb Bulk Bag, 25 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "47.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B015RLZ14G",
+      "title": "Auraglow 35% Teeth Whitening Gel for Trays, Retainers & Aligners – Dentist Strength Carbamide Peroxide Whitener, 30 Treatments, 3 Syringes (5mL)",
+      "brand": "Auraglow",
+      "category": "Teeth Whitening Gels",
+      "price": "30",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DJQV7ZR3",
+      "title": "Sports Research® Omega-3 Fish Oil, 8oz Glass Bottle - 4685mg of Wild Caught Alaska Pollock Fish Oil per Serving - Easy-to-Take Liquid · Lemon Flavor · Non-GMO · MSC Certified Sustainable - 48 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "42.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07H71MW54",
+      "title": "TruSkin Vitamin C Face Cream - Brightening & Hydrating Daily Moisturizer with Vitamin E, B5, Jojoba Oil & Green Tea - Smooth, Radiant-Looking Skin, 4 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Face Moisturizers",
+      "price": "29.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GND6KPG6",
+      "title": "Sports Research® Chelated Triple Magnesium Complex with Glycinate, Taurinate & Malate (Chelamax®) for Enhanced Bioavailability* - 300 mg per Serving, Non-GMO, Certified Vegan, 120 Veggie Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Magnesium Mineral Supplements",
+      "price": "24.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CKTQH4XM",
+      "title": "Ultimate Essential Amino Acids Supplement for Cutting, Fasting & Workouts, All 9 EAAs, 3000mg, 40% Leucine, 4:1:1 BCAA Ratio, Binder-Free with Organic Coating, Vegan, Keto, Non-GMO, 300 Tablets",
+      "brand": "Ultimate Health Solutions",
+      "category": "Branched Chain Amino Acids Nutritional Supplements",
+      "price": "34.95",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GWNKD7TK",
+      "title": "Sports Research® Molecular Hydrogen Water Tablets - Fast Dissolve H2 Tablets with Magnesium - Hydrogen Water - Antioxidant Water Enhancer with Magnesium* - Unflavored, 60 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "39.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GQVJKJ7K",
+      "title": "Sports Research® Organic Fiber Unflavored – Organic Fiber Powder - Daily Psyllium Husk and Prebiotic Agave Inulin, Helps Maintain Regularity* with Soluble & Insoluble Fiber - Easy to Mix, 30 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Dietary Fiber Nutritional Supplements",
+      "price": "24.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FXJKHPL7",
+      "title": "Sports Research® Blood Balance Iron Supplement - 36 MG Iron + Folate & Vitamin C for Absorption - Red Blood Cell Support for Women & Men* - Vegan Certified · Non-GMO · Gluten-Free - 90 Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Iron Mineral Supplements",
+      "price": "26.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08512CFQN",
+      "title": "Auraglow Teeth Whitening Kit with LED Light & 35% Carbamide Peroxide Teeth Whitening Gel Refill Pack, 50 Whitening Treatments, Whiten Up to 10 Shades",
+      "brand": "Auraglow",
+      "category": "",
+      "price": "70.2",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C21ZLQNC",
+      "title": "Physician's CHOICE Digestive Enzymes for Bloating & Digestion - Fast-Acting 16 Enzyme Formula with Organic Prebiotics & Probiotics for Gut & Digestive Health - Meal Time Discomfort Relief - 60 CT",
+      "brand": "Physician's Choice",
+      "category": "Multi-Enzyme Nutritional Supplements",
+      "price": "19.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B4MB6RJD",
+      "title": "Sports Research Vegan Omega-3 with Vitamin D3 Softgels - 1020mg Omega-3 & 5000iu D3 Supplement - Fish Oil Alternative with Vitamin D Plant-Based Support from Algae Oil - 60 Veggie Softgels for Adults",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Essential Fatty Acid Combination Nutritional Supplements",
+      "price": "29.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08PVDHQ4X",
+      "title": "Sports Research Collagen Beauty Complex with Hyaluronic Acid, Vitamin C + Biotin | Pescatarian, Keto Certified & Non-GMO Verified - Unflavored (30 Servings)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "22.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C3NLVB2Y",
+      "title": "Auraglow Teeth Whitening Kit with LED Light & Extra Strength 44% Carbamide Peroxide Teeth Whitening Gel Refill, 30+ Treatments, Whiten Up to 10 Shades",
+      "brand": "Auraglow",
+      "category": "",
+      "price": "72",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B094KQ4M2V",
+      "title": "Sports Research® Vegan Vitamin D3 + K2 Sugar-Free Gummies - 125mcg (5000iu) Vitamin D w/ 100mcg Mk7 Vitamin K - Supports Bone & Immune Health* - Vegan Certified · Non-GMO · Soy Free - 60 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "24.45",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D4WFWD1C",
+      "title": "Physician's Choice Probiotics for Women - PH Balance, Digestive, UT, & Feminine Health - 50 Billion CFU - 6 Unique Strains for Women - Organic Prebiotics, Cranberry Extract+ - Womens Probiotic - 84 CT",
+      "brand": "Physician's Choice",
+      "category": "Probiotic Nutritional Supplements",
+      "price": "49.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GN45M65G",
+      "title": "Sports Research® 100% Whey Protein Isolate Dark Chocolate - U.S. Sourced Protein Powder w/BCAAs - No Artificial Flavors or Gums- Informed Sport Tested · Gluten Free - 2lb Bulk Bag, 25 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "53.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0842DJJYC",
+      "title": "Sports Research Vegan Omega-3 Fish Oil Alternative from Algae Oil - Highest Levels of Vegan DHA & EPA Fatty Acids | Non-GMO Tested & Vegan Certified - 60 Veggie Softgels (Carrageenan Free)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Omega 3 Nutritional Supplements",
+      "price": "26.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01M04SSKB",
+      "title": "Sports Research Gelatin Collagen Cooking Powder - Sourced from Pasture Raised Cows | Great for Cooking and Baking - Certified Keto Friendly and Non-GMO",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Gelatins",
+      "price": "23.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CJGBRGR6",
+      "title": "Ultimate 100% Essential Amino Acids Powder [Citrus Flavor, 60 (5g) Servings] BCAA Plus L-Lysine, L-Threonine, L-Phenylalanine, L-Methionine, L-Histidine & L-Tryptophan Nutritional Supplement",
+      "brand": "Ultimate Health Solutions",
+      "category": "Branched Chain Amino Acids Nutritional Supplements",
+      "price": "69.99",
+      "commission": 0.3,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0G4XN31BL",
+      "title": "Sports Research® Organic Ashwagandha – Adaptogen for Relaxation, Calm & Sleep Support – Made with Organic KSM-66® – 600 mg – Non-GMO Verified, Gluten-Free, Certified Vegan – 90 Veggie Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Ashwagandha",
+      "price": "32.95",
+      "commission": 0.25,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0CKTRFS5Z",
+      "title": "Ultimate 100% Grass Fed Beef Organs Supplement Supports Energy & Whole Body Wellness* with a Complex of Desiccated Beef Liver, Heart, Kidney, Pancreas & Spleen. Pesticide Free & Non-GMO, 180 Capsules",
+      "brand": "Ultimate Health Solutions",
+      "category": "Liver Extract Nutritional Supplements",
+      "price": "19.99",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01EKUBU5Y",
+      "title": "TruSkin Vitamin C Serum for Face – Anti Aging Face Serum with Hyaluronic Acid & Vitamin E – Brightening Formula for Improving Appearance of Dark Spots, Fine Lines & Wrinkles – All Skin Types, 2 Fl Oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "38.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G16B43WK",
+      "title": "Sports Research® Creatine Monohydrate Powder w/Creapure® - Gain Lean Muscle, Improve Performance, & Support Workout Recovery* - 5g German Creatine · NSF Sport · Easy Mixing - 90 Servings (Unflavored)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "36.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GN3RDD6Q",
+      "title": "Sports Research® 100% Whey Protein Isolate Chocolate Peanut Butter - U.S. Sourced Protein Powder w/BCAAs -No Artificial Flavors or Gums- Informed Sport Tested · Gluten Free- 2lb Bulk Bag, 25 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Whey Protein Powders",
+      "price": "53.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CLWT98S7",
+      "title": "Physician's CHOICE Vaginal Probiotics for Women - pH Balance, Odor Control, Yeast Balance, Vaginal Flora & Feminine Health - 6B CFU with Organic Prebiotics and Cranberry Extract - 30 CT",
+      "brand": "Physician's Choice",
+      "category": "Women's Health Care Products",
+      "price": "24.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GY1KPY6D",
+      "title": "Sports Research® Hair, Skin & Nails Complex - Supports Hair Growth, Glowing Skin & Strong Nails - w/Lustriva® Biotin, Collagen, Hyaluronic Acid & KeraGLO® Keratin - Non-GMO, Gluten-Free, 60 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin B7 (Biotin) Supplements",
+      "price": "29.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMWV82LQ",
+      "title": "Timeline Mitopure™ Firming Serum Anti-Aging Treatment With Antioxidants - Lifting, Brightening, Hydrating & Wrinkle Reducing For All Skin Types - 1 Fl Oz",
+      "brand": "Timeline",
+      "category": "Facial Serums",
+      "price": "160",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01M04S6JO",
+      "title": "Sports Research Marine Collagen Peptides Powder - Sourced from Wild-Caught Fish, Pescatarian Friendly, Keto Certified & Non-GMO Tested - Easy to Mix in Water or Juice! (34 Servings)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "34.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01M4MCUAF",
+      "title": "TruSkin Vitamin C Serum for Face - Anti Aging Face Serum with Hyaluronic Acid & Vitamin E - Brightening Formula for Improving Appearance of Dark Spots, Fine Lines & Wrinkles - All Skin Types, 1 fl oz",
+      "brand": "TruSkin ",
+      "category": "Facial Serums",
+      "price": "19.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FKHDVBBD",
+      "title": "Timeline Mitopure™ Travel Size Gentle Cleanser - Non-Drying & Calming With Ceramides To Remove Makeup & Strengthen Skin Barrier For All Skin Types - 1.7 Fl Oz",
+      "brand": "Timeline",
+      "category": "Facial Cleansing Washes",
+      "price": "28",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CCJZVJYG",
+      "title": "Sports Research Creatine Monohydrate - Gain Lean Muscle, Improve Performance and Strength and Support Workout Recovery* - 5 g Micronized Creatine - 17.64 oz",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "27.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079NMSPBW",
+      "title": "Physician's CHOICE Ashwagandha Supplement - 1950mg of Bioavailable Organic Ashwagandha Root Powder - Black Pepper Extract, Stress Support, Mood Support Supplement, 90 Veggie Capsules",
+      "brand": "Physician's Choice",
+      "category": "Ashwagandha",
+      "price": "24.98",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FV8D4LH9",
+      "title": "Sports Research® Biotin-Infused Collagen Peptides Complex with Hyaluronic Acid – 5 Multi Collagen Types for Hair, Skin & Joint Support* - Gluten Free · Non-GMO · 90 Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "25.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CTMZ6DPS",
+      "title": "Ultimate Berberine - Compare to $44 Brand - Dual Action Formula with Phytosome Plus Botanical Extract - Support Heart Health, Immune System, Healthy GI & Cholesterol* - Gluten-Free - 30 Servings",
+      "brand": "Ultimate Health Solutions",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "28.95",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BRYCXRPG",
+      "title": "Physician's CHOICE Probiotics 60 Billion CFU - 10 Strains + Organic Prebiotics - Immune, Digestive & Gut Health - Supports Occasional Constipation, Diarrhea, Gas & Bloating - for Women & Men - 84ct",
+      "brand": "Physician's Choice",
+      "category": "Acidophilus Nutritional Supplements",
+      "price": "49.98",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DXRZ51DZ",
+      "title": "Sports Research® Creatine Monohydrate Capsules - Supports Workout Recovery, Lean Muscle gain, Performance and Strength* - Non-GMO, Vegan Certified - 5g per Servings - 30 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "29.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07M9H5JGM",
+      "title": "Sports Research Triple Strength Omega 3 Fish Oil 1250mg from Wild Alaskan Pollock - Burpless Fish Oil Supplement with Omega-3 EPA & DHA - Sustainably Sourced, Non-GMO, Gluten Free - 30 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "18.56",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07DX89ZHN",
+      "title": "Sports Research® Omega-3 Fish Oil 1250 - Triple Strength Fish Oil Supplement from Wild Alaska Pollock - MSC Certified Sustainable · Non-GMO · Soy Free - 90 Softgel Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "31.17",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C86RVNPS",
+      "title": "Sports Research® Organic Collagen Peptides - Hydrolyzed Type I & III Collagen Protein Powder Made Sustainably from Grass-Fed Cows - USDA Organic· Non-GMO · Gluten Free - Unflavored, 30 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "32.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMWPZ854",
+      "title": "Timeline Mitopure™ Resurfacing Face Exfoliator- with Plant-Based Acids to Purify, Tone, Hydrate, Refine Texture & Unclog Pores - 3.38 Fl Oz",
+      "brand": "Timeline",
+      "category": "Facial Peels",
+      "price": "70",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GVPTP383",
+      "title": "Sports Research® Salted Hydrate Electrolytes Powder Packets - Sugar-Free & Naturally Flavored with Vitamins, Minerals, and Coconut Water - Supports Hydration* - 15 Packets - Variety Pack",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "22.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07255MPRN",
+      "title": "Sports Research® Vitamin D3 + K2 w/ Coconut Oil - Vegan Vitamin D 5000iu & Mk7 Vitamin K 100mcg for Bone & Immune Support - Vegan Certified · Non-GMO · Soy Free - 60 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "23.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DNRHD466",
+      "title": "Sports Research® Hydrate Electrolytes Powder Packets - Sugar-Free & Naturally Flavored with Vitamins, Minerals, and Coconut Water - Supports Hydration - 32 Packets - Variety Pack",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Sports Nutrition Electrolyte Replacement Drinks",
+      "price": "35.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C63H7CFQ",
+      "title": "Physician's CHOICE 100 Billion Advanced Probiotic - 16 Strains + Organic Prebiotics - Digestive & Gut Health - Supports Occasional Constipation, Diarrhea, Gas & Bloating - Probiotics for Women & Men",
+      "brand": "Physician's Choice",
+      "category": "Prebiotic Nutritional Supplements",
+      "price": "59.97",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FMWGKRGQ",
+      "title": "Timeline Mitopure Gentle Cleanser - Non-Drying & Calming Foaming Mousse with Ceramides to Remove Makeup & Strengthen Skin Barrier for All Skin Types - 3.38 Fl Oz",
+      "brand": "Timeline",
+      "category": "Facial Cleansing Washes",
+      "price": "55",
+      "commission": 0.38,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CW4SFF7Q",
+      "title": "Sports Research Organic Collagen Peptides - Hydrolyzed Type I & III Collagen - Sustainable & Traceable Formula - Chocolate - 30 Servings",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "34.95",
+      "commission": 0.2,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0DZ33GTQ2",
+      "title": "Sports Research Magnesium Glycinate Capsules, High Absorption Chelated Magnesium for Sleep, Stress & Muscle Relaxation, 180 Count",
+      "brand": "Sports Research",
+      "category": "Magnesium Mineral Supplements",
+      "price": "29.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DLPGZTBL",
+      "title": "HumanN SuperBeets Heart Chews, Beet Root Powder Support Energy Supplement, Nitric Oxide and Blood Pressure Support, Grape Seed Extract & Non-GMO, Heart Health, Pomegranate Berry Flavor, 180 Count",
+      "brand": "Humann",
+      "category": "Grape Seed Extract Herbal Supplements",
+      "price": "89.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DQVPL4F9",
+      "title": "REVO Collagen Jelly – Korean Anti-Aging Plumping Formula with Hydrolyzed Collagen, Niacinamide, Hyaluronic Acid & Vitamin C – Skincare for Glass Glow Skin, Wrinkle Repair & Even Tone (3.52 Fl Oz)",
+      "brand": "Revomadic",
+      "category": "Face Moisturizers",
+      "price": "25",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CDFDDRCF",
+      "title": "Nutricost Creatine Monohydrate Powder (Pineapple Mango, 500G), Micronized",
+      "brand": "Nutricost",
+      "category": "Creatine Nutritional Supplements",
+      "price": "23.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BCCQVY8M",
+      "title": "Designs for Health CellGuard-NR - NAD+ Supplement - Nicotinamide Riboside Chloride with Resveratrol + Pterostilbene to Support Cellular Repair & Healthy Aging (60 Vegan Capsules)",
+      "brand": "Designs for Health",
+      "category": "Resveratrol Nutritional Supplements",
+      "price": "94.99",
+      "commission": 0.2,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B0DFHL299C",
+      "title": "Neuro Energy & Focus Gum, Wintergreen, 54 Count",
+      "brand": "NeuroGum",
+      "category": "Chewing Gum",
+      "price": "24.99",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09YMVH23F",
+      "title": "Turmeric Curcumin with Black Pepper Extract 1500mg - 180 Capsules",
+      "brand": "Schwartz Bioresearch",
+      "category": "Turmeric Herbal Supplements",
+      "price": "29.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G59PP39J",
+      "title": "Physician’s Choice 60 Billion CFU Probiotic Stick Packs - 10 Strains + Prebiotics - Immune, Digestive & Gut Health - 24CT",
+      "brand": "Physician's Choice",
+      "category": "Acidophilus Nutritional Supplements",
+      "price": "29.97",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B072MHBX44",
+      "title": "Sparthos Back Brace for Women & Men, Sciatica, Lower Back Pain - Black-XXL",
+      "brand": "Sparthos",
+      "category": "Lumbar Supports",
+      "price": "29.97",
+      "commission": 0.21,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07S424N6V",
+      "title": "Havasu Nutrition L-Arginine and L-Citrulline for Men, Nitric Oxide Support, 60 Servings",
+      "brand": "Havasu Nutrition",
+      "category": "L-Arginine Nutritional Supplements",
+      "price": "42.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00B0YQ7JI",
+      "title": "Healthy Origins Ubiquinol CoQ10 100 mg, Kaneka QH, 150 Softgels",
+      "brand": "Healthy Origins Distribution",
+      "category": "CoQ10 Nutritional Supplements",
+      "price": "64.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DVFD5Q65",
+      "title": "Nutricost NAD+ Supplement 1,000mg per Serving, 120 Capsules, 60 Servings",
+      "brand": "Nutricost",
+      "category": "Herbal Supplements",
+      "price": "29.99",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07C7S9Q4F",
+      "title": "Sports Research® Collagen Peptides Protein Powder, 2lb (Unflavored)",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Collagen Supplements",
+      "price": "59.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00FS89FWI",
+      "title": "Healthy Origins NEM Eggshell Membrane 500 mg, 120 Veggie Caps",
+      "brand": "Healthy Origins Distribution",
+      "category": "Collagen Supplements",
+      "price": "41.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G399MQ2N",
+      "title": "PURE HEALTH MAX PHM NAD Resveratrol Supplement - NAD+ Liposomal Supplements for Men and Women | NMN & NMNH Alternative | 90 Capsules, 1 Months Supply",
+      "brand": "PURE HEALTH MAX",
+      "category": "Resveratrol Nutritional Supplements",
+      "price": "34.99",
+      "commission": 0.5,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00309S4C4",
+      "title": "Healthy Origins Probiotic 30 Billion CFUs, 150 Veggie Caps",
+      "brand": "Healthy Origins Distribution",
+      "category": "",
+      "price": "42.99",
+      "commission": 0.6,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00DTX6ATA",
+      "title": "Healthy Origins Ubiquinol (Active Form of CoQ10), 300 mg - Ubiquinol Supplements for Heart Health & Antioxidant Support - Gluten-Free & Non-GMO Supplement - 30 Softgels",
+      "brand": "Healthy Origins Distribution",
+      "category": "CoQ10 Nutritional Supplements",
+      "price": "67.99",
+      "commission": 0.4,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B06XS81L92",
+      "title": "Nutricost Fish Oil 1000mg (560mg of Omega-3), 240 Softgels (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "81.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C62TDVBV",
+      "title": "HumanN SuperBeets Beet Root Powder, Black Cherry Flavor, 60 Servings",
+      "brand": "Humann",
+      "category": "Sports Nutrition Nitric Oxide Boosters",
+      "price": "69.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B5YLZBS3",
+      "title": "Nutricost Creatine Monohydrate 3000mg (750mg Per Cap), 500 Capsules (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Creatine Nutritional Supplements",
+      "price": "87.95",
+      "commission": 0.25,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B07736DBJM",
+      "title": "Nutricost Zinc Picolinate (50mg) 240 Vegetarian Capsules (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Zinc Mineral Supplements",
+      "price": "56.48",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079K4MPVB",
+      "title": "Nutricost KSM-66 Ashwagandha Root Extract (600mg) 60 Capsules (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Ashwagandha",
+      "price": "40.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00DTXBD6K",
+      "title": "Healthy Origins Ubiquinol CoQ10 300 mg, Non-GMO, 150 Softgels",
+      "brand": "Healthy Origins Distribution",
+      "category": "CoQ10 Nutritional Supplements",
+      "price": "159.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08519BK24",
+      "title": "Healthy Origins Vitamin D3 2,000 IU & K2 200 mcg, 180 Softgels",
+      "brand": "Healthy Origins Distribution",
+      "category": "Vitamin D3 & K2 Combinations",
+      "price": "34.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CDP398C6",
+      "title": "Sports Research® Magnesium L-Threonate 2000mg w/Magtein®, 180 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Magnesium Mineral Supplements",
+      "price": "58.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B336FCWC",
+      "title": "Sports Research® Magnesium L-Threonate 2000mg w/Magtein®, 90 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Magnesium Mineral Supplements",
+      "price": "29.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00J2GBIU4",
+      "title": "Sports Research® Vegan Astaxanthin 12mg w/Organic Coconut Oil, 60 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Astaxanthin Nutritional Supplements",
+      "price": "26.95",
+      "commission": 0.15,
+      "epc": "0.00",
+      "unavailable": true
+    },
+    {
+      "asin": "B07V574YYY",
+      "title": "Sports Research® Icelandic Astaxanthin 12mg w/Coconut Oil, 60 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Astaxanthin Nutritional Supplements",
+      "price": "26.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07WP6KRN7",
+      "title": "Sports Research® Icelandic Astaxanthin 6mg w/Coconut Oil - 120 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Astaxanthin Nutritional Supplements",
+      "price": "26.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0H6YCTJ51",
+      "title": "Sports Research® Multivitamin w/ 23 Essential Micronutrients, 60 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Multivitamins",
+      "price": "22.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09CZ68WV3",
+      "title": "MyHalos Sleep Mask for Men and Women, 3D Blackout Eye Masks for Sleep",
+      "brand": "MyHalos",
+      "category": "Sleep Masks",
+      "price": "9.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07SM61FCT",
+      "title": "RENPHO Eyeris 1 Eye Massager with Heat, Heated Massage Eye Mask",
+      "brand": "RENPHO Wellness",
+      "category": "Handheld Massagers",
+      "price": "67.99",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0F74VWPSR",
+      "title": "Neuro Energy & Focus Gum, Extra Strength, Peppermint, 90 Count",
+      "brand": "NeuroGum",
+      "category": "Chewing Gum",
+      "price": "36.99",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0GVLNG9DZ",
+      "title": "WINIX 5530 Air Purifier (New Generation of 5500-2 with App Control) for Home Large Room Up to 1882 Ft² in 1 Hr, True HEPA, High Deodorization Carbon Filter and Auto Mode, Captures Pet Allergies, Smoke, White",
+      "brand": "Winix",
+      "category": "HEPA Filter Air Purifiers",
+      "price": "219.99",
+      "commission": 0.08,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08CKWVYMF",
+      "title": "BOB AND BRAD C2 Massage Gun, FSA Eligible & HSA Approved Deep Tissue Percussion Massager Gun, Muscle Massager with 5 Speeds and 5 Heads, Electric Back Massagers for Professional Athletes Home Gym",
+      "brand": "BOB AND BRAD US",
+      "category": "Electric Back Massagers",
+      "price": "89.99",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0C3VFN7CY",
+      "title": "RENPHO Extra Large Heating Pad for Back, Christmas Gift for Men Dad",
+      "brand": "RENPHO Group",
+      "category": "Heating Pads",
+      "price": "59.99",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09K7TYYW5",
+      "title": "Daily Gratitude Journal for Women, 6-Month Guided Prompts, Fabric Hardcover",
+      "brand": "RYVE",
+      "category": "Personal Organizers",
+      "price": "19.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B08J7XWM75",
+      "title": "RENPHO Smart Blood Pressure Monitor, Wide Cuff, Data Storage, Bluetooth",
+      "brand": "RENPHO JOICOM",
+      "category": "Automatic Arm Blood Pressure Monitors",
+      "price": "59.99",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CKLW9CCZ",
+      "title": "Sparthos Back Brace for Women & Men, Sciatica, Lower Back Pain - Black-M",
+      "brand": "Sparthos",
+      "category": "Lumbar Supports",
+      "price": "29.97",
+      "commission": 0.21,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07T15YVB3",
+      "title": "Everlasting Comfort Doctor Recommended Memory Foam Seat Cushion for Office Chairs & Car - Ergonomic Office Desk Accessories - Cushions for Tailbone Pain Relief, Sciatica (Black, X-Large)",
+      "brand": "Upper Echelon Products",
+      "category": "Wheelchair & Mobility Scooter Cushions",
+      "price": "69.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0D2JDFH7T",
+      "title": "Sports Research® Magnesium Glycinate w/Coconut MCT Oil, 120 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Magnesium Mineral Supplements",
+      "price": "24.95",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07H8M85WC",
+      "title": "Sports Research® Antarctic Omega-3 Krill Oil 500mg, 120 Count Mini-Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Krill Oil Nutritional Supplements",
+      "price": "31.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06WVKGGJB",
+      "title": "Nutricost Creapure® Creatine Monohydrate 500 Grams",
+      "brand": "Nutricost",
+      "category": "Creatine Nutritional Supplements",
+      "price": "37.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CQ3XQC72",
+      "title": "Humann SuperBeets Heart Chews 5-in-1 + 3X Absorption, 150mg CoQ10, 60 Ct",
+      "brand": "Humann",
+      "category": "Grape Seed Extract Herbal Supplements",
+      "price": "44.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01HQVRA30",
+      "title": "Nutricost L-Citrulline 1,500mg 180 Capsules - 750mg Per Capsules, 90 Servings (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "41.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B010RIW67O",
+      "title": "Nutricost L-Citrulline Malate (2:1) Powder (600 Grams)",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Pre-Workout Powders",
+      "price": "29.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B074GHJ96Q",
+      "title": "Nutricost Garlic 1000mg, 240 Softgels, Odorless, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Garlic Herbal Supplements",
+      "price": "15.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07NYWGRNT",
+      "title": "Sports Research® Odorless Garlic Oil, 150 Plantgel™ Capsules",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Garlic Herbal Supplements",
+      "price": "17.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01CUYHCX6",
+      "title": "Nutricost Taurine 1000mg, 400 Capsules",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "19.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00VAOKFO6",
+      "title": "Nutricost Taurine Powder 250 Grams - 125 Servings, 2000mg Per Serving",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "12.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B75TVVD1",
+      "title": "Nutricost Vitamin B12 (Methylcobalamin) 5000mcg, 240 Capsules, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Vitamin B12 Supplements",
+      "price": "22.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B073DPFTMF",
+      "title": "Nutricost Ashwagandha Herbal Supplement 600mg, 120 Capsules (3 Bottles)",
+      "brand": "Nutricost",
+      "category": "Sports Nutrition Endurance & Energy Herbal Products",
+      "price": "41.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BC272T1W",
+      "title": "Nutricost L-Glycine 1000mg, 120 Capsules,  Gluten Free",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "15.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CNS2PBHX",
+      "title": "Dihydroberberine 100mg GlucoVantage, Most Bioavailable Form, 60 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "22.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CHXXJ626",
+      "title": "Sports Research® Zinc Picolinate 50mg w/Organic Coconut Oil, 120 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Zinc Mineral Supplements",
+      "price": "29.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07YQ6J6FW",
+      "title": "TUDCA Bile Salts, 250mg Capsule, Tauroursodeoxycholic Acid, 60 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Liver Extract Nutritional Supplements",
+      "price": "25.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01CTFTIU6",
+      "title": "Nutricost Milk Thistle Extract 240 Capsules, 240 Servings, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Milk Thistle Herbal Supplements",
+      "price": "13.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B9857FY5",
+      "title": "Liver Cleanse Detox & Repair | with Milk Thistle + Artichoke 120ct",
+      "brand": "Natures Craft",
+      "category": "Artichoke Herbal Supplements",
+      "price": "37.99",
+      "commission": 0.28,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BHXCDG9J",
+      "title": "Liposomal Glutathione 500mg, Superior Absorption, 60 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Lipid Nutritional Supplements",
+      "price": "29.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07KX2GJHV",
+      "title": "Nutricost HMB (Beta-Hydroxy Beta-Methylbutyrate) 1000mg, 240 Capsules",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "19.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01AAVGK70",
+      "title": "Nutricost L-Theanine Powder 100 Grams - Gluten Free & Non-GMO",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "15.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B076MBQDC1",
+      "title": "L-Theanine 200mg, Double Strength, Theanine Supplement, 120 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "L-Glutamine Nutritional Supplements",
+      "price": "19.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01MU30S6Z",
+      "title": "Nutricost Quercetin 880mg, 240 Vegetarian Capsules, 120 Servings, GMO-Free",
+      "brand": "Nutricost",
+      "category": "Bromelain Nutritional Supplements",
+      "price": "33.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0899C4YBK",
+      "title": "Quercetin with Bromelain 1,000mg, Antioxidant Supplement, 120 Count",
+      "brand": "Double Wood LLC",
+      "category": "Quercetin Antioxidant Supplements",
+      "price": "24.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06XCJ6T7Y",
+      "title": "Nutricost Organic Maca Root Powder (1 LB)",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "19.99",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B09TM2LTM5",
+      "title": "LJ100 Tongkat, Clinically Studied, 40% Glycosaponins, 100mg, 120 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Sports Nutrition Testosterone Boosters",
+      "price": "39.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07X27P7V4",
+      "title": "Nutricost Boron Capsules 5mg, 240 Vegetarian Capsules, Gluten Free",
+      "brand": "Nutricost",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "15.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0971TDFRC",
+      "title": "Nutricost Kelp Tablets, 325mcg of Iodine, 240 Tablets, Gluten-Free",
+      "brand": "Nutricost",
+      "category": "Iodine Mineral Supplements",
+      "price": "11.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01CTFZFE4",
+      "title": "Nutricost Psyllium Husk 1500mg, 500 Capsules, Gluten Free, GMO-Free",
+      "brand": "Nutricost",
+      "category": "Psyllium Nutritional Supplement",
+      "price": "19.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B07MKZD9LR",
+      "title": "Nutricost Psyllium Husk Ground Powder (1lbs) - Gluten Free and Non-GMO",
+      "brand": "Nutricost",
+      "category": "Psyllium Nutritional Supplement",
+      "price": "19.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00A39MPNI",
+      "title": "Sports Research® Turmeric Curcumin w/Coconut Oil & BioPerine® - 120 Count",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Curcumin Herbal Supplements",
+      "price": "32.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BP9YV9WC",
+      "title": "Mushroom Complex, 10 Mushrooms, Focus, Clarity + Energy, 120 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Mushrooms Herbal Supplements",
+      "price": "15.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BG6TGKZS",
+      "title": "Mushroom Supplement with Lions Mane, Turkey Tail, Reishi, Cordyceps",
+      "brand": "Clean Nutra",
+      "category": "Mushrooms Herbal Supplements",
+      "price": "29.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01B1X2PZ2",
+      "title": "Nutricost Krill Oil 1000mg, 60 Softgels",
+      "brand": "Nutricost",
+      "category": "Essential Fatty Acid Combination Nutritional Supplements",
+      "price": "21.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00JGCPAYY",
+      "title": "Sports Research® Vitamin K2 as MK-7 100mcg, 60 Count Plantgels™",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Vitamin K1 Supplements",
+      "price": "17.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01IIDB6JE",
+      "title": "Nutricost Niacin (Vitamin B3) 500mg, 240 Capsules, with Flushing, GMO-Free",
+      "brand": "Nutricost",
+      "category": "Vitamin B3 (Niacin) Supplements",
+      "price": "14.94",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B75L8Y2Y",
+      "title": "Red Yeast Rice with CoQ10 Supplement - Healthy Heart Support – 240 Ct",
+      "brand": "Natures Craft",
+      "category": "Red Yeast Rice Herbal Supplements",
+      "price": "34.99",
+      "commission": 0.28,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0B164BS8W",
+      "title": "Double Wood Supplements Serrapeptase 240,000 SPU Max Strength, 120 Capsules",
+      "brand": "Double Wood LLC",
+      "category": "Sinus Medicine",
+      "price": "19.95",
+      "commission": 0.2,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0DLXD73B9",
+      "title": "Sports Research® Omega-3 Wild Alaskan Cod Liver Oil 1000mg, 120 Softgels",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "24.95",
+      "commission": 0.15,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0FB1Z7MQL",
+      "title": "Nutricost Vitamin K2 MK-7 Supplement (100 mcg) 120 Softgels - GMO-Free",
+      "brand": "Nutricost",
+      "category": "Multivitamins",
+      "price": "13.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B06XS9YJKB",
+      "title": "Nutricost Fish Oil Omega 3 Softgels with EPA & DHA, 240 Softgels, GMO-Free",
+      "brand": "Nutricost",
+      "category": "Fish Oil Nutritional Supplements",
+      "price": "27.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01NBTJFJB",
+      "title": "Triple Strength Omega 3 Fish Oil 3600 mg, EPA & DHA, Over 2100mg Omega-3",
+      "brand": "MAV Nutrition",
+      "category": "Omega 3 Nutritional Supplements",
+      "price": "34.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B077BWZ18L",
+      "title": "LifeSeasons Rest-ZZZ - Natural Sleep Support Supplement - Fall Asleep & Stay Asleep - Calms Nervous System - Ease Muscle Tension & Restlessness - Low Dose Melatonin GABA & Chamomile - 120 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Herbal & Nutritional Sleep Supplements",
+      "price": "48.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B076PNP1N6",
+      "title": "LifeSeasons Circulari-T - Blood Circulation Supplement - Supports Artery, Capillary & Vein Health - Butcher’s Broom, Ginkgo, Cayenne, Grape Seed & Horse Chestnut - 90 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Ginkgo Biloba Herbal Supplements",
+      "price": "29.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B008KPZLA6",
+      "title": "LifeSeasons B/P Stabili-T - Blood Pressure Support - Supplement for Healthy Heart & Circulation - Ashwagandha, Arjuna, Gotu Kola & Hawthorn Berry - 120 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Blended Vitamin & Mineral Supplements",
+      "price": "36.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B00CKWTXGS",
+      "title": "LifeSeasons Puri-T - Liver Cleanse & Detox Support Supplement - 60 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Milk Thistle Herbal Supplements",
+      "price": "30.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B077BQHP4Q",
+      "title": "LifeSeasons Anxie-T, Stress Relief Supplement for Men & Women, 120 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Kava Kava Herbal Supplements",
+      "price": "57.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B076PTF8QL",
+      "title": "LifeSeasons Blood Nourish-R - Iron Supplement for Men & Women - 60 Capsules",
+      "brand": "LifeSeasons, Inc",
+      "category": "Iron Mineral Supplements",
+      "price": "27.99",
+      "commission": 0.4,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B01BK871DE",
+      "title": "Naturealm Sacred 7 Organic Mushroom Powder, 226 Servings (7 Month Supply)",
+      "brand": "naturealm",
+      "category": "Mushrooms Herbal Supplements",
+      "price": "69.99",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0G6B59FT5",
+      "title": "Resilia Oil Of Oregano Softgels with Black Seed Oil - 120 Softgels",
+      "brand": "Resilia Oregano",
+      "category": "Oregano Herbal Supplements",
+      "price": "49.99",
+      "commission": 0.3,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0BYLCGYL1",
+      "title": "Annatto Tocotrienols Vitamin E Supplement, DeltaGold 300 mg, 60 Capsules",
+      "brand": "Sunergetic",
+      "category": "Vitamin E Supplements",
+      "price": "64.95",
+      "commission": 0.25,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0CDH4TMNW",
+      "title": "Liver Cleanse Detox & Repair | with Milk Thistle + Artichoke 180ct",
+      "brand": "Natures Craft",
+      "category": "Artichoke Herbal Supplements",
+      "price": "49.99",
+      "commission": 0.28,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B0H76FTGKX",
+      "title": "Sports Research® Creatine Electrolytes,16 Sugar-Free Flavored Variety Packs",
+      "brand": "Sports Research & Sweet Sweat",
+      "category": "Creatine Nutritional Supplements",
+      "price": "27.95",
+      "commission": 0.45,
+      "epc": "0.00"
+    },
+    {
+      "asin": "B079K5VQL5",
+      "title": "Nutricost KSM-66 Ashwagandha Root Extract (600mg) 60 Capsules (2 Bottles)",
+      "brand": "Nutricost",
+      "category": "Ashwagandha Supplements",
+      "price": "28.95",
+      "commission": 0.35,
+      "epc": "0.00"
+    }
+  ],
   "retired": []
 }

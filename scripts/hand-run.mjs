@@ -412,7 +412,7 @@ async function clients() {
   const { ACCOUNTS } = await import(pathToFileURL(path.join(ROOT, 'accounts.mjs')).href);
   return { tf: L.typefully(L.loadEnv()), ACCOUNTS };
 }
-const aboutFile = () => process.env.ABOUT_ME_FILE || '/mnt/project-files/follow-cta/final/about-me-final.json';
+const { aboutMeFile: aboutFile, ctaLogFile } = await import(pathToFileURL(path.join(ROOT, 'lib', 'run-paths.mjs')).href);
 
 async function prepare(ctx, argv) {
   const { work, date, rows, specs, review } = ctx;
@@ -452,7 +452,9 @@ async function prepare(ctx, argv) {
     // One line per row, loud when the hook is bare: a bare hook went unnoticed on 9 of 15 rows (2026-11-18).
     for (const l of hookLines(fs.existsSync(path.join(review, 'media.json')) ? readJson(path.join(review, 'media.json')) : {}, Object.keys(rd))) console.log(l);
   }
-  const about = readJson(aboutFile()).accounts, imgDir = path.join(path.dirname(aboutFile()), 'images');
+  // The about-me tweet is optional: a clone without config/about-me/about-me.json ships without one.
+  const about = fs.existsSync(aboutFile()) ? readJson(aboutFile()).accounts || {} : {}, imgDir = path.join(path.dirname(aboutFile()), 'images');
+  if (!fs.existsSync(aboutFile())) console.log(`no about-me file at ${aboutFile()}: threads go out without the about-me tweet`);
   for (const [id, d] of Object.entries(rd)) {
     const a = about[d.account]; if (!a) { console.log(`${id}: no about-me copy for ${d.account}`); continue; }
     const g = await tf.getDraft(d.socialSetId, d.draftId);
@@ -470,7 +472,7 @@ async function ship(ctx, argv) {
   if (!review) throw new Error('ship needs --review DIR');
   const dry = argv.includes('--dry'), geni = !argv.includes('--no-geni');
   const rd = readJson(path.join(review, 'review-drafts.json'));
-  const about = readJson(aboutFile()).accounts;
+  const about = fs.existsSync(aboutFile()) ? readJson(aboutFile()).accounts || {} : {};
   const { tf, ACCOUNTS } = await clients();
   const mintedPath = path.join(work, 'minted.txt');
   let minted = parseMinted(fs.existsSync(mintedPath) ? fs.readFileSync(mintedPath, 'utf8') : '');
@@ -577,9 +579,10 @@ async function ship(ctx, argv) {
       }
     } catch (e) { console.log(`FARM STAMP FAILED for ${pots.map((p) => p.id).join(', ')} (UNVERIFIED, link these plants to their seeds by hand): ${String(e.message).slice(0, 120)}`); }
   }
-  const logFile = arg(argv, 'log');
+  const logFile = arg(argv, 'log') || ctaLogFile();
   if (logFile) {
-    const log = readJson(logFile);
+    fs.mkdirSync(path.dirname(logFile), { recursive: true });
+    const log = fs.existsSync(logFile) ? readJson(logFile) : { rows: [] };
     for (const p of done) {
       if (log.rows.some((r) => r.draftId === p.d.draftId)) continue;
       log.rows.push({ date, account: p.account, arm: p.row.group, draftId: p.d.draftId, socialSetId: p.d.socialSetId, publishAt: `${date}T${p.row.slot}:00Z`, heavyAsin: p.row.asins[0], lightAsin: p.row.asins[1] || null, extraAsins: p.row.asins.slice(2), ok: !readback[p.id].problems.length, linkArm: geni ? 'geni' : 'plain', ...(BL.laneOf(p.account, lanes) && p.row.asins.some((a) => brandOf(p.account)(a)) ? { brandLane: BL.laneOf(p.account, lanes).id } : {}), aboutMe: true, boost: p.row.boost, donor: p.row.donor, ...farmLog(p.row), ...planLog(work, p.account) });

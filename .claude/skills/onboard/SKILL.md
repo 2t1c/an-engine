@@ -47,7 +47,7 @@ Follow `docs/ONBOARDING.md` sections 1 to 8 in order. After each, run its check:
 | 2 X | Ask him to confirm 3 pages, each with Premium, its own email and two-factor login |
 | 3 Telegram | `npm run onboard -- telegram` lists his group; `TELEGRAM_CHAT_ID` set (secrets:status) |
 | 4 Typefully | `TYPEFULLY_API_KEY` set; after step 7, `npm run onboard -- typefully --write` matches all 3 pages |
-| 5 Airtable | `npm run onboard -- airtable --write` exits 0 (no MISSING tables) |
+| 5 Airtable | `npm run onboard -- airtable-create --workspace wsp…` ends "All fields built.", the 5 `*_BASE_ID` lines are in `.env`, then `npm run onboard -- airtable` exits 0 |
 | 6 Levanta | `LEVANTA_API_KEY` set; he confirms the operator has read-only access |
 | 7 Config | `npm run check:config` passes |
 | 8 Railway | He confirms the service exists, the variables are added and the operator is invited |

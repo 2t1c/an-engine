@@ -170,7 +170,7 @@ export async function syncFollowers(env, { accounts = Object.values(ACCOUNTS), x
 // Fuel the Fire writes these tables (same PI base). We denormalize their spend onto
 // Published Content + backfill Post links here, because PC lags the live fuel candidates
 // by ~a day — so the link can only resolve once PC has caught up. (Fix for PR #10 review.)
-const FUEL_LOG = TBL.fuelLog, GROWTH_LOG = TBL.registryGrowthLog, BOOST_EVENTS = TBL.boostEvents;
+const FUEL_LOG = TBL.fuelLog, BOOST_EVENTS = TBL.boostEvents;
 const tweetId = (u) => (String(u || '').match(/status\/(\d+)/) || [])[1] || '';
 
 async function loadFuelLog(env) {

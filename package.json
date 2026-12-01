@@ -16,7 +16,8 @@
     "onboard": "node --env-file-if-exists=.env scripts/onboard.mjs",
     "engine:update": "node scripts/engine-sync.mjs",
     "weekly-report": "node scripts/weekly-report.mjs",
-    "settle": "node scripts/settle.mjs"
+    "settle": "node scripts/settle.mjs",
+    "swipe-copy": "node scripts/swipe-copy.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

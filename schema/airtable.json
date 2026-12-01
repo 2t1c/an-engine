@@ -1,0 +1,5744 @@
+{
+ "$doc": "The engine's Airtable layout. Built into an owner's workspace by `npm run onboard -- airtable-create`; written by scripts/airtable-schema-export.mjs.",
+ "bases": [
+  {
+   "key": "xdb",
+   "env": "XDB_BASE_ID",
+   "name": "Engine · Swipe",
+   "tables": [
+    {
+     "name": "Threads",
+     "fields": [
+      {
+       "name": "Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "User",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Users",
+        "inverse": "Threads",
+        "single": false
+       }
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "CTR",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "TweetID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tweet URL",
+       "type": "url"
+      },
+      {
+       "name": "Thread Retention (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Tweet Retention",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Likes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Comments",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bookmarks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Retweets",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Quotes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Engagement Rate",
+       "type": "formula",
+       "options": {
+        "formula": "({Likes}+{Comments}+{Bookmarks}+{Retweets}+{Quotes})/{Impressions}"
+       }
+      },
+      {
+       "name": "Published Date",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "local",
+         "format": "l"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Last modified time",
+       "type": "lastModifiedTime",
+       "options": {
+        "fields": [
+         "Text",
+         "Tweet URL",
+         "TweetID",
+         "Tweet Number",
+         "CTR",
+         "Tweet Retention",
+         "User RestID",
+         "Likes",
+         "Comments",
+         "Bookmarks",
+         "Retweets",
+         "Quotes",
+         "Impressions",
+         "Media",
+         "Published Date",
+         "Tweets",
+         "Niche",
+         "Update Status"
+        ]
+       }
+      },
+      {
+       "name": "Created time",
+       "type": "createdTime"
+      },
+      {
+       "name": "Tweets",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Threads",
+        "inverse": null,
+        "single": false
+       }
+      },
+      {
+       "name": "Thread Length (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Tweet Number",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Full Thread Text (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Text",
+        "formula": "ARRAYJOIN(values, \", \")"
+       }
+      },
+      {
+       "name": "Niche",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "AI",
+          "color": "orangeLight2"
+         },
+         {
+          "name": "Art",
+          "color": "tealLight1"
+         },
+         {
+          "name": "Authority Figure",
+          "color": "yellowLight2"
+         },
+         {
+          "name": "Business",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Finance",
+          "color": "redLight2"
+         },
+         {
+          "name": "Fitness",
+          "color": "greenLight2"
+         },
+         {
+          "name": "Genius",
+          "color": "purpleLight1"
+         },
+         {
+          "name": "Health",
+          "color": "tealLight2"
+         },
+         {
+          "name": "History",
+          "color": "blueLight1"
+         },
+         {
+          "name": "Mental Health",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "Politics",
+          "color": "greenDark1"
+         },
+         {
+          "name": "Productivity",
+          "color": "pinkLight2"
+         },
+         {
+          "name": "Psychology",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Science",
+          "color": "cyanLight1"
+         },
+         {
+          "name": "Life Lessons",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "Self Improvement",
+          "color": "redDark1"
+         },
+         {
+          "name": "Other",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Update Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Pending",
+          "color": "yellowBright"
+         },
+         {
+          "name": "Ongoing",
+          "color": "yellowLight1"
+         },
+         {
+          "name": "Failed",
+          "color": "redBright"
+         },
+         {
+          "name": "Done",
+          "color": "greenBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Webclipper",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Tracker",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "Slack",
+          "color": "tealLight2"
+         },
+         {
+          "name": "n8n",
+          "color": "blueLight2"
+         },
+         {
+          "name": "backfill",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Tweet Number",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tweet Retention",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "User RestID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Total Retweets",
+       "type": "formula",
+       "options": {
+        "formula": "{Retweets}+{Quotes}"
+       }
+      },
+      {
+       "name": "Media",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Ideation Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Done",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Not Done",
+          "color": "cyanLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Time between create and last modified",
+       "type": "formula",
+       "options": {
+        "formula": "DATETIME_DIFF({Last modified time}, {Created time}, 'minutes')"
+       }
+      },
+      {
+       "name": "CTR Text",
+       "type": "formula",
+       "options": {
+        "formula": "ROUND({CTR}*100,2)"
+       }
+      },
+      {
+       "name": "Thread Retention Text",
+       "type": "formula",
+       "options": {
+        "formula": "ROUND({Thread Retention (live)}*100,2)"
+       }
+      },
+      {
+       "name": "Impressions Text",
+       "type": "formula",
+       "options": {
+        "formula": "IF(\n    LEN({Impressions} & \"\") <= 3,\n    {Impressions} & \"\",\n    IF(\n        LEN({Impressions} & \"\") <= 6,\n        LEFT({Impressions} & \"\", LEN({Impressions} & \"\") - 3) & \",\" & RIGHT({Impressions} & \"\", 3),\n        LEFT({Impressions} & \"\", LEN({Impressions} & \"\") - 6) & \",\" & MID({Impressions} & \"\", LEN({Impressions} & \"\") - 5, 3) & \",\" & RIGHT({Impressions} & \"\", 3)\n    )\n)"
+       }
+      },
+      {
+       "name": "Publish Date Text",
+       "type": "formula",
+       "options": {
+        "formula": "DATETIME_FORMAT({Published Date}, 'DD/MM/YYYY HH:mm')"
+       }
+      },
+      {
+       "name": "Bookmarks per View",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, {Bookmarks}/{Impressions}, BLANK())"
+       }
+      },
+      {
+       "name": "Bookmarks per Like",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Likes}>0, {Bookmarks}/{Likes}, BLANK())"
+       }
+      },
+      {
+       "name": "Bookmarks per View Text",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, ROUND({Bookmarks}/{Impressions}*100,3) & \"%\", \"\")"
+       }
+      },
+      {
+       "name": "Bookmarks per Like Text",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Likes}>0, ROUND({Bookmarks}/{Likes},2) & \"x\", \"\")"
+       }
+      },
+      {
+       "name": "Quoted Junk",
+       "type": "checkbox",
+       "options": {
+        "icon": "xCheckbox",
+        "color": "redBright"
+       }
+      },
+      {
+       "name": "Single Tweet",
+       "type": "checkbox",
+       "options": {
+        "icon": "xCheckbox",
+        "color": "grayBright"
+       }
+      },
+      {
+       "name": "Drafted",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Retweet Rate",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, {Retweets}/{Impressions}, BLANK())"
+       }
+      },
+      {
+       "name": "Media Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Photo",
+          "color": "greenLight2"
+         },
+         {
+          "name": "Video",
+          "color": "redLight2"
+         },
+         {
+          "name": "GIF",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Video URL",
+       "type": "url"
+      },
+      {
+       "name": "Video File",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Copy To",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Clone",
+       "type": "formula",
+       "options": {
+        "formula": "\"\""
+       }
+      },
+      {
+       "name": "Body JSON",
+       "type": "multilineText"
+      },
+      {
+       "name": "Body Media",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Full Thread Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Thread Length",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Thread Retention",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "Users",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "multilineText"
+      },
+      {
+       "name": "Profile Pic",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Track User",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "True",
+          "color": "greenBright"
+         },
+         {
+          "name": "False",
+          "color": "orangeBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "# Threads",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Text",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Followers",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Last Modified",
+       "type": "lastModifiedTime",
+       "options": {
+        "fields": [
+         "Name",
+         "Profile URL",
+         "Handle",
+         "RestID",
+         "Followers",
+         "Following",
+         "Verified",
+         "Posts",
+         "Profile Pic",
+         "Bio",
+         "Location",
+         "Website",
+         "Created At"
+        ]
+       }
+      },
+      {
+       "name": "Threads",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Threads",
+        "inverse": "User",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Total Impressions",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Impressions",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Average Retention",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Thread Retention (live)",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Average CTR",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "CTR",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Average Impressions",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Impressions",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Average Engagement",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Engagement Rate",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Update Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Pending",
+          "color": "yellowBright"
+         },
+         {
+          "name": "Ongoing",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "Failed",
+          "color": "orangeBright"
+         },
+         {
+          "name": "Done",
+          "color": "greenBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Created",
+       "type": "createdTime"
+      },
+      {
+       "name": "Profile URL",
+       "type": "url"
+      },
+      {
+       "name": "Bio",
+       "type": "multilineText"
+      },
+      {
+       "name": "Handle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "RestID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Following",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Verified",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "True",
+          "color": "greenBright"
+         },
+         {
+          "name": "False",
+          "color": "redBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Posts",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Location",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Website",
+       "type": "url"
+      },
+      {
+       "name": "Created At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "european",
+         "format": "D/M/YYYY"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Created time",
+       "type": "createdTime"
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Web Clipper",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Make.com",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "n8n",
+          "color": "tealLight2"
+         },
+         {
+          "name": "Slack",
+          "color": "greenLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Allowlist",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "tealBright"
+       }
+      },
+      {
+       "name": "Cohort",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Competitor Threads",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Competitor Threads",
+        "inverse": "User",
+        "single": false
+       }
+      },
+      {
+       "name": "QRT Watch",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "tealBright"
+       }
+      },
+      {
+       "name": "Health Tweets",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Health Source",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Articles",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Articles",
+        "inverse": "User",
+        "single": false
+       }
+      },
+      {
+       "name": "Article Watch",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "AI Creator",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "purpleBright"
+       }
+      },
+      {
+       "name": "a16z Network",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "orangeBright"
+       }
+      },
+      {
+       "name": "Last Article",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Config",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Token",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Chat ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Active",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Topics",
+       "type": "multilineText"
+      },
+      {
+       "name": "Network Size",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Price",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Tier",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Preset",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Last Scout Run",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Webhook URL",
+       "type": "url"
+      },
+      {
+       "name": "Routes",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Lanes",
+       "type": "singleLineText"
+      }
+     ]
+    },
+    {
+     "name": "Accounts",
+     "fields": [
+      {
+       "name": "Label",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Active",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Monetized",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Fuel Watch",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Calendar",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "RT Row",
+       "type": "singleLineText"
+      },
+      {
+       "name": "RT Threads Only",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Engine Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Notes",
+       "type": "multilineText"
+      },
+      {
+       "name": "Archived",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "grayBright"
+       }
+      },
+      {
+       "name": "Fuel T0",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "orangeBright"
+       }
+      },
+      {
+       "name": "Selection Mode",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Exploit",
+          "color": "tealBright"
+         },
+         {
+          "name": "Explore",
+          "color": "yellowBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Fuel Eligible After",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Created",
+       "type": "createdTime"
+      },
+      {
+       "name": "Handle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Social Set ID",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Fuel Singles",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "T0 Confirm",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Competitor Threads",
+     "fields": [
+      {
+       "name": "Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Published Date",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Tweet URL",
+       "type": "url"
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Likes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Comments",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bookmarks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Retweets",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Quotes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tweet Number",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tweet Retention",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "CTR",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Media",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Media Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Photo",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Video",
+          "color": "grayLight2"
+         },
+         {
+          "name": "GIF",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Video URL",
+       "type": "url"
+      },
+      {
+       "name": "Niche",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "AI",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Art",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Authority Figure",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Business",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Finance",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Fitness",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Genius",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "History",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Mental Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Politics",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Productivity",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Psychology",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Science",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Life Lessons",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Self Improvement",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Other",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "n8n",
+          "color": "grayLight2"
+         },
+         {
+          "name": "backfill",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Webclipper",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Slack",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Quoted Junk",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "redBright"
+       }
+      },
+      {
+       "name": "Single Tweet",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "grayBright"
+       }
+      },
+      {
+       "name": "User",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Users",
+        "inverse": "Competitor Threads",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Tweets",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Competitor Threads",
+        "inverse": "From field: Tweets",
+        "single": false
+       }
+      },
+      {
+       "name": "From field: Tweets",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Competitor Threads",
+        "inverse": "Tweets",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Thread Length (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Tweet Number",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Thread Retention (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Tweet Retention",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Full Thread Text (live)",
+       "type": "rollup",
+       "options": {
+        "link": "Tweets",
+        "field": "Text",
+        "formula": "ARRAYJOIN(values, \", \")"
+       }
+      },
+      {
+       "name": "Engagement Rate",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, ({Likes}+{Comments}+{Bookmarks}+{Retweets}+{Quotes})/{Impressions}, 0)"
+       }
+      },
+      {
+       "name": "Total Retweets",
+       "type": "formula",
+       "options": {
+        "formula": "{Retweets}+{Quotes}"
+       }
+      },
+      {
+       "name": "Retweet Rate",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, {Retweets}/{Impressions}, 0)"
+       }
+      },
+      {
+       "name": "Bookmarks per View",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0, {Bookmarks}/{Impressions}, 0)"
+       }
+      },
+      {
+       "name": "TweetID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Handle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "User RestID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Body JSON",
+       "type": "multilineText"
+      },
+      {
+       "name": "Body Media",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Full Thread Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Thread Length",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Thread Retention",
+       "type": "number",
+       "options": {
+        "precision": 8
+       }
+      }
+     ]
+    },
+    {
+     "name": "Articles",
+     "fields": [
+      {
+       "name": "Title",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Preview Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Cover Image",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Cover Palette",
+       "type": "multilineText"
+      },
+      {
+       "name": "Tweet URL",
+       "type": "url"
+      },
+      {
+       "name": "TweetID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Handle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Published Date",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "local",
+         "format": "l"
+        },
+        "timeFormat": {
+         "name": "12hour",
+         "format": "h:mma"
+        },
+        "timeZone": "client"
+       }
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Likes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Comments",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Retweets",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Quotes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bookmarks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Niche",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "AI",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Art",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Authority Figure",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Business",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Finance",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Fitness",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Genius",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "History",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Mental Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Politics",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Productivity",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Psychology",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Science",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Life Lessons",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Self Improvement",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Other",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Economics",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Technology",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Philosophy",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Seed",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Backfill",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Scout",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Manual",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Discovery",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Notes",
+       "type": "multilineText"
+      },
+      {
+       "name": "User",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Users",
+        "inverse": "Articles",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Bookmarks per View",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Bookmarks}, {Impressions}), {Bookmarks} / {Impressions}, BLANK())"
+       }
+      },
+      {
+       "name": "Bookmarks per View Text",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Bookmarks per View}, CONCATENATE(ROUND({Bookmarks per View} * 1000, 1), \"/1K\"), \"\")"
+       }
+      },
+      {
+       "name": "Summary Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "User RestID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Floor Tier",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Standard",
+          "color": "greenLight2"
+         },
+         {
+          "name": "AI",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "Partner",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Word Count",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Paragraphs",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Subheads",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Body Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Read Minutes",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Word Count}, ROUND({Word Count} / 238, 0), BLANK())"
+       }
+      },
+      {
+       "name": "Article Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "How-To / System",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Tool Tutorial",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "Listicle",
+          "color": "tealLight2"
+         },
+         {
+          "name": "Contrarian Thesis",
+          "color": "redLight2"
+         },
+         {
+          "name": "Explainer",
+          "color": "yellowLight2"
+         },
+         {
+          "name": "Framework",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "Prediction",
+          "color": "orangeLight2"
+         },
+         {
+          "name": "Story",
+          "color": "pinkLight2"
+         },
+         {
+          "name": "Letter",
+          "color": "greenLight2"
+         },
+         {
+          "name": "Market Analysis",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Other",
+          "color": "grayLight1"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "registry",
+   "env": "REGISTRY_BASE_ID",
+   "name": "Engine · Registry",
+   "tables": [
+    {
+     "name": "Published Content",
+     "fields": [
+      {
+       "name": "Post",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Account",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Typefully Link",
+       "type": "formula",
+       "options": {
+        "formula": "\"\""
+       }
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Scheduled",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Posted",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Winner",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Repost Candidate",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Reposted",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Retired",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Draft",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Recreation",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Harvest Variation",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Inspiration",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Manual",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Cover",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Harvest",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "Seed",
+          "color": "tealLight2"
+         },
+         {
+          "name": "Blitz",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Remix",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Threads",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Article",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Source Thread",
+       "type": "url"
+      },
+      {
+       "name": "Product",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Links Verified",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Links Checked At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Last Synced",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Seed",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Seeds",
+        "inverse": "Plants",
+        "single": false
+       }
+      },
+      {
+       "name": "Pot",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Pots",
+        "inverse": "Plants",
+        "single": false
+       }
+      },
+      {
+       "name": "Products",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Products",
+        "inverse": "Threads",
+        "single": false
+       }
+      },
+      {
+       "name": "Draft ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "X URL",
+       "type": "url"
+      },
+      {
+       "name": "Posted Date",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Subid",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Link Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Likes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bookmarks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Engagement Rate",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Commission",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Sales",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Orders",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Niche",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Repost Count",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Fuel Log",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Fuel Log",
+        "inverse": "Post",
+        "single": false
+       }
+      },
+      {
+       "name": "Growth Log",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Fuel Spend",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Fuel Tiers",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Fuel Reach",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Revenue",
+       "type": "formula",
+       "options": {
+        "formula": "{Lifetime Commission}"
+       }
+      },
+      {
+       "name": "CTR %",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions} > 0, ROUND(100 * {Link Clicks} / {Impressions}, 2), BLANK())"
+       }
+      },
+      {
+       "name": "CVR %",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Lifetime Clicks} > 0, ROUND(100 * {Lifetime Orders} / {Lifetime Clicks}, 2), BLANK())"
+       }
+      },
+      {
+       "name": "ROAS",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Fuel Spend} > 0, ROUND({Revenue} / {Fuel Spend}, 2), BLANK())"
+       }
+      },
+      {
+       "name": "Net Profit",
+       "type": "formula",
+       "options": {
+        "formula": "{Revenue} - {Fuel Spend}"
+       }
+      },
+      {
+       "name": "CPC",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Lifetime Clicks} > 0, {Fuel Spend} > 0), ROUND({Fuel Spend} / {Lifetime Clicks}, 2), BLANK())"
+       }
+      },
+      {
+       "name": "Cost / 1k Impr",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Impressions} > 0, {Fuel Spend} > 0), ROUND({Fuel Spend} / ({Impressions} / 1000), 2), BLANK())"
+       }
+      },
+      {
+       "name": "Verdict",
+       "type": "formula",
+       "options": {
+        "formula": "IF(OR({Lifetime Clicks} >= 500, {Lifetime Commission} >= 500), \"🏆 Winner\", IF(AND({Fuel Spend} > 0, ({Revenue} - {Fuel Spend}) < 0), \"💸 Underwater\", \"▫️\"))"
+       }
+      },
+      {
+       "name": "Boost Events",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Boost Events",
+        "inverse": "Post",
+        "single": false
+       }
+      },
+      {
+       "name": "Scheduled For",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Draft Created",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Stalled Days",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Status} = 'Draft', {Scheduled For} = BLANK(), {Type} != 'Manual', {Draft Created} != BLANK(), DATETIME_DIFF(NOW(), {Draft Created}, 'days') >= 2), DATETIME_DIFF(NOW(), {Draft Created}, 'days'))"
+       }
+      },
+      {
+       "name": "Link Dead",
+       "type": "checkbox",
+       "options": {
+        "icon": "xCheckbox",
+        "color": "redBright"
+       }
+      },
+      {
+       "name": "Link Note",
+       "type": "singleLineText"
+      },
+      {
+       "name": "CTA Style",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Gen Cost",
+       "type": "currency",
+       "options": {
+        "precision": 4,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Affiliate Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Hook ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Plug Tweets",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Plug Exposure %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "True Plug CTR %",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Post-Plug Drop %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Read-Through %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Redirect Survival %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Tweet Views",
+       "type": "multilineText"
+      },
+      {
+       "name": "Fuel Vendors",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Fuel Fires",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Lifetime Commission",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Lifetime Sales",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Lifetime Orders",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Lifetime Clicks",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Publish Day",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Scheduled For}, DATETIME_FORMAT(SET_TIMEZONE({Scheduled For}, '__TZ__'), 'YYYY-MM-DD ddd'), '')"
+       }
+      },
+      {
+       "name": "Publish Time",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Scheduled For}, DATETIME_FORMAT(SET_TIMEZONE({Scheduled For}, '__TZ__'), 'HH:mm'), '')"
+       }
+      },
+      {
+       "name": "Threads URL",
+       "type": "url"
+      },
+      {
+       "name": "Threads Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Threads Commission",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Threads Orders",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Share Link",
+       "type": "url"
+      },
+      {
+       "name": "$ / 1k Views",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions} > 0, ROUND(IF({Lifetime Commission}, {Lifetime Commission}, 0) / ({Impressions} / 1000), 3))"
+       }
+      },
+      {
+       "name": "Batch",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Attempt Verdict",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Pending",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Performed",
+          "color": "greenLight2"
+         },
+         {
+          "name": "Missed",
+          "color": "redLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Judged At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Seed Version",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Archived",
+       "type": "checkbox",
+       "options": {
+        "icon": "xCheckbox",
+        "color": "grayBright"
+       }
+      },
+      {
+       "name": "Attempt Performed #",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Attempt Verdict} = 'Performed', 1, 0)"
+       }
+      },
+      {
+       "name": "Harvest",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Harvests",
+        "inverse": "Attempts",
+        "single": false
+       }
+      },
+      {
+       "name": "Harvest (Origin)",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Harvests",
+        "inverse": "Origin Post",
+        "single": false
+       }
+      },
+      {
+       "name": "Earnings / Click",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Lifetime Clicks} > 0, ROUND({Lifetime Commission} / {Lifetime Clicks}, 3), BLANK())"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Products",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Brand",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tier",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Winner",
+          "color": "greenBright"
+         },
+         {
+          "name": "Mid",
+          "color": "yellowBright"
+         },
+         {
+          "name": "Loser",
+          "color": "redBright"
+         },
+         {
+          "name": "Unjudged",
+          "color": "grayBright"
+         },
+         {
+          "name": "Retired",
+          "color": "grayDark1"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Rate",
+       "type": "percent",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Lifetime Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Commission",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "EPC",
+       "type": "currency",
+       "options": {
+        "precision": 3,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "AOV",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "CVR",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Pod",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Allow",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Deny",
+       "type": "checkbox",
+       "options": {
+        "icon": "xCheckbox",
+        "color": "redBright"
+       }
+      },
+      {
+       "name": "Last Synced",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "ASIN",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Image",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Orders",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Sales",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "vs Fleet EPC",
+       "type": "percent",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "CTA Draft",
+       "type": "url"
+      },
+      {
+       "name": "EPC at Current Rate",
+       "type": "currency",
+       "options": {
+        "precision": 3,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Threads",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Products",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Threads #",
+       "type": "count",
+       "options": {
+        "link": "Threads"
+       }
+      },
+      {
+       "name": "Thread Commission",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Lifetime Commission",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Thread Views",
+       "type": "rollup",
+       "options": {
+        "link": "Threads",
+        "field": "Impressions",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Thread $ / 1k Views",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Thread Views}, {Thread Commission} / {Thread Views} * 1000, 0)"
+       }
+      },
+      {
+       "name": "Test Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Untested",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Testing",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Promoted",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Parked",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Retired",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Killed",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Test Hearts",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Test Batch",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Test Note",
+       "type": "multilineText"
+      },
+      {
+       "name": "Test Judged At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Fuel Log",
+     "fields": [
+      {
+       "name": "X URL",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tiers Used",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Networks",
+       "type": "multilineText"
+      },
+      {
+       "name": "Total Spend",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Reach",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Post",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Fuel Log",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Lifetime Commission Rollup (from Post)",
+       "type": "rollup",
+       "options": {
+        "link": "Post",
+        "field": "Lifetime Commission",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "First Fired",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Last Fired",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Tier Breakdown",
+       "type": "multilineText"
+      },
+      {
+       "name": "Skipped Vendor",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Holdout",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "grayBright"
+       }
+      },
+      {
+       "name": "Ladder Version",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Route",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Arm",
+       "type": "singleLineText"
+      }
+     ]
+    },
+    {
+     "name": "Boost Events",
+     "fields": [
+      {
+       "name": "Event",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Status ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "X URL",
+       "type": "url"
+      },
+      {
+       "name": "Origin",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Boost Kind",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "T0",
+          "color": "grayLight2"
+         },
+         {
+          "name": "reboost",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Sent At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Networks",
+       "type": "multilineText"
+      },
+      {
+       "name": "Reach",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Sent Count",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Confirms",
+       "type": "multilineText"
+      },
+      {
+       "name": "Confirmed",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Post",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Boost Events",
+        "single": false,
+        "isInverse": true
+       }
+      }
+     ]
+    },
+    {
+     "name": "Vendor Config History",
+     "fields": [
+      {
+       "name": "Change",
+       "type": "singleLineText"
+      },
+      {
+       "name": "At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Vendor",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Field",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Old",
+       "type": "singleLineText"
+      },
+      {
+       "name": "New",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Snapshot",
+       "type": "multilineText"
+      },
+      {
+       "name": "Ladder Cost",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ops Log",
+     "fields": [
+      {
+       "name": "Event",
+       "type": "singleLineText"
+      },
+      {
+       "name": "At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Level",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "info",
+          "color": "grayLight2"
+         },
+         {
+          "name": "action",
+          "color": "blueBright"
+         },
+         {
+          "name": "warn",
+          "color": "yellowBright"
+         },
+         {
+          "name": "error",
+          "color": "redBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Detail",
+       "type": "multilineText"
+      }
+     ]
+    },
+    {
+     "name": "Instructions",
+     "fields": [
+      {
+       "name": "File",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Content",
+       "type": "multilineText"
+      },
+      {
+       "name": "Note",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Updated At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Updated By",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Synced At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Synced Sha",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Source",
+       "type": "singleLineText"
+      }
+     ]
+    },
+    {
+     "name": "LLM Spend",
+     "fields": [
+      {
+       "name": "Run",
+       "type": "singleLineText"
+      },
+      {
+       "name": "At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Pipeline",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Calls",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Cost USD",
+       "type": "currency",
+       "options": {
+        "precision": 4,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Tokens In",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tokens Out",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Cache Read",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Basis",
+       "type": "singleLineText"
+      },
+      {
+       "name": "By Role",
+       "type": "multilineText"
+      },
+      {
+       "name": "By Model",
+       "type": "multilineText"
+      },
+      {
+       "name": "Note",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Seconds",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "Switches",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Value",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Description",
+       "type": "multilineText"
+      },
+      {
+       "name": "Updated At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Updated By",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Synced At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Synced Value",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "grayBright"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Week Plan",
+     "fields": [
+      {
+       "name": "Slot",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Week",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Day",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Lane",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Mold",
+          "color": "greenLight2"
+         },
+         {
+          "name": "Viral",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Seed",
+          "color": "blueLight2"
+         },
+         {
+          "name": "Cover",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Seed ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Seed Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Seed Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "proven",
+          "color": "greenBright"
+         },
+         {
+          "name": "experimental",
+          "color": "orangeBright"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Hook",
+       "type": "multilineText"
+      },
+      {
+       "name": "Views",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bridges",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Topic",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Source URL",
+       "type": "url"
+      },
+      {
+       "name": "Generated At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Account Metrics",
+     "fields": [
+      {
+       "name": "Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Date",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Followers",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Follower Delta 1d",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Follower Delta 7d",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "Weekly Metrics",
+     "fields": [
+      {
+       "name": "Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Week Start",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Shots",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Winners",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Hit Rate",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Revenue",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Per Hit",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Rev Per Post",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Gen Cost",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Fuel Spend",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Cost Per Winner",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Median Views",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Follower Delta",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Redirect Survival %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Plug Exposure Med %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "True Plug CTR Med %",
+       "type": "percent",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Half-Life h",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Peak Rise h",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Views After 12h %",
+       "type": "percent",
+       "options": {
+        "precision": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Harvests",
+     "fields": [
+      {
+       "name": "Body",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Seed",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Seeds",
+        "inverse": "Source Harvest",
+        "single": false
+       }
+      },
+      {
+       "name": "Origin X URL",
+       "type": "url"
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Potential",
+          "color": "grayLight2"
+         },
+         {
+          "name": "In Pool",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Seed-Eligible",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Seeded",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Evergreen",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Retired",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Expired",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Inducted At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Origin Views",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Origin Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Origin Commission",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Attempts",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Harvest",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Hearts Used",
+       "type": "count",
+       "options": {
+        "link": "Attempts"
+       }
+      },
+      {
+       "name": "Performs",
+       "type": "rollup",
+       "options": {
+        "link": "Attempts",
+        "field": "Attempt Performed #",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Expires At",
+       "type": "formula",
+       "options": {
+        "formula": "DATEADD({Inducted At}, 60, 'days')"
+       }
+      },
+      {
+       "name": "Origin Draft ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Origin Post",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Harvest (Origin)",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Origin Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tier",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "T3",
+          "color": "grayLight2"
+         },
+         {
+          "name": "T2",
+          "color": "grayLight2"
+         },
+         {
+          "name": "T1",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Untiered",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Account Size At Origin",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Operator Note",
+       "type": "multilineText"
+      },
+      {
+       "name": "Showman Override",
+       "type": "checkbox",
+       "options": {
+        "icon": "star",
+        "color": "yellowBright"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seeds",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Emoji",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Proposed",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Approved",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Active",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Dormant",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Expired",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Plants",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Seed",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Burner Draft",
+       "type": "url"
+      },
+      {
+       "name": "Skeleton",
+       "type": "multilineText"
+      },
+      {
+       "name": "Mechanics",
+       "type": "multilineText"
+      },
+      {
+       "name": "Version",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Approved At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Origin Views",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Origin Commission",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Source Harvest",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Harvests",
+        "inverse": "Seed",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Plants Fired",
+       "type": "count",
+       "options": {
+        "link": "Plants"
+       }
+      },
+      {
+       "name": "Plant Performs",
+       "type": "rollup",
+       "options": {
+        "link": "Plants",
+        "field": "Attempt Performed #",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Nursery (RETIRED)",
+       "type": "multilineText"
+      },
+      {
+       "name": "Pots",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Pots",
+        "inverse": "Seed",
+        "single": false
+       }
+      },
+      {
+       "name": "Cells",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Cells",
+        "inverse": "Seed",
+        "single": false
+       }
+      },
+      {
+       "name": "Home Cell",
+       "type": "multilineText"
+      }
+     ]
+    },
+    {
+     "name": "Pots",
+     "fields": [
+      {
+       "name": "Name",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Potted",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Approved",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Planted",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Retired",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Angle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Greenhouse Draft",
+       "type": "url"
+      },
+      {
+       "name": "Version",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Products",
+       "type": "multilineText"
+      },
+      {
+       "name": "Variables",
+       "type": "multilineText"
+      },
+      {
+       "name": "Operator Note",
+       "type": "multilineText"
+      },
+      {
+       "name": "Potted At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Plants",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Published Content",
+        "inverse": "Pot",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Plants Fired",
+       "type": "count",
+       "options": {
+        "link": "Plants"
+       }
+      },
+      {
+       "name": "Plant Performs",
+       "type": "rollup",
+       "options": {
+        "link": "Plants",
+        "field": "Attempt Performed #",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Seed",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Seeds",
+        "inverse": "Pots",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Dial",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "control",
+          "color": "grayLight2"
+         },
+         {
+          "name": "authority",
+          "color": "blueLight2"
+         },
+         {
+          "name": "topic",
+          "color": "tealLight2"
+         },
+         {
+          "name": "solution",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "angle",
+          "color": "greenLight2"
+         },
+         {
+          "name": "count",
+          "color": "yellowLight2"
+         },
+         {
+          "name": "audience",
+          "color": "orangeLight2"
+         },
+         {
+          "name": "direction",
+          "color": "redLight2"
+         },
+         {
+          "name": "narrator",
+          "color": "pinkLight2"
+         },
+         {
+          "name": "substance",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "2 dials",
+          "color": "grayLight1"
+         },
+         {
+          "name": "cta",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Ticket",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Views",
+       "type": "rollup",
+       "options": {
+        "link": "Plants",
+        "field": "Impressions",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Clicks",
+       "type": "rollup",
+       "options": {
+        "link": "Plants",
+        "field": "Lifetime Clicks",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Commission",
+       "type": "rollup",
+       "options": {
+        "link": "Plants",
+        "field": "Lifetime Commission",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Cell",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Cells",
+        "inverse": "Pots",
+        "single": false
+       }
+      },
+      {
+       "name": "$ / 1k Views",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Views} > 0, ROUND({Commission} / ({Views} / 1000), 2), BLANK())"
+       }
+      },
+      {
+       "name": "Chances Left",
+       "type": "formula",
+       "options": {
+        "formula": "MAX(0, 3 - {Plants Fired})"
+       }
+      }
+     ]
+    },
+    {
+     "name": "RT Usage",
+     "fields": [
+      {
+       "name": "Vendor",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Chat ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Deal Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "package",
+          "color": "blueLight2"
+         },
+         {
+          "name": "per_post",
+          "color": "tealLight2"
+         },
+         {
+          "name": "retainer",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "free",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Package Size",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Used",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Package Cost",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Cost per Post (config)",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Monthly Retainer",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Rate (posts/day)",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Package Start",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Next Payment",
+       "type": "date",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        }
+       }
+      },
+      {
+       "name": "Used Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "bot",
+          "color": "greenLight2"
+         },
+         {
+          "name": "fuel-log",
+          "color": "yellowLight2"
+         },
+         {
+          "name": "manual",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Paused on Bot",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "orangeBright"
+       }
+      },
+      {
+       "name": "Active",
+       "type": "checkbox",
+       "options": {
+        "icon": "check",
+        "color": "greenBright"
+       }
+      },
+      {
+       "name": "Tier",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Last Updated",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Notes",
+       "type": "multilineText"
+      },
+      {
+       "name": "Remaining",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Package Size} > 0, {Package Size} - {Used}, BLANK())"
+       }
+      },
+      {
+       "name": "Cost per Post",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Package Size} > 0, {Package Cost} > 0), {Package Cost} / {Package Size}, {Cost per Post (config)})"
+       }
+      },
+      {
+       "name": "Days Left",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Package Size} > 0, IF({Burn (posts/day)} > 0, {Burn (posts/day)}, {Rate (posts/day)}) > 0), ROUND(({Package Size} - {Used}) / IF({Burn (posts/day)} > 0, {Burn (posts/day)}, {Rate (posts/day)}), 1), BLANK())"
+       }
+      },
+      {
+       "name": "Renew By",
+       "type": "formula",
+       "options": {
+        "formula": "IF(AND({Package Size} > 0, IF({Burn (posts/day)} > 0, {Burn (posts/day)}, {Rate (posts/day)}) > 0, {Last Updated}), DATEADD({Last Updated}, ROUND(({Package Size} - {Used}) / IF({Burn (posts/day)} > 0, {Burn (posts/day)}, {Rate (posts/day)}), 0), 'days'), BLANK())"
+       }
+      },
+      {
+       "name": "Monthly Spend (est.)",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Deal Type} = \"retainer\", {Monthly Retainer}, IF({Deal Type} = \"free\", 0, IF({Burn (posts/day)} > 0, {Burn (posts/day)}, {Rate (posts/day)}) * 30 * IF(AND({Package Size} > 0, {Package Cost} > 0), {Package Cost} / {Package Size}, {Cost per Post (config)})))"
+       }
+      },
+      {
+       "name": "Burn (posts/day)",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Supply Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "OUT",
+          "color": "redBright"
+         },
+         {
+          "name": "REORDER",
+          "color": "orangeBright"
+         },
+         {
+          "name": "SOON",
+          "color": "yellowBright"
+         },
+         {
+          "name": "OK",
+          "color": "greenLight2"
+         },
+         {
+          "name": "IDLE",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Plan (posts/day)",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Measured (posts/day)",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Sigma",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Safety Stock",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Reorder Point",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Days Cover",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Order Now (posts)",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Order Cost",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Cash Held",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Budget This Month",
+       "type": "currency",
+       "options": {
+        "precision": 2,
+        "symbol": "$"
+       }
+      },
+      {
+       "name": "Budget Posts",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Budget Note",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Supply Updated",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cells",
+     "fields": [
+      {
+       "name": "Cell",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Dial",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "control",
+          "color": "grayLight2"
+         },
+         {
+          "name": "authority",
+          "color": "blueLight2"
+         },
+         {
+          "name": "topic",
+          "color": "tealLight2"
+         },
+         {
+          "name": "solution",
+          "color": "cyanLight2"
+         },
+         {
+          "name": "angle",
+          "color": "greenLight2"
+         },
+         {
+          "name": "count",
+          "color": "yellowLight2"
+         },
+         {
+          "name": "audience",
+          "color": "orangeLight2"
+         },
+         {
+          "name": "direction",
+          "color": "redLight2"
+         },
+         {
+          "name": "narrator",
+          "color": "pinkLight2"
+         },
+         {
+          "name": "substance",
+          "color": "purpleLight2"
+         },
+         {
+          "name": "2 dials",
+          "color": "grayLight1"
+         },
+         {
+          "name": "cta",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Seed",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Seeds",
+        "inverse": "Cells",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Home",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Operator Note",
+       "type": "multilineText"
+      },
+      {
+       "name": "Pots",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Pots",
+        "inverse": "Cell",
+        "single": false,
+        "isInverse": true
+       }
+      },
+      {
+       "name": "Needs",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Dial} = 'topic', 4, 2)"
+       }
+      },
+      {
+       "name": "Pots #",
+       "type": "count",
+       "options": {
+        "link": "Pots"
+       }
+      },
+      {
+       "name": "Chances",
+       "type": "rollup",
+       "options": {
+        "link": "Pots",
+        "field": "Plants Fired",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Performs",
+       "type": "rollup",
+       "options": {
+        "link": "Pots",
+        "field": "Plant Performs",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Views",
+       "type": "rollup",
+       "options": {
+        "link": "Pots",
+        "field": "Views",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "Commission",
+       "type": "rollup",
+       "options": {
+        "link": "Pots",
+        "field": "Commission",
+        "formula": "SUM(values)"
+       }
+      },
+      {
+       "name": "$ / 1k Views",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Views} > 0, ROUND({Commission} / ({Views} / 1000), 2), BLANK())"
+       }
+      },
+      {
+       "name": "Verdict",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Dial} = 'control', IF({Pots #} >= 2, 'control · readable', 'control · open'), IF({Performs} >= 1, 'winner', IF({Pots #} < {Needs}, 'open', IF({Chances} >= {Pots #} * 3, 'closed', 'readable'))))"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Published Feed",
+     "fields": [
+      {
+       "name": "Draft ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Social Set ID",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "X URL",
+       "type": "url"
+      },
+      {
+       "name": "Tweet ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Published At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Kind",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "thread",
+          "color": "grayLight2"
+         },
+         {
+          "name": "single",
+          "color": "grayLight2"
+         },
+         {
+          "name": "quote",
+          "color": "grayLight2"
+         },
+         {
+          "name": "article",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Posts",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "First Line",
+       "type": "multilineText"
+      },
+      {
+       "name": "Quote Of",
+       "type": "url"
+      },
+      {
+       "name": "Title",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Threads URL",
+       "type": "url"
+      },
+      {
+       "name": "Received At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "webhook",
+          "color": "grayLight2"
+         },
+         {
+          "name": "backfill",
+          "color": "grayLight2"
+         },
+         {
+          "name": "replay",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Sister RTs",
+     "fields": [
+      {
+       "name": "Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Draft ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tweet ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Author",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Retweeter",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Zernio Account ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Published At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Due At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "planned",
+          "color": "grayLight2"
+         },
+         {
+          "name": "sending",
+          "color": "grayLight2"
+         },
+         {
+          "name": "sent",
+          "color": "grayLight2"
+         },
+         {
+          "name": "already",
+          "color": "grayLight2"
+         },
+         {
+          "name": "failed",
+          "color": "grayLight2"
+         },
+         {
+          "name": "expired",
+          "color": "grayLight2"
+         },
+         {
+          "name": "skipped",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Planned Count",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Attempts",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Sent At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Error",
+       "type": "multilineText"
+      }
+     ]
+    },
+    {
+     "name": "Follow Plan",
+     "fields": [
+      {
+       "name": "Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Page",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Target",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Target ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Category",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Due At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "planned",
+          "color": "grayLight2"
+         },
+         {
+          "name": "sent",
+          "color": "grayLight2"
+         },
+         {
+          "name": "failed",
+          "color": "grayLight2"
+         },
+         {
+          "name": "skipped",
+          "color": "grayLight2"
+         },
+         {
+          "name": "reserve",
+          "color": "blueLight2"
+         },
+         {
+          "name": "blocked",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Sent At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Error",
+       "type": "multilineText"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "clips",
+   "env": "CLIPS_BASE_ID",
+   "name": "Engine · Clip Library",
+   "tables": [
+    {
+     "name": "Podcasts",
+     "fields": [
+      {
+       "name": "Video ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Title",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Channel",
+       "type": "singleLineText"
+      },
+      {
+       "name": "URL",
+       "type": "url"
+      },
+      {
+       "name": "Length Sec",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Status",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "New",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Transcribed",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Mined",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Error",
+          "color": "grayLight2"
+         },
+         {
+          "name": "In Pool",
+          "color": "blueLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Fit",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Focus",
+       "type": "multilineText"
+      },
+      {
+       "name": "Transcript",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Caption Track",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Segments",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Windows Judged",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Clips Found",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Question Set Hash",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Model",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Added At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Mined At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Error",
+       "type": "multilineText"
+      },
+      {
+       "name": "Clips",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Clips",
+        "inverse": "Podcast",
+        "single": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "Clips",
+     "fields": [
+      {
+       "name": "Clip ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Speaker",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Source Title",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Watch URL",
+       "type": "url"
+      },
+      {
+       "name": "Start",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "End",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Duration",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Verdict",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      },
+      {
+       "name": "Rank",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Claim",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Arguable",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Self Contained",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Single Point",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Clean Start",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Clean End",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Ad Read",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Focus",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Question Set Hash",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Model",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Added At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Media",
+       "type": "multilineText"
+      },
+      {
+       "name": "Uses",
+       "type": "multilineText"
+      },
+      {
+       "name": "Times Used",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Last Used",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Notes",
+       "type": "multilineText"
+      },
+      {
+       "name": "Clip File",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Operator Label",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Good",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Bad start",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Bad end",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Weak claim",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Off topic",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Needs context",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Podcast",
+       "type": "multipleRecordLinks",
+       "options": {
+        "linkedTable": "Podcasts",
+        "inverse": "Clips",
+        "single": false,
+        "isInverse": true
+       }
+      }
+     ]
+    },
+    {
+     "name": "Swipe Media",
+     "fields": [
+      {
+       "name": "Swipe Rec ID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tweet URL",
+       "type": "url"
+      },
+      {
+       "name": "Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Media Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "video",
+          "color": "grayLight2"
+         },
+         {
+          "name": "images",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Same Point",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Media",
+       "type": "multilineText"
+      },
+      {
+       "name": "Uses",
+       "type": "multilineText"
+      },
+      {
+       "name": "Times Used",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Last Used",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "utc"
+       }
+      },
+      {
+       "name": "Operator Label",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Good",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Wrong topic",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Low quality",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Meme",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Notes",
+       "type": "multilineText"
+      },
+      {
+       "name": "Media Key",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Items",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "growth",
+   "env": "GROWTH_BASE_ID",
+   "name": "Engine · Growth",
+   "tables": [
+    {
+     "name": "Growth Log",
+     "fields": [
+      {
+       "name": "Snapshot",
+       "type": "singleLineText"
+      },
+      {
+       "name": "X URL",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Account",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Views",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Rise/hr",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Eng %",
+       "type": "number",
+       "options": {
+        "precision": 2
+       }
+      },
+      {
+       "name": "Age (h)",
+       "type": "number",
+       "options": {
+        "precision": 1
+       }
+      },
+      {
+       "name": "Link Clicks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tiers Earned",
+       "type": "singleLineText"
+      },
+      {
+       "name": "Tiers Fired",
+       "type": "singleLineText"
+      },
+      {
+       "name": "At",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "iso",
+         "format": "YYYY-MM-DD"
+        },
+        "timeFormat": {
+         "name": "24hour",
+         "format": "HH:mm"
+        },
+        "timeZone": "__TZ__"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "health",
+   "env": "HEALTH_XDB_BASE_ID",
+   "name": "Engine · Health Tweets",
+   "tables": [
+    {
+     "name": "Health Tweets",
+     "fields": [
+      {
+       "name": "Text",
+       "type": "multilineText"
+      },
+      {
+       "name": "Media",
+       "type": "multipleAttachments"
+      },
+      {
+       "name": "Tweet URL",
+       "type": "url"
+      },
+      {
+       "name": "Impressions",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Likes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Comments",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Bookmarks",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Retweets",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Quotes",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Tweet Number",
+       "type": "number",
+       "options": {
+        "precision": 0
+       }
+      },
+      {
+       "name": "Published Date",
+       "type": "dateTime",
+       "options": {
+        "dateFormat": {
+         "name": "local",
+         "format": "l"
+        },
+        "timeFormat": {
+         "name": "12hour",
+         "format": "h:mma"
+        },
+        "timeZone": "__TZ__"
+       }
+      },
+      {
+       "name": "Media Type",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "Photo",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Video",
+          "color": "grayLight2"
+         },
+         {
+          "name": "GIF",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Video URL",
+       "type": "url"
+      },
+      {
+       "name": "Niche",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "AI",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Art",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Authority Figure",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Business",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Finance",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Fitness",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Genius",
+          "color": "grayLight2"
+         },
+         {
+          "name": "History",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Mental Health",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Politics",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Productivity",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Psychology",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Science",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Life Lessons",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Self Improvement",
+          "color": "grayLight2"
+         },
+         {
+          "name": "Other",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Source",
+       "type": "singleSelect",
+       "options": {
+        "choices": [
+         {
+          "name": "n8n",
+          "color": "grayLight2"
+         },
+         {
+          "name": "backfill",
+          "color": "grayLight2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "Health Related",
+       "type": "formula",
+       "options": {
+        "formula": "IF(OR({Niche}=\"Health\",{Niche}=\"Fitness\",{Niche}=\"Mental Health\",{Niche}=\"Psychology\"),\"✅\",\"\")"
+       }
+      },
+      {
+       "name": "Engagement Rate",
+       "type": "formula",
+       "options": {
+        "formula": "IF({Impressions}>0,({Likes}+{Retweets}+{Comments}+{Quotes}+{Bookmarks})/{Impressions},BLANK())"
+       }
+      },
+      {
+       "name": "Handle",
+       "type": "singleLineText"
+      },
+      {
+       "name": "TweetID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "User RestID",
+       "type": "singleLineText"
+      },
+      {
+       "name": "User",
+       "type": "singleSelect",
+       "options": {
+        "choices": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

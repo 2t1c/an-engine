@@ -64,14 +64,15 @@ Check which keys are set, without showing any value: `npm run secrets:status`.
 
 ### 5. Airtable
 1. Create an Airtable account. Use the **Team plan**: the free plan's monthly API limit is too low for the engine.
-2. Open each template link the operator sends you and choose **Copy base** into your workspace.
-3. Create a personal access token (Builder hub, Personal access tokens) with scopes
-   `data.records:read`, `data.records:write`, `schema.bases:read`, and access to your copied bases.
-   Put it in `.env` as `AIRTABLE_PAT`.
-4. Put the base ids (they start with `app`, from each base's URL) in `.env`: the swipe base as `XDB_BASE_ID`,
-   the registry base as `REGISTRY_BASE_ID`.
-5. Run `npm run onboard -- airtable --write`. It finds every table and writes `config/airtable.json`.
-6. Share the bases with the operator as a collaborator.
+2. Create a personal access token (Builder hub, Personal access tokens) with scopes
+   `data.records:read`, `data.records:write`, `schema.bases:read`, `schema.bases:write`, and access to
+   **all current and future bases in your workspace**. Put it in `.env` as `AIRTABLE_PAT`.
+3. Copy your workspace id: open your workspace on airtable.com; the id starts with `wsp` in the URL.
+4. Run `npm run onboard -- airtable-create --workspace wspXXXXXXXXXXXXXX`. It builds the engine's five
+   bases (Swipe, Registry, Clip Library, Growth, Health Tweets) with every table and field, writes
+   `config/airtable.json`, and prints five lines like `XDB_BASE_ID=app...`. Put those lines in `.env`.
+5. Run `npm run onboard -- airtable` to confirm every table is found.
+6. Share the five bases with the operator as a collaborator (creator).
 
 ### 6. Levanta
 1. In your Levanta dashboard, create an API key and put it in `.env` as `LEVANTA_API_KEY`.
@@ -102,7 +103,9 @@ cp config/products.example.json config/products.json
 npm run check
 npm run onboard
 ```
-Both must pass. Then tell the operator you're done.
+Both must pass. Then tell the operator you're done: the operator loads the starter seeds, checks the
+shelf on your Levanta account, sets up the job schedule and runs the first day with you
+(`docs/OPERATOR.md`).
 
 ## Updates
 

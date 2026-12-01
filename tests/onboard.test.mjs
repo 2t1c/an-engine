@@ -11,7 +11,7 @@ test('every table key the example config lists has a template table name', () =>
 
 test('airtable: tables found by name across bases, case and spacing ignored', () => {
   const bases = [
-    { id: 'appSWIPE0000000001', tables: [{ id: 'tbl1', name: 'swipe threads' }, { id: 'tbl2', name: 'Config' }] },
+    { id: 'appSWIPE0000000001', tables: [{ id: 'tbl1', name: 'threads' }, { id: 'tbl2', name: 'Config' }] },
     { id: 'appCLIPS0000000001', tables: [{ id: 'tbl3', name: 'Clips' }, { id: 'tbl4', name: 'Growth-Log' }] },
   ];
   const { config, missing } = mapAirtable(bases, { records: { config: 'recKEEP' } });

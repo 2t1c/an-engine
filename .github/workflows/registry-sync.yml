@@ -1,0 +1,50 @@
+# Posts, views, links and revenue into the Published Content registry.
+# Scheduled on Railway (scripts/railway-cron.json via scripts/railway-cron.mjs), never by GitHub: the
+# Railway service's variables stand in for these secrets. Run it by hand from the Actions tab if needed.
+name: registry-sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run (report only, no writes, no alerts)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: registry-sync
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Posts, views, links and revenue into the Published Content registry
+        env:
+          AIRTABLE_PAT: ${{ secrets.AIRTABLE_PAT }}
+          XDB_BASE_ID: ${{ secrets.XDB_BASE_ID }}
+          REGISTRY_BASE_ID: ${{ secrets.REGISTRY_BASE_ID }}
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          LEVANTA_API_KEY: ${{ secrets.LEVANTA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: |
+          if [ -z "$AIRTABLE_PAT" ] || [ -z "$TYPEFULLY_API_KEY" ]; then echo "keys missing: skipping"; exit 0; fi
+          node registry-sync.mjs ${{ inputs.dry == true && '--dry' || '' }}
+      - name: Persist what the job wrote
+        if: ${{ always() && inputs.dry != true }}
+        run: |
+          git config user.name "engine-cron"
+          git config user.email "engine-cron@users.noreply.github.com"
+          git add logs/ 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "chore: registry-sync"; n=0; until git push; do n=$((n+1)); [ $n -ge 3 ] && exit 1; git pull --rebase --autostash origin main || exit 1; done; }

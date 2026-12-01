@@ -21,6 +21,7 @@ collision (see [docs/UPSTREAM.md](docs/UPSTREAM.md)). New owners start with `/on
 | Reach | Publish retry, RT tier ladder (n8n), hook clips | Planned (PR 6) |
 | Ops | Telegram, daily brief routine, sweep, Railway cron, page onboarding | Planned (PR 7) |
 | Config + secrets | Buyer config layer, secrets contract, leftover-ID check | **Done (PR 1)** |
+| Weekly report + settlement | Commissions by page, expenses vs RT budget and buffer, estimated split (Telegram); settlement with reimbursements and carry-forward | **Done (PR 4)** |
 | Onboarding + updates | `/onboard` guided setup, onboard helpers, weekly update bridge (buyer wins collisions) | **Done (PR 3)** |
 
 ## Commands
@@ -33,6 +34,8 @@ npm run secrets:status    # which secrets are set (never their values)
 npm run check:leftovers   # no operator or other-buyer ids in tracked files
 npm run onboard           # where setup stands; subcommands airtable | typefully | telegram (--write)
 npm run engine:update     # take the latest engine release now (add -- --dry to preview)
+npm run weekly-report     # last week's commissions, expenses and estimated split (-- --send posts it)
+npm run settle -- --from YYYY-MM-DD --to YYYY-MM-DD [--record]   # settle a period once Levanta pays
 ```
 
 Node 22 or newer. `npm ci` installs the runtime dependencies.

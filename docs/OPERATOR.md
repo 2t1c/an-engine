@@ -106,8 +106,11 @@ job now.
   `TELEGRAM_ORIGIN_GROUP_ID` = his Telegram group, `TELEGRAM_ADMIN_IDS` = the operator, its own
   `WEBHOOK_SECRET`, and the vendor groups his budget pays for. Then set `RT_BOT_URL` (that service's URL)
   and `RT_BOT_WEBHOOK_SECRET` (its `WEBHOOK_SECRET`) in his Railway variables so a scheduled post's T0 fires.
-- RT spend is a cost under the agreement: log it in `books/expenses.jsonl` (category `rt`, `paidBy` who
-  paid, `rts` the number of RTs bought) so the weekly report shows every RT and its cost, and the
+- RT spend is a cost under the agreement: log each one when it is bought with `npm run expense -- add`
+  (category `rt`, `--paid-by operator`, `--rts` the number of RTs bought). It lands in
+  `books/expenses.jsonl` and in the group's expense topic (`telegram.topics.expenses`: make a topic named
+  Expenses and put its id there). On the 1st, `npm run expense -- month --send` bills last month's spend
+  to the owner (agreement 3.3A) so the weekly report shows every RT and its cost, and the
   settlement takes it off before the split. Bill RTs at the agreed price list (Schedule B), not the
   vendors' public rates.
 

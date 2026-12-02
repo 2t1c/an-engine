@@ -71,7 +71,8 @@
       "posted": 0,
       "fuel": 0,
       "weekly": 0,
-      "brief": 0
+      "brief": 0,
+      "expenses": 0
     }
   },
   "burner": null

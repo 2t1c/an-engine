@@ -18,7 +18,8 @@
     "weekly-report": "node scripts/weekly-report.mjs",
     "settle": "node scripts/settle.mjs",
     "swipe-copy": "node scripts/swipe-copy.mjs",
-    "brief": "node --env-file-if-exists=.env scripts/brief.mjs"
+    "brief": "node --env-file-if-exists=.env scripts/brief.mjs",
+    "expense": "node --env-file-if-exists=.env scripts/expense.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

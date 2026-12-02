@@ -36,6 +36,13 @@ statement to both parties first, then record it and commit `books/`.
 
 ## Expenses
 
+**Log every cost when it is incurred** with `npm run expense -- add --category rt --amount 24 --paid-by operator --rts 12 --note "T2 on <page>"`.
+It appends the row below and posts it to the group's expense topic (`telegram.topics.expenses`).
+RT boosts and other per-thread spend are shared expenses the operator pays and bills monthly
+(agreement 3.3A): on the 1st, `npm run expense -- month --month <last month> --send` posts the total
+the owner pays the operator; he then recovers it from commissions before the split.
+
+
 One JSON line per cost in `books/expenses.jsonl`:
 
 ```json

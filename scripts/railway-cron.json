@@ -21,6 +21,9 @@
   ],
   "weekly-report.yml": [
    "0 2 * * 1"
+  ],
+  "expense-month.yml": [
+   "0 2 1 * *"
   ]
  }
 }

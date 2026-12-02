@@ -2,7 +2,7 @@
 // expense.mjs — log a shared expense, and bill the month's extra spend (agreement 3.3A).
 //
 //   npm run expense -- add --category rt --amount 24 --paid-by operator [--rts 12] [--date YYYY-MM-DD] [--note "T2 on kim"] [--dry]
-//   npm run expense -- month [--month YYYY-MM] [--send]
+//   npm run expense -- month [--month YYYY-MM | --last] [--send]      (Railway runs `month --last --send` on the 1st)
 //
 // add appends one row to books/expenses.jsonl and posts it to the group's expense topic
 // (engine.telegram.topics.expenses, else General), so every cost is logged when it is incurred. month
@@ -45,7 +45,8 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     return 0;
   }
   if (cmd === 'month') {
-    const month = opt('month') || today.slice(0, 7);
+    const last = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 2, 1)).toISOString().slice(0, 7);
+    const month = opt('month') || (argv.includes('--last') ? last : today.slice(0, 7));
     if (!/^\d{4}-\d{2}$/.test(month)) { console.error('--month YYYY-MM'); return 1; }
     const { rows, problems } = parseExpenses(fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8') : '');
     for (const p of problems) console.error(`books/expenses.jsonl ${p}`);
@@ -54,7 +55,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     if (argv.includes('--send')) console.log(await send(env, topic, bill.text));
     return problems.length ? 1 : 0;
   }
-  console.error('usage: npm run expense -- add --category C --amount N --paid-by owner|operator [--rts N] [--date D] [--note T] [--dry] | month [--month YYYY-MM] [--send]');
+  console.error('usage: npm run expense -- add --category C --amount N --paid-by owner|operator [--rts N] [--date D] [--note T] [--dry] | month [--month YYYY-MM | --last] [--send]');
   return 1;
 }
 

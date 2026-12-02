@@ -10,7 +10,7 @@ in Claude Code); this file is everything the operator does around it, in order. 
 | 3 | Buyer onboarding (accounts, keys, bases, config) | buyer | `npm run check` and `npm run onboard` pass |
 | 4 | Starter data: seeds | operator | `npm run onboard -- seeds` loads 3 |
 | 5 | Shelf check on the buyer's Levanta | operator | one test link per heavy product lands on its ASIN |
-| 6 | Railway cron service | operator | `node scripts/railway-cron.mjs --list` shows 7 jobs |
+| 6 | Railway cron service | operator | `scripts/railway-cron.json` has 8 jobs; `--run sweep` runs green |
 | 7 | Reach: RT ladder and the RT bot | operator | one test post gets its T0 |
 | 8 | Hook clips (optional) | operator | `CLIPPER_URL` answers |
 | 9 | Dry run, then the first day | operator | `/run --dry`, then `/run` |
@@ -88,6 +88,7 @@ The schedule is `scripts/railway-cron.json` (UTC), each job a workflow in `.gith
 | sweep | 01:00 daily | every check; Telegram only on a critical finding |
 | swipe-copy | 22:00 daily | the operator's health swipe into his swipe base (`npm run swipe-copy`) |
 | weekly-report | Monday 02:00 | last week's views, clicks, orders, commission and split, to Telegram |
+| expense-month | 1st, 02:00 | last month's shared-expense bill to the expense topic (`npm run expense -- month --last`) |
 
 **Delivery snapshot (once, at handover):** the agreement gives the buyer the full swipe as it stood on a
 set day, all niches. Run it once with the source pair set:
@@ -109,8 +110,8 @@ job now.
 - RT spend is a cost under the agreement: log each one when it is bought with `npm run expense -- add`
   (category `rt`, `--paid-by operator`, `--rts` the number of RTs bought). It lands in
   `books/expenses.jsonl` and in the group's expense topic (`telegram.topics.expenses`: make a topic named
-  Expenses and put its id there). On the 1st, `npm run expense -- month --send` bills last month's spend
-  to the owner (agreement 3.3A). The weekly report shows every RT and its cost, and the
+  Expenses and put its id there). On the 1st the expense-month job posts last month's bill to the owner
+  (agreement 3.3A); commit `books/expenses.jsonl` after each `add`, since the job reads `main`. The weekly report shows every RT and its cost, and the
   settlement takes it off before the split. Bill RTs at the agreed price list (Schedule B), not the
   vendors' public rates.
 

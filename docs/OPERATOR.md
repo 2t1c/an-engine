@@ -110,7 +110,7 @@ job now.
   (category `rt`, `--paid-by operator`, `--rts` the number of RTs bought). It lands in
   `books/expenses.jsonl` and in the group's expense topic (`telegram.topics.expenses`: make a topic named
   Expenses and put its id there). On the 1st, `npm run expense -- month --send` bills last month's spend
-  to the owner (agreement 3.3A) so the weekly report shows every RT and its cost, and the
+  to the owner (agreement 3.3A). The weekly report shows every RT and its cost, and the
   settlement takes it off before the split. Bill RTs at the agreed price list (Schedule B), not the
   vendors' public rates.
 

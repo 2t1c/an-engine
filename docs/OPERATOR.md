@@ -69,10 +69,12 @@ A product his account cannot mint comes off the plan until he is approved for th
 
 In the buyer's Railway project, add one service from his repository:
 
-- **Start command** `node scripts/railway-cron.mjs`, **cron schedule** `5 * * * *` (hourly).
+- **Start command** `node scripts/railway-cron.mjs`, **cron schedule** `5 * * * *` (hourly). `railway.json` sets
+  both, so a new service picks them up; set them by hand only if the service ignores it.
 - **Variables**: every key from his `.env`, plus the operator's:
-  - `GH_PUSH_TOKEN`: fine-grained token, **Contents: read and write** on his repository only (the jobs
-    push their logs back);
+  - `GH_PUSH_TOKEN`: fine-grained token **made in his GitHub account** (a fine-grained token only reaches
+    repositories its owner owns), **Contents: read and write** on his repository only (the jobs push their
+    logs back);
   - `CLONE_REPO`: his repository as `owner/name`;
   - `SWIPE_SOURCE_PAT`: an Airtable token from the operator's account, `data.records:read` and
     `schema.bases:read` on the operator's swipe base only; `SWIPE_SOURCE_BASE_ID`: that base.

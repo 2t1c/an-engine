@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickHeads, copyFields, isHealthUser } from '../scripts/swipe-copy.mjs';
+import { pickHeads, copyFields, isHealthUser, readSnapshot } from '../scripts/swipe-copy.mjs';
 
 const now = Date.parse('2026-12-01T00:00:00Z');
 const row = (id, f) => ({ id, fields: { 'Tweet Number': 1, TweetID: id, 'Published Date': '2026-11-28T10:00:00Z', ...f } });
@@ -38,4 +38,14 @@ test('swipe copy --full: every head up to the snapshot day, any creator, any age
   ];
   const got = pickHeads(rows, { full: true, untilMs: Date.parse('2026-12-01T23:59:59Z') });
   assert.deepEqual(got.map((r) => r.id), ['a', 'b']);
+});
+
+test('swipe copy: a snapshot file keeps heads with an id and users with a handle', () => {
+  const got = readSnapshot({ asOf: '2026-12-03', users: [{ Handle: 'docx' }, { Name: 'no handle' }], threads: [{ TweetID: '1', 'Tweet Number': 1 }, { TweetID: '2', 'Tweet Number': 2 }], competitorThreads: [{ TweetID: '3' }, { Text: 'no id' }] });
+  assert.equal(got.problems, null);
+  assert.equal(got.asOf, '2026-12-03');
+  assert.equal(got.users.length, 1);
+  assert.deepEqual(got.tables.Threads.map((f) => f.TweetID), ['1']);
+  assert.deepEqual(got.tables['Competitor Threads'].map((f) => f.TweetID), ['3']);
+  assert.match(readSnapshot({ users: [] }).problems.join(), /threads is not a list/);
 });

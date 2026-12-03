@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // npm run swipe-copy [-- --dry] [-- --days 30]
 // npm run swipe-copy -- --full --until 2026-12-01 [--dry]   one-time: the whole swipe as it stood that day
+// npm run swipe-copy -- --from swipe-snapshot.json [--dry]   the same delivery from a file the operator hands over
 //
 // The daily swipe copy: the operator's swipe base -> this clone's swipe base (XDB_BASE_ID), health only.
 // Copies the tracked health creators (Users) and their thread heads from the last `swipe.copyWindowDays`
@@ -9,7 +10,9 @@
 //
 // Needs SWIPE_SOURCE_PAT (read-only token for the operator's base) and SWIPE_SOURCE_BASE_ID, plus this
 // clone's AIRTABLE_PAT and XDB_BASE_ID. --full is the delivery snapshot: every creator and every thread
-// head (all niches, any age) published up to --until, upserted the same way. Without the source pair it says so and exits 0: a clone the
+// head (all niches, any age) published up to --until, upserted the same way. --from FILE writes a snapshot
+// file instead ({ asOf, users: [fields], threads: [fields], competitorThreads: [fields] }), so the
+// delivery needs no reads of the operator's base; it needs only this clone's pair. Without the source pair it says so and exits 0: a clone the
 // operator no longer feeds keeps working on its own trackers. Writes only to this clone's swipe base.
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -90,6 +93,33 @@ async function upsert(base, table, pat, key, rows, dry) {
   return rows.length;
 }
 
+/** PURE. A snapshot file's rows, checked: { asOf, users, tables: { Threads, 'Competitor Threads' } } or problems. */
+export function readSnapshot(j) {
+  const problems = [];
+  if (!j || typeof j !== 'object') return { problems: ['not a JSON object'] };
+  const list = (k) => (Array.isArray(j[k]) ? j[k] : (problems.push(`${k} is not a list`), []));
+  const users = list('users'), threads = list('threads'), comp = list('competitorThreads');
+  const heads = (rows) => rows.filter((f) => f && f.TweetID && Number(f['Tweet Number'] ?? 1) === 1);
+  return { asOf: j.asOf || null, users: users.filter((f) => f && f.Handle), tables: { Threads: heads(threads), 'Competitor Threads': heads(comp) }, problems: problems.length ? problems : null };
+}
+
+async function fromFile(file, dst, dry, has) {
+  const fs = await import('node:fs');
+  let snap;
+  try { snap = readSnapshot(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch (e) { console.error(`swipe-copy: ${file}: ${e.message}`); return 1; }
+  if (snap.problems) { console.error(`swipe-copy: ${file}: ${snap.problems.join('; ')}`); return 1; }
+  const report = [`users ${await upsert(dst.base, 'Users', dst.pat, 'Handle', snap.users.map((f) => copyFields(f, { allowed: USER_FIELDS, has: has('Users') })), dry)}`];
+  const targetUsers = dry ? [] : await listAll(dst.base, 'Users', dst.pat, { fields: ['Handle'] });
+  const idOf = new Map(targetUsers.map((u) => [String(u.fields.Handle || '').replace(/^@/, '').toLowerCase(), u.id]));
+  const handleOf = (f) => (f.Handle ? String(f.Handle).replace(/^@/, '').toLowerCase() : null);
+  for (const [table, rows] of Object.entries(snap.tables)) {
+    const out = rows.map((f) => copyFields(f, { has: has(table), userIdOf: (h) => idOf.get(h) || null, handleOf }));
+    report.push(`${table} ${await upsert(dst.base, table, dst.pat, 'TweetID', out, dry)}`);
+  }
+  console.log(`swipe-copy${dry ? ' (dry, nothing written)' : ''}: snapshot file${snap.asOf ? ` as of ${snap.asOf}` : ''}: ${report.join(' · ')}`);
+  return 0;
+}
+
 export async function main(argv = process.argv.slice(2)) {
   const env = loadEnv();
   const dry = argv.includes('--dry');
@@ -99,6 +129,14 @@ export async function main(argv = process.argv.slice(2)) {
   const days = Number(di >= 0 ? argv[di + 1] : engine.swipe?.copyWindowDays) || 30;
   const src = { pat: env.SWIPE_SOURCE_PAT, base: env.SWIPE_SOURCE_BASE_ID };
   const dst = { pat: env.AIRTABLE_PAT, base: env.XDB_BASE_ID };
+  const fi = argv.indexOf('--from');
+  if (fi >= 0) {
+    if (!argv[fi + 1]) { console.error('swipe-copy: --from needs a snapshot file'); return 1; }
+    if (!dry && (!dst.pat || !dst.base)) { console.error('swipe-copy: AIRTABLE_PAT and XDB_BASE_ID (this clone\'s swipe base) are needed'); return 1; }
+    const meta = dst.pat && dst.base ? await at('GET', '', `/meta/bases/${dst.base}/tables`, dst.pat).catch(() => null) : null;
+    const fieldsOf = new Map((meta?.tables || []).map((t) => [t.name, new Set(t.fields.map((f) => f.name))]));
+    return fromFile(argv[fi + 1], dst, dry, (table) => (k) => !fieldsOf.size || Boolean(fieldsOf.get(table)?.has(k)));
+  }
   if (!src.pat || !src.base) { console.log('swipe-copy: SWIPE_SOURCE_PAT / SWIPE_SOURCE_BASE_ID not set, nothing to copy'); return 0; }
   if (!dst.pat || !dst.base) { console.error('swipe-copy: AIRTABLE_PAT and XDB_BASE_ID (this clone\'s swipe base) are needed'); return 1; }
   const full = argv.includes('--full');

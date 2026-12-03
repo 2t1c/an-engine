@@ -93,7 +93,9 @@ The schedule is `scripts/railway-cron.json` (UTC), each job a workflow in `.gith
 **Delivery snapshot (once, at handover):** the agreement gives the buyer the full swipe as it stood on a
 set day, all niches. Run it once with the source pair set:
 `npm run swipe-copy -- --full --until 2026-12-01` (`--dry` first prints the counts). The daily job then
-keeps the health part current.
+keeps the health part current. When the operator's base can't be read (API cap, plan), hand over a snapshot
+file instead and run `npm run swipe-copy -- --from <file> --dry`, then without `--dry`: it needs only his
+`AIRTABLE_PAT` and `XDB_BASE_ID`.
 
 Check: `node scripts/railway-cron.mjs --list` prints what runs this hour; `--run swipe-copy` runs one
 job now.

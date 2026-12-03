@@ -4,7 +4,9 @@
 // npm run onboard -- seeds              load the starter seeds (seeds/*) into your Seeds table
 // npm run onboard -- airtable [--write]   map the Airtable bases' table ids into config/airtable.json
 // npm run onboard -- typefully [--write]  fill each page's typefullySocialSetId in config/pages.json
-// npm run onboard -- telegram             list the groups the bot has seen, with their chat ids
+// npm run onboard -- telegram [--write]   list the groups the bot has seen, their topics and people;
+//                                          --write puts the topic ids (and the owner's user id) in config/engine.json
+// npm run onboard -- keys                 test every key in .env against its service, green or red
 //
 // Keys come from the environment (.env locally, read by `npm run onboard`). Nothing here prints a
 // key's value. The guided version of these steps is the /onboard skill (.claude/skills/onboard).
@@ -14,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { secretsStatus } from '../lib/secrets.mjs';
 import { validateEngine, validatePages, validateProducts } from '../lib/config.mjs';
-import { mapAirtable, matchSocialSets, chatsFromUpdates, STEPS } from '../lib/onboard.mjs';
+import { mapAirtable, matchSocialSets, chatsFromUpdates, topicIdsFromNames, missingScopes, AIRTABLE_SCOPES, STEPS } from '../lib/onboard.mjs';
 import { withTimeZone, baseRequest, linkSteps, computedOrder, computedRequest } from '../lib/airtable-schema.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -176,8 +178,82 @@ async function telegram() {
   const body = await getJson(`https://api.telegram.org/bot${token}/getUpdates?allowed_updates=${encodeURIComponent('["message","my_chat_member","channel_post"]')}`);
   const chats = chatsFromUpdates(body?.result || []);
   if (!chats.length) { console.log('The bot has not seen a group yet. Add it to your group, send any message there, then run this again.'); process.exit(1); }
-  for (const c of chats) console.log(`  ${String(c.id).padEnd(16)} ${c.type.padEnd(11)} ${c.title}${c.topics.length ? `  topics seen: ${c.topics.join(', ')}` : ''}`);
+  for (const c of chats) {
+    console.log(`  ${String(c.id).padEnd(16)} ${c.type.padEnd(11)} ${c.title}`);
+    for (const t of c.topics) console.log(`      topic ${String(t).padEnd(6)} ${c.topicNames[t] || '(name not seen: post a message inside this topic)'}`);
+    for (const p of c.people) console.log(`      person ${String(p.id).padEnd(12)} ${p.name}${p.username ? ` @${p.username}` : ''}`);
+  }
   console.log('Put the group\'s id in .env as TELEGRAM_CHAT_ID (it starts with -100).');
+  const want = process.env.TELEGRAM_CHAT_ID?.trim();
+  const group = chats.find((c) => String(c.id) === want) || (chats.length === 1 ? chats[0] : null);
+  if (!group) { console.log('More than one group: set TELEGRAM_CHAT_ID first so the topics come from the right one.'); process.exit(1); }
+  const { topics, missing } = topicIdsFromNames(group.topicNames);
+  console.log(`topics in "${group.title}": ${Object.entries(topics).map(([k, v]) => `${k}=${v}`).join(', ') || 'none named yet'}`);
+  if (missing.length) console.log(`  not seen yet: ${missing.join(', ')}. Post "hi" inside each of those topics, then run this again.`);
+  const engine = readJson(cfgPath('engine'));
+  if (!write) { console.log('dry run: add --write to save them in config/engine.json'); process.exit(missing.length ? 1 : 0); }
+  if (!engine) { console.error('No config/engine.json yet: copy config/engine.example.json first.'); process.exit(1); }
+  engine.telegram = { ...(engine.telegram || {}), topics: { ...(engine.telegram?.topics || {}), ...topics } };
+  // The owner's user id: only when exactly one person has written in the group, so it is never a guess.
+  if (!engine.telegram.ownerUserId && group.people.length === 1) { engine.telegram.ownerUserId = group.people[0].id; console.log(`ownerUserId = ${group.people[0].id} (${group.people[0].name})`); }
+  else if (!engine.telegram.ownerUserId) console.log('ownerUserId not set: more than one person wrote in the group. Copy the owner\'s id from the list above into config/engine.json.');
+  saveJson(cfgPath('engine'), engine);
+  console.log('wrote config/engine.json');
+  process.exit(missing.length ? 1 : 0);
+}
+
+// Tests each key against its service and prints ok or FAIL with the fix. Never prints a value.
+async function keys() {
+  const e = (n) => process.env[n]?.trim();
+  const rows = [];
+  const check = async (name, fn) => {
+    try { rows.push(['ok', name, await fn()]); } catch (err) { rows.push(['FAIL', name, err.message]); }
+  };
+  const skip = (name, why) => rows.push(['TODO', name, why]);
+
+  if (!e('TELEGRAM_BOT_TOKEN')) skip('Telegram bot', 'TELEGRAM_BOT_TOKEN not in .env');
+  else await check('Telegram bot', async () => {
+    const t = e('TELEGRAM_BOT_TOKEN');
+    const me = (await getJson(`https://api.telegram.org/bot${t}/getMe`)).result;
+    if (!e('TELEGRAM_CHAT_ID')) return `@${me.username} works; TELEGRAM_CHAT_ID not set yet (npm run onboard -- telegram finds it)`;
+    const chat = (await getJson(`https://api.telegram.org/bot${t}/getChat?chat_id=${encodeURIComponent(e('TELEGRAM_CHAT_ID'))}`)).result;
+    const member = (await getJson(`https://api.telegram.org/bot${t}/getChatMember?chat_id=${encodeURIComponent(e('TELEGRAM_CHAT_ID'))}&user_id=${me.id}`)).result;
+    const problems = [];
+    if (!chat.is_forum) problems.push('Topics are off in the group (Group settings > Topics > on)');
+    if (!['administrator', 'creator'].includes(member.status)) problems.push(`@${me.username} is not an admin of the group (Group settings > Administrators > Add)`);
+    if (problems.length) throw new Error(problems.join('; '));
+    return `@${me.username}, admin in "${chat.title}", Topics on`;
+  });
+
+  if (!e('TYPEFULLY_API_KEY')) skip('Typefully', 'TYPEFULLY_API_KEY not in .env');
+  else await check('Typefully', async () => {
+    const sets = (await getJson('https://api.typefully.com/v2/social-sets?limit=50', { Authorization: `Bearer ${e('TYPEFULLY_API_KEY')}` }))?.results || [];
+    if (!sets.length) throw new Error('key works but no accounts are connected (Typefully > Settings > Accounts)');
+    return `${sets.length} account(s): ${sets.map((s) => `@${s.username || s.name}`).join(', ')}`;
+  });
+
+  if (!e('AIRTABLE_PAT')) skip('Airtable', 'AIRTABLE_PAT not in .env');
+  else await check('Airtable', async () => {
+    const who = await getJson('https://api.airtable.com/v0/meta/whoami', { Authorization: `Bearer ${e('AIRTABLE_PAT')}` });
+    const lacks = missingScopes(who);
+    if (lacks?.length) throw new Error(`token lacks ${lacks.join(', ')}: make a new token with all of ${AIRTABLE_SCOPES.join(', ')}`);
+    // A personal token doesn't list its scopes: listing bases proves schema.bases:read; the write
+    // scopes are proven by airtable-create, which says which one is missing.
+    const bases = await getJson('https://api.airtable.com/v0/meta/bases', { Authorization: `Bearer ${e('AIRTABLE_PAT')}` }).catch((err) => { throw new Error(`can't list bases (${err.message}): add schema.bases:read and "All current and future bases" to the token`); });
+    if (e('XDB_BASE_ID')) await getJson(`https://api.airtable.com/v0/meta/bases/${e('XDB_BASE_ID')}/tables`, { Authorization: `Bearer ${e('AIRTABLE_PAT')}` });
+    return `token works, sees ${(bases.bases || []).length} base(s)${e('XDB_BASE_ID') ? ', swipe base readable' : '; bases not built yet (airtable-create on the call)'}${lacks ? '' : '; write scopes checked on the call'}`;
+  });
+
+  if (!e('LEVANTA_API_KEY')) skip('Levanta', 'LEVANTA_API_KEY not in .env');
+  else await check('Levanta', async () => {
+    await getJson('https://app.levanta.io/api/creator/v2/preview/products?marketplace=amazon.com&limit=1', { Authorization: `Bearer ${e('LEVANTA_API_KEY')}` });
+    return 'key works';
+  });
+
+  for (const [state, what, note] of rows) console.log(`${state.padEnd(5)} ${what.padEnd(14)} ${note}`);
+  const bad = rows.filter((r) => r[0] !== 'ok').length;
+  console.log(bad ? `\n${bad} to fix before the call.` : '\nAll keys work.');
+  process.exit(bad ? 1 : 0);
 }
 
 function status() {
@@ -207,8 +283,8 @@ function status() {
   process.exit(todo ? 1 : 0);
 }
 
-const run = { status, airtable, 'airtable-create': airtableCreate, seeds, typefully, telegram }[cmd];
-if (!run) { console.error(`unknown command ${cmd}: status, airtable-create, airtable, seeds, typefully or telegram`); process.exit(1); }
+const run = { status, airtable, 'airtable-create': airtableCreate, seeds, typefully, telegram, keys }[cmd];
+if (!run) { console.error(`unknown command ${cmd}: status, keys, airtable-create, airtable, seeds, typefully or telegram`); process.exit(1); }
 Promise.resolve(run()).catch((err) => {
   console.error(`onboard ${cmd}: ${err.message}`);
   if (cmd === 'telegram' && /409/.test(err.message)) console.error('This bot already has a webhook (it is in use by a running service). Use a new bot from @BotFather for setup, or ask the operator.');

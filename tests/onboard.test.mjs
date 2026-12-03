@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AIRTABLE_TABLE_NAMES, mapAirtable, matchSocialSets, chatsFromUpdates, STEPS } from '../lib/onboard.mjs';
+import { AIRTABLE_TABLE_NAMES, mapAirtable, matchSocialSets, chatsFromUpdates, topicIdsFromNames, missingScopes, STEPS } from '../lib/onboard.mjs';
 import { readConfigFile } from '../lib/config-file.mjs';
 
 test('every table key the example config lists has a template table name', () => {
@@ -56,4 +56,22 @@ test('telegram: group chats with topics, private chats skipped', () => {
 test('onboarding steps are ordered and unique', () => {
   assert.equal(new Set(STEPS.map((s) => s.id)).size, STEPS.length);
   assert.equal(STEPS.at(-1).id, 'check');
+});
+
+test('telegram: topic names from replies inside a topic, people by id, ids mapped to engine keys', () => {
+  const [g] = chatsFromUpdates([
+    { message: { chat: { id: -1001, type: 'supergroup', title: 'Ops' }, from: { id: 7, first_name: 'A', is_bot: false }, is_topic_message: true, message_thread_id: 12, reply_to_message: { forum_topic_created: { name: '📋 Brief' } } } },
+    { message: { chat: { id: -1001, type: 'supergroup', title: 'Ops' }, from: { id: 9, is_bot: true }, message_thread_id: 14, forum_topic_created: { name: 'Expenses' } } },
+  ]);
+  assert.deepEqual(g.topicNames, { 12: '📋 Brief', 14: 'Expenses' });
+  assert.deepEqual(g.people.map((p) => p.id), [7]);
+  const { topics, missing } = topicIdsFromNames(g.topicNames);
+  assert.deepEqual(topics, { brief: 12, expenses: 14 });
+  assert.deepEqual(missing, ['weekly', 'alerts', 'posted', 'fuel']);
+});
+
+test('airtable: missing token scopes named', () => {
+  assert.deepEqual(missingScopes({ scopes: ['data.records:read', 'schema.bases:read'] }), ['data.records:write', 'schema.bases:write']);
+  assert.deepEqual(missingScopes({ scopes: ['data.records:read', 'data.records:write', 'schema.bases:read', 'schema.bases:write', 'user.email:read'] }), []);
+  assert.equal(missingScopes({ id: 'usr1' }), null);
 });

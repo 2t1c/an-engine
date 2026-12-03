@@ -48,12 +48,16 @@ Check which keys are set, without showing any value: `npm run secrets:status`.
 4. Don't log into these pages on a device or network shared with other pages you don't own.
 
 ### 3. Telegram
-1. Create a group (turn on Topics if you want alerts, posts and boosts in separate threads).
+1. Create a group and turn on **Topics**. Make six topics: Brief, Expenses, Weekly, Alerts, Posted, Fuel.
 2. In Telegram, open **@BotFather**, send `/newbot`, and follow the steps. It gives you a bot token.
 3. Put the token in `.env` as `TELEGRAM_BOT_TOKEN`.
-4. Add the bot to your group and send any message in the group.
+4. Add the bot to your group as an **admin**, then post "hi" inside each of the six topics.
 5. Run `npm run onboard -- telegram`. Copy the group id it shows (starts with `-100`) into `.env` as `TELEGRAM_CHAT_ID`.
-6. Make the operator an admin of the group.
+6. Run `npm run onboard -- telegram --write`: it writes the six topic ids (and your Telegram user id, when
+   you are the only person who has written in the group) into `config/engine.json`.
+7. Make the operator an admin of the group.
+
+**Any time:** `npm run onboard -- keys` tests every key in `.env` against its service and says what to fix.
 
 ### 4. Typefully
 1. Create a Typefully account on a plan that includes the API (Creator or Team).

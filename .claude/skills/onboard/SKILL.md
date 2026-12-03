@@ -39,13 +39,14 @@ Explain, in about ten lines:
 Then run `npm run onboard` and show where he stands (on a fresh copy, most lines are TODO).
 
 ### 1-8. The steps
-Follow `docs/ONBOARDING.md` sections 1 to 8 in order. After each, run its check:
+Start with `npm run onboard -- keys`: it tests every key already in `.env` and names the fix for each red
+one. Then follow `docs/ONBOARDING.md` sections 1 to 8 in order. After each, run its check:
 
 | Step | Check |
 | --- | --- |
 | 1 GitHub | `git remote -v` shows his repo as origin; `npm install` ran; `npm test` passes |
 | 2 X | Ask him to confirm 3 pages, each with Premium, its own email and two-factor login |
-| 3 Telegram | `npm run onboard -- telegram` lists his group; `TELEGRAM_CHAT_ID` set (secrets:status) |
+| 3 Telegram | `npm run onboard -- telegram` lists his group; `TELEGRAM_CHAT_ID` set; `npm run onboard -- telegram --write` finds all 6 topics |
 | 4 Typefully | `TYPEFULLY_API_KEY` set; after step 7, `npm run onboard -- typefully --write` matches all 3 pages |
 | 5 Airtable | `npm run onboard -- airtable-create --workspace wsp…` ends "All fields built.", the 5 `*_BASE_ID` lines are in `.env`, then `npm run onboard -- airtable` exits 0 |
 | 6 Levanta | `LEVANTA_API_KEY` set; he confirms the operator has read-only access |

@@ -113,6 +113,10 @@ job now.
   `TELEGRAM_ORIGIN_GROUP_ID` = his Telegram group, `TELEGRAM_ADMIN_IDS` = the operator, its own
   `WEBHOOK_SECRET`, and the vendor groups his budget pays for. Then set `RT_BOT_URL` (that service's URL)
   and `RT_BOT_WEBHOOK_SECRET` (its `WEBHOOK_SECRET`) in his Railway variables so a scheduled post's T0 fires.
+  The RT bot may run on the engine's own `TELEGRAM_BOT_TOKEN` (one bot for RTs and the command center).
+  Then the brief goes out with ✅ Approve / ✏️ Request changes buttons and the bot records the answer
+  (`GET /brief-status`), because Telegram gives a token's updates to one poller only. The bot needs
+  that endpoint: a copy of `genius-rt-bot` from before it has none, and `brief.mjs status` says so.
 - RT spend is a cost under the agreement: log each one when it is bought with `npm run expense -- add`
   (category `rt`, `--paid-by operator`, `--rts` the number of RTs bought). It lands in
   `books/expenses.jsonl` and in the group's expense topic (`telegram.topics.expenses`: make a topic named
@@ -134,7 +138,7 @@ In a Claude Code session on his repository:
 2. `/run --dry` for tomorrow: the brief comes out, nothing is written.
 3. `/run`: the batch's brief goes to the buyer's Telegram (`node scripts/brief.mjs send`; set
    `telegram.ownerUserId` and `telegram.topics.brief` in his `config/engine.json` first); once it is
-   approved (his "ok", or no reply by the reply time), the day is written, gated, scheduled and
+   approved (his "ok" or ✅ Approve tap, or no answer by the reply time), the day is written, gated, scheduled and
    read back. Commit `runs/`.
 4. The next Monday the weekly report arrives in his Telegram group. Settle a period with
    `npm run settle` once Levanta has paid it out (`/weekly`).

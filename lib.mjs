@@ -453,9 +453,12 @@ export function levanta(env, transport = {}) {
     // Full catalog, paginated defensively across whatever cursor field Levanta returns (the preview
     // shape isn't fully documented). Returns the RAW item array — callers normalize fields themselves.
     // Shared by browse-catalog / product-audit / product-health so the cursor walk lives in ONE place.
-    async listAllProducts({ access = true, limit = 500, maxPages = 40 } = {}) {
+    // maxPages is a runaway guard, not a catalogue size: 40 x 500 died with pagination_cap at 20,000 on a buyer's
+    // account partnered with 20,808 products (2026-12-04); 200 x 500 = 100k. `stopWhen(items)` ends the walk
+    // early (api-reliability.mjs collectCursorPages) when a caller only needs a few known ASINs.
+    async listAllProducts({ access = true, limit = 500, maxPages = 200, stopWhen = null } = {}) {
       return collectCursorPages({
-        provider: 'Levanta', operation: 'listAllProducts', maxPages,
+        provider: 'Levanta', operation: 'listAllProducts', maxPages, stopWhen,
         fetchPage: async (cursor) => {
           const j = await this.listProducts({ access, limit, cursor });
           const items = j.products || j.data || j.results;

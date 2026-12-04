@@ -59,9 +59,19 @@ const isStack = (p) => STACK_RE.test(`${p.title} ${p.category}`);
 const line = (p, extra = '') => `${have.has(p.asin) ? '   ' : 'NEW'} ${p.asin} | ${pctOf(p.commission)}% | $${p.price || '?'} | EPC ${p.epc || '-'} | ${p.reviews ? p.reviews + ' rev' : 'rev ?'}${p.rating ? ' ' + p.rating + '★' : ''}${extra ? ' | ' + extra : ''}\n       ${(p.title || '').slice(0, 82)}`;
 
 // ---- pull the full catalog (pagination lives in lib's listAllProducts; dedup + normalize here) ----
+// A --lookup run (no --grep) only needs its ASINs: the walk stops once every one of them has been seen, and
+// the ranking sections are skipped as partial (a buyer's account partnered with 20,808 products hit the old
+// 20,000 page cap before the lookup printed anything, 2026-12-04). Run without --lookup for the full browse.
+let partial = false;
 async function fullCatalog() {
   const out = []; const seen = new Set();
-  for (const it of await lev.listAllProducts({ access: true })) {
+  const want = LOOKUP.length && !GREP ? new Set(LOOKUP) : null;
+  let scanned = 0; // collectCursorPages hands over everything read so far; only the new page is looked at
+  const stopWhen = want ? (items) => {
+    for (; scanned < items.length; scanned++) want.delete(String(norm(items[scanned]).asin || '').toUpperCase());
+    return want.size === 0 && (partial = true);
+  } : null;
+  for (const it of await lev.listAllProducts({ access: true, stopWhen })) {
     const n = norm(it);
     if (n.asin && !seen.has(n.asin)) { seen.add(n.asin); out.push(n); }
   }
@@ -80,7 +90,17 @@ async function realized() {
 
 const catalog = await fullCatalog();
 console.log(`\n================ LEVANTA CATALOG BROWSE ================`);
-console.log(`Pulled ${catalog.length} accessible products. Our snapshot has ${have.size}. Window for realized sales: ${DAYS}d.\n`);
+console.log(`Pulled ${catalog.length} accessible products${partial ? ' (walk stopped once every --lookup ASIN was found)' : ''}. Our snapshot has ${have.size}. Window for realized sales: ${DAYS}d.\n`);
+// products.json-schema entries for the --lookup ASINs, printed LAST so they're easy to lift from the log
+// tail and paste straight into products.json (the curated-list wiring needs KEEP products present there).
+function printEntries() {
+  const entries = LOOKUP.map((a) => catalog.find((p) => p.asin === a)).filter(Boolean).map((p) => ({
+    asin: p.asin, title: p.title, brand: p.brand || '', category: p.category || '-',
+    price: String(p.price || ''), commission: commissionFraction(p.commission), epc: String(p.epc || ''),
+  }));
+  console.log(`\n---- PRODUCTS.JSON ENTRIES (paste into products.json "products") ----`);
+  console.log(JSON.stringify(entries, null, 1));
+}
 
 // ---- 0) field discovery ----
 console.log(`---- 0) FIELD DISCOVERY (what Levanta actually exposes) ----`);
@@ -95,6 +115,12 @@ if (LOOKUP.length) {
     const p = catalog.find((x) => x.asin === a);
     if (p) console.log(`\n${a}${have.has(a) ? ' (already in our 337)' : ' (NOT in our 337)'}:\n${JSON.stringify(p.raw, null, 1)}`);
     else console.log(`\n${a}: not found in the accessible catalog (out of stock / not partnered / not access:true).`);
+  }
+  if (partial) {
+    printEntries();
+    console.log(`\nRanking and sales sections skipped: the catalogue is partial (${catalog.length} products read). Run without --lookup for the full browse.`);
+    console.log(`\n================ END ================`);
+    process.exit(0);
   }
 }
 
@@ -144,14 +170,5 @@ for (const a of sold.slice(0, 40)) {
   const cat = a.asin ? catalog.find((p) => p.asin === a.asin) : null;
   console.log(`  $${a.commission.toFixed(2)} | ${a.conversions} conv | ${a.clicks} clk | ${a.asin || '(unmapped link)'}${cat ? ` | ${pctOf(cat.commission)}% | ${cat.title.slice(0, 50)}` : ''}`);
 }
-// products.json-schema entries for the --lookup ASINs, printed LAST so they're easy to lift from the log
-// tail and paste straight into products.json (the curated-list wiring needs KEEP products present there).
-if (LOOKUP.length) {
-  const entries = LOOKUP.map((a) => catalog.find((p) => p.asin === a)).filter(Boolean).map((p) => ({
-    asin: p.asin, title: p.title, brand: p.brand || '', category: p.category || '-',
-    price: String(p.price || ''), commission: commissionFraction(p.commission), epc: String(p.epc || ''),
-  }));
-  console.log(`\n---- PRODUCTS.JSON ENTRIES (paste into products.json "products") ----`);
-  console.log(JSON.stringify(entries, null, 1));
-}
+if (LOOKUP.length) printEntries();
 console.log(`\n================ END ================`);

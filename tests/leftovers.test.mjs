@@ -23,6 +23,7 @@ test('id-shaped words without a digit are not ids', () => {
 test("a buyer's own config files are not scanned, but the examples are", () => {
   assert.deepEqual(scanText('config/engine.json', fakeBase), []);
   assert.equal(scanText('config/engine.example.json', fakeBase).length, 1);
+  assert.deepEqual(scanText('rt-bot/telegram_bot.py', '-100' + '1234567899'), []);
 });
 
 test('the private denylist matches whole words, case-insensitive, and never echoes the term', () => {

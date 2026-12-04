@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { accountFromPage, ACCOUNTS, getAccount, resolveAccountKey } from '../accounts.mjs';
+
+// The roster test pins the engine's defaults, so it reads the example config even in a buyer's clone
+// whose config/pages.json is filled in (lib/config-file.mjs honours ENGINE_EXAMPLES=1).
+process.env.ENGINE_EXAMPLES = '1';
+const { accountFromPage, ACCOUNTS, getAccount, resolveAccountKey } = await import('../accounts.mjs');
 
 test('the roster comes from config, not code: the example page is the only account', () => {
   assert.deepEqual(Object.keys(ACCOUNTS).filter((k) => k !== 'burner'), ['example']);

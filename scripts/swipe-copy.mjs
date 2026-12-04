@@ -25,7 +25,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const HEALTH_COHORTS = ['Direct Competitor', 'Same Niche', 'Competitor RT Bridge', 'Adjacent'];
 export const USER_FIELDS = ['Handle', 'Name', 'Followers', 'Profile URL', 'Bio', 'RestID', 'Cohort', 'Health Source', 'Track User'];
 export const HEAD_FIELDS = ['Text', 'Tweet URL', 'TweetID', 'Published Date', 'Impressions', 'Likes', 'Comments', 'Bookmarks',
-  'Retweets', 'Quotes', 'Tweet Number', 'Niche', 'Media Type', 'Video URL', 'Full Thread Text', 'Thread Length', 'Body JSON', 'Handle', 'User RestID'];
+  'Retweets', 'Quotes', 'Tweet Number', 'Niche', 'Media Type', 'Video URL', 'Full Thread Text', 'Thread Length', 'Body JSON', 'Handle', 'User RestID',
+  'CTR', 'Tweet Retention', 'Thread Retention'];
 
 /** PURE. Is this source Users row a health creator? */
 export const isHealthUser = (f = {}) => Boolean(f['Health Source']) || HEALTH_COHORTS.includes(f.Cohort);

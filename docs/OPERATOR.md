@@ -26,7 +26,11 @@ In the buyer's repository settings:
 
 - secret `ENGINE_READ_TOKEN`: a fine-grained token made by the operator, **Contents: read** on the engine
   repository only;
-- variable `ENGINE_REPO`: the engine repository as `owner/name`.
+- variable `ENGINE_REPO`: the engine repository as `owner/name`;
+- Settings, Actions, General, Workflow permissions: tick **Allow GitHub Actions to create and approve pull
+  requests** (off by default on a new repository). Without it the bridge pushes its branch and then fails at
+  `gh pr create` with "Resource not accessible by integration"; the default read-only token is fine otherwise,
+  since the workflow asks for its own `contents` and `pull-requests` write scopes.
 
 Run the `engine update` workflow once by hand from the Actions tab. When the partnership ends, revoke the
 token; the clone keeps working as it stands.

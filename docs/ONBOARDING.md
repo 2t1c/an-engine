@@ -99,7 +99,10 @@ cp config/products.example.json config/products.json
 1. Create a Railway account and a new project.
 2. Add a service from your GitHub repo.
 3. In the service's **Variables**, add every key from your `.env` (the names are listed in `.env.example`).
-   The operator adds their own keys (marked "operator" in `npm run secrets:status`).
+   The operator adds their own keys (marked "operator" in `npm run secrets:status`), among them the Jev key
+   (`TYPESAFE_API_KEY` or `OPENROUTER_API_KEY`) that the engine's gate decisions read through. That key is
+   the operator's and the operator pays for it; its spend is passed through under the agreement like RTs.
+   Without it the daily run picks no donors, so `secrets:status` lists it until it is set.
 4. Invite the operator to the project. The operator sets the job schedules.
 
 ### 9. Final check

@@ -80,6 +80,11 @@ In the buyer's Railway project, add one service from his repository:
   - `CLONE_REPO`: his repository as `owner/name`;
   - `SWIPE_SOURCE_PAT`: an Airtable token from the operator's account, `data.records:read` and
     `schema.bases:read` on the operator's swipe base only; `SWIPE_SOURCE_BASE_ID`: that base.
+  - `TYPESAFE_API_KEY` (or `OPENROUTER_API_KEY`): the Jev key. Every gate decision `laws.json` runs at mode
+    `decide` (the donor screen at pick time, donor writeability, the hook and final reads) reads through it, and a failed
+    read is never a pass: without the key `scripts/pick-donors.mjs` stops before its reads and names the key,
+    instead of rejecting every donor. **Operator-paid**: the key is the operator's, its spend is a shared expense
+    passed through before the split like RTs and clips (`npm run expense -- add`, `--paid-by operator`).
 
 The schedule is `scripts/railway-cron.json` (UTC), each job a workflow in `.github/workflows`:
 
@@ -130,7 +135,8 @@ Without them the run puts the donor's own media on the hook instead of a fresh c
 
 In a Claude Code session on his repository:
 
-1. `npm run check`, `npm run secrets:status`, `npm run onboard`: all pass.
+1. `npm run check`, `npm run secrets:status`, `npm run onboard`: all pass. `secrets:status` must show one of
+   the Jev keys set (`NONE TYPESAFE_API_KEY / OPENROUTER_API_KEY` means the donor screen cannot read).
 2. `/run --dry` for tomorrow: the brief comes out, nothing is written.
 3. `/run`: the batch's brief goes to the buyer's Telegram (`node scripts/brief.mjs send`; set
    `telegram.ownerUserId` and `telegram.topics.brief` in his `config/engine.json` first); once it is

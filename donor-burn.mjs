@@ -55,13 +55,14 @@
 //
 // PURE, EXCEPT FOR THE READS. Everything below takes rows as data so the rules are testable.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { isThreadRow } from './monitoring-scope.mjs';
 
-/** Run plan filenames, oldest first. The date in the name IS the run order. */
+/** Run plan filenames, oldest first. The date in the name IS the run order. A clone with no queues/
+ *  folder yet has no plans, not a crash (first dry run on a fresh clone, 2026-12-04). */
 export const runPlanFiles = (dir) =>
-  readdirSync(dir).filter((f) => /^run-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+  (existsSync(dir) ? readdirSync(dir) : []).filter((f) => /^run-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
 
 /**
  * PURE. Donor -> burn record, given plans oldest-first as [{ run, days }].

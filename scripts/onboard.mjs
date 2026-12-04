@@ -272,6 +272,7 @@ function status() {
     rows.push([miss.length ? 'TODO' : 'ok', `${owner === 'buyer' ? 'your' : "operator's"} keys`, miss.length ? `missing: ${miss.join(', ')}` : 'all set (values never shown)']);
   }
   if (s.halfPairs.length) rows.push(['TODO', 'key pairs', s.halfPairs.map((p) => p.join(' + ')).join('; ')]);
+  if (s.missingGroups.length) rows.push(['TODO', "operator's keys", `none of: ${s.missingGroups.map((g) => g.join(' / ')).join('; ')} (one of each is needed)`]);
   const remotes = spawnSync('git', ['remote'], { cwd: ROOT, encoding: 'utf8' }).stdout || '';
   rows.push([/\bupstream\b/.test(remotes) ? 'ok' : 'TODO', 'update bridge', /\bupstream\b/.test(remotes) ? 'engine remote set' : 'no `upstream` remote (see docs/UPSTREAM.md)']);
   const version = readJson(join(ROOT, '.engine-version.json'));

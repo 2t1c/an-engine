@@ -75,6 +75,20 @@ if (snapshotOut && existsSync(snapshotOut)) throw new Error(`--snapshot-out ${sn
 const priorSnapshots = priorPaths.map((p) => JSON.parse(readFileSync(p, 'utf8')));
 const priorSources = priorSourceContexts(priorSnapshots, DAY);
 const env = loadEnv(); const at = airtable(env); const tf = typefully(env);
+// A CLONE WITH NO JEV KEY STOPS HERE, BEFORE THE READS (first dry run on a buyer's clone, 2026-12-04: with the
+// screen at decide and neither TYPESAFE_API_KEY nor OPENROUTER_API_KEY set, every donor was rejected one by one
+// as "not read (no_client)" and a 1,103-row pool returned 0 donors). A failed read is never a pass, so the
+// picker does not degrade to shadow on its own: it names the missing key (lib/secrets.mjs, operator-paid) and
+// the owner's alternative, laws.json jev.decisions.donor-screen.mode = shadow, and exits 3 (jev-ask's not-read code).
+if (SCREEN_ACTING) {
+  try { screenClient = jev(env); } catch (error) {
+    console.error(`pick-donors: the Jev donor screen is at mode ${decisionConfig(SCREEN).mode}, but there is no Jev client: ${error.message}`);
+    console.error('  Set TYPESAFE_API_KEY or OPENROUTER_API_KEY (operator-paid; `npm run secrets:status` shows which keys are set),');
+    console.error('  or set laws.json jev.decisions.donor-screen.mode to "shadow" (an owner decision). A failed read is never a pass,');
+    console.error('  so the picker stops here instead of rejecting every donor.');
+    process.exit(3);
+  }
+}
 const products = JSON.parse(readFileSync(join(HERE_DIR, 'products.json'), 'utf8')).products;
 const win = LAWS.selection?.viralWindowDays ?? 30;
 

@@ -187,7 +187,10 @@ export async function jsonWithSchema(result, { provider, operation, validate }) 
   return value;
 }
 
-export async function collectCursorPages({ provider, operation, firstCursor = null, maxPages = 100, fetchPage }) {
+// maxPages is a runaway guard (a cursor that never ends), not a size: hitting it throws pagination_cap with the
+// count read so far, never a silent partial. `stopWhen(items)`, when given, is asked after every page and ends
+// the walk early with what was read so far: for a caller that wants a few known rows out of a big catalogue.
+export async function collectCursorPages({ provider, operation, firstCursor = null, maxPages = 100, fetchPage, stopWhen = null }) {
   const items = [];
   const seen = new Set();
   let cursor = firstCursor;
@@ -199,6 +202,7 @@ export async function collectCursorPages({ provider, operation, firstCursor = nu
     items.push(...result.items);
     const next = result.nextCursor || null;
     if (!next) return items;
+    if (stopWhen && stopWhen(items)) return items;
     if (seen.has(next) || next === cursor) throw apiError(provider, operation, {
       code: 'pagination_cycle', partialCount: items.length,
     });

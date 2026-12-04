@@ -247,7 +247,11 @@ export function runWorkflow(file, schedule, { cwd, runId = String(Date.now()), e
 // ---------------------------------------------------------------- the tick
 function sh(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { stdio: 'inherit', ...opts });
-  if (r.status !== 0) throw new Error(`${cmd} ${args.filter((a) => !/x-access-token/.test(a)).join(' ')} failed (${r.status})`);
+  if (r.status !== 0) {
+    // status null means the command never ran: say why (ENOENT = not installed in the image).
+    const why = r.error ? `${r.error.code || r.error.message}${r.error.code === 'ENOENT' ? `: ${cmd} is not installed in this image` : ''}` : r.status ?? r.signal;
+    throw new Error(`${cmd} ${args.filter((a) => !/x-access-token/.test(a)).join(' ')} failed (${why})`);
+  }
 }
 
 function prepareCheckout() {

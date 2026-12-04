@@ -70,7 +70,9 @@ A product his account cannot mint comes off the plan until he is approved for th
 In the buyer's Railway project, add one service from his repository:
 
 - **Start command** `node scripts/railway-cron.mjs`, **cron schedule** `5 * * * *` (hourly). `railway.json` sets
-  both, so a new service picks them up; set them by hand only if the service ignores it.
+  both, so a new service picks them up; set them by hand only if the service ignores it. `railpack.json` adds
+  `git` to the image: the runner clones the repository each tick, and Railpack's Node image has no git
+  (without it every tick fails at `git clone ... failed (ENOENT ...)`).
 - **Variables**: every key from his `.env`, plus the operator's:
   - `GH_PUSH_TOKEN`: fine-grained token **made in his GitHub account** (a fine-grained token only reaches
     repositories its owner owns), **Contents: read and write** on his repository only (the jobs push their
